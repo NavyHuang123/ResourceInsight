@@ -1,0 +1,112 @@
+{
+  "_comment": "GPU 机型族 → GPU 卡数映射表。数据来源：/beacon/ceres/inventory/without-sale-info 实测。用于 top-active vmCpu/count 推算具体机型后计算 GPU 卡数。",
+  "_updatedAt": "2026-05-17",
+  "_source": "yunxiao ceres API",
+
+  "families": {
+    "GC59c": {
+      "description": "GPU 计算型 59c",
+      "specs": [
+        { "instanceType": "GC59c.8XLARGE96",    "cpu": 32,  "gpu": 1, "mem": 96   },
+        { "instanceType": "GC59c.16XLARGE192",  "cpu": 64,  "gpu": 2, "mem": 192  },
+        { "instanceType": "GC59c.32XLARGE384",  "cpu": 128, "gpu": 4, "mem": 384  },
+        { "instanceType": "GC59c.64XLARGE768",  "cpu": 256, "gpu": 8, "mem": 768  },
+        { "instanceType": "GC59c.96XLARGE1536", "cpu": 384, "gpu": 8, "mem": 1536 },
+        { "instanceType": "GC59c.192XLARGE2304","cpu": 768, "gpu": 8, "mem": 2304 }
+      ]
+    },
+    "GC49d": {
+      "description": "GPU 计算型 49d",
+      "specs": [
+        { "instanceType": "GC49d.5XLARGE92",    "cpu": 20,  "gpu": 1, "mem": 92   },
+        { "instanceType": "GC49d.10XLARGE184",  "cpu": 40,  "gpu": 2, "mem": 184  },
+        { "instanceType": "GC49d.20XLARGE368",  "cpu": 80,  "gpu": 4, "mem": 368  },
+        { "instanceType": "GC49d.40XLARGE736",  "cpu": 160, "gpu": 8, "mem": 736  },
+        { "instanceType": "GC49d.16XLARGE720",  "cpu": 64,  "gpu": 8, "mem": 720  }
+      ]
+    },
+    "GC59d": {
+      "description": "GPU 计算型 59d",
+      "specs": [
+        { "instanceType": "GC59d.6XLARGE114",   "cpu": 24,  "gpu": 1, "mem": 114  },
+        { "instanceType": "GC59d.12XLARGE228",  "cpu": 48,  "gpu": 2, "mem": 228  },
+        { "instanceType": "GC59d.24XLARGE456",  "cpu": 96,  "gpu": 4, "mem": 456  },
+        { "instanceType": "GC59d.48XLARGE912",  "cpu": 192, "gpu": 8, "mem": 912  }
+      ]
+    },
+    "HCCPNV6c": {
+      "description": "黑石 GPU 计算型 NV6c",
+      "specs": [
+        { "instanceType": "HCCPNV6c.32XLARGE1536",      "cpu": 128, "gpu": 8, "mem": 1536 },
+        { "instanceType": "HCCPNV6c.48XLARGE1920",      "cpu": 192, "gpu": 8, "mem": 1920 },
+        { "instanceType": "HCCPNV6c.96XLARGE2304-ne",   "cpu": 384, "gpu": 8, "mem": 2304 }
+      ]
+    },
+    "HCCPNV5v": {
+      "description": "黑石 GPU 计算型 NV5v",
+      "specs": [
+        { "instanceType": "HCCPNV5v.43XLARGE1939", "cpu": 172, "gpu": 8, "mem": 1939 }
+      ]
+    },
+    "GN10X": {
+      "description": "GPU 计算型 10X (V100)",
+      "specs": [
+        { "instanceType": "GN10X.2XLARGE40",   "cpu": 8,  "gpu": 1, "mem": 40  },
+        { "instanceType": "GN10X.4XLARGE80",   "cpu": 18, "gpu": 2, "mem": 80  },
+        { "instanceType": "GN10X.9XLARGE160",  "cpu": 36, "gpu": 4, "mem": 160 },
+        { "instanceType": "GN10X.18XLARGE320", "cpu": 72, "gpu": 8, "mem": 320 }
+      ]
+    },
+    "GN10Xp": {
+      "description": "GPU 计算型 10Xp (V100)",
+      "specs": [
+        { "instanceType": "GN10Xp.2XLARGE40",   "cpu": 10, "gpu": 1, "mem": 40  },
+        { "instanceType": "GN10Xp.5XLARGE80",   "cpu": 20, "gpu": 2, "mem": 80  },
+        { "instanceType": "GN10Xp.10XLARGE160", "cpu": 40, "gpu": 4, "mem": 160 },
+        { "instanceType": "GN10Xp.20XLARGE320", "cpu": 80, "gpu": 8, "mem": 320 },
+        { "instanceType": "GN10Xp.21XLARGE320", "cpu": 84, "gpu": 8, "mem": 320 }
+      ]
+    },
+    "GN7": {
+      "description": "GPU 计算型 7 (A100)",
+      "specs": [
+        { "instanceType": "GN7.5XLARGE80",    "cpu": 20,  "gpu": 1, "mem": 80  },
+        { "instanceType": "GN7.10XLARGE160",  "cpu": 40,  "gpu": 2, "mem": 160 },
+        { "instanceType": "GN7.20XLARGE320",  "cpu": 80,  "gpu": 4, "mem": 320 },
+        { "instanceType": "GN7.40XLARGE640",  "cpu": 160, "gpu": 8, "mem": 640 }
+      ]
+    },
+    "GN8": {
+      "description": "GPU 计算型 8 (T4)",
+      "specs": [
+        { "instanceType": "GN8.3XLARGE28",   "cpu": 6,  "gpu": 1, "mem": 28  },
+        { "instanceType": "GN8.7XLARGE56",   "cpu": 14, "gpu": 2, "mem": 56  },
+        { "instanceType": "GN8.14XLARGE112", "cpu": 28, "gpu": 4, "mem": 112 },
+        { "instanceType": "GN8.28XLARGE224", "cpu": 56, "gpu": 8, "mem": 224 }
+      ]
+    },
+    "GT4": {
+      "description": "GPU 渲染型 4 (T4)",
+      "specs": [
+        { "instanceType": "GT4.3XLARGE28",   "cpu": 6,  "gpu": 1, "mem": 28  },
+        { "instanceType": "GT4.7XLARGE56",   "cpu": 14, "gpu": 2, "mem": 56  },
+        { "instanceType": "GT4.14XLARGE112", "cpu": 28, "gpu": 4, "mem": 112 },
+        { "instanceType": "GT4.28XLARGE224", "cpu": 56, "gpu": 8, "mem": 224 }
+      ]
+    }
+  },
+
+  "cpuToGpuLookup": {
+    "_comment": "按 (family, avgCpuPerInstance) 快速查找 GPU 卡数。avgCpuPerInstance = vmCpu / count，按最接近的 cpu 值匹配。",
+    "GC59c":  { "32": 1, "64": 2, "128": 4, "256": 8, "384": 8, "768": 8 },
+    "GC49d":  { "20": 1, "40": 2, "64": 8, "80": 4, "160": 8, "200": 9 },
+    "GC59d":  { "24": 1, "48": 2, "96": 4, "192": 8 },
+    "HCCPNV6c": { "128": 8, "192": 8, "384": 8 },
+    "HCCPNV5v": { "172": 8 },
+    "GN10X":  { "8": 1, "18": 2, "36": 4, "72": 8 },
+    "GN10Xp": { "10": 1, "20": 2, "40": 4, "80": 8, "84": 8 },
+    "GN7":    { "20": 1, "40": 2, "80": 4, "160": 8 },
+    "GN8":    { "6": 1, "14": 2, "28": 4, "56": 8 },
+    "GT4":    { "6": 1, "14": 2, "28": 4, "56": 8 }
+  }
+}

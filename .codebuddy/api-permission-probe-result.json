@@ -1,0 +1,3258 @@
+{
+  "probeTime": "2026-05-16T22:09:13.439Z",
+  "timeScopes": {
+    "当天": {
+      "totalCount": 48,
+      "totalInstances": 2515,
+      "totalVmCpu": 70606,
+      "totalGpuCards": 147,
+      "topCustomers": [
+        [
+          "深度势能科技(深圳)有限公司",
+          {
+            "instances": 42,
+            "vmCpu": 356,
+            "gpuCards": 42,
+            "families": [
+              "GN10X",
+              "GN10Xp"
+            ]
+          }
+        ],
+        [
+          "深圳市酷开网络科技股份有限公司",
+          {
+            "instances": 25,
+            "vmCpu": 200,
+            "gpuCards": 25,
+            "families": [
+              "GN7"
+            ]
+          }
+        ],
+        [
+          "北京并行科技股份有限公司",
+          {
+            "instances": 24,
+            "vmCpu": 240,
+            "gpuCards": 24,
+            "families": [
+              "GN10Xp"
+            ]
+          }
+        ],
+        [
+          "上海才历网络有限公司",
+          {
+            "instances": 7,
+            "vmCpu": 70,
+            "gpuCards": 7,
+            "families": [
+              "GN10Xp"
+            ]
+          }
+        ],
+        [
+          "付立业",
+          {
+            "instances": 6,
+            "vmCpu": 48,
+            "gpuCards": 6,
+            "families": [
+              "GN7"
+            ]
+          }
+        ]
+      ],
+      "familyStats": {
+        "PNV5b": {
+          "instances": 2116,
+          "vmCpu": 67968,
+          "gpuCards": 0
+        },
+        "GN7vw": {
+          "instances": 253,
+          "vmCpu": 1120,
+          "gpuCards": 0
+        },
+        "GN10Xp": {
+          "instances": 52,
+          "vmCpu": 530,
+          "gpuCards": 53
+        },
+        "GN7": {
+          "instances": 54,
+          "vmCpu": 496,
+          "gpuCards": 56
+        },
+        "GN10X": {
+          "instances": 33,
+          "vmCpu": 264,
+          "gpuCards": 33
+        },
+        "GC49d": {
+          "instances": 5,
+          "vmCpu": 100,
+          "gpuCards": 5
+        },
+        "GC88": {
+          "instances": 2,
+          "vmCpu": 128,
+          "gpuCards": 0
+        }
+      },
+      "listLength": 48
+    },
+    "7天": {
+      "totalCount": 1194,
+      "totalInstances": 68183,
+      "totalVmCpu": 2238002,
+      "totalGpuCards": 10422,
+      "topCustomers": [
+        [
+          "上海阶跃纪元智能科技有限公司",
+          {
+            "instances": 1507,
+            "vmCpu": 30376,
+            "gpuCards": 1506,
+            "families": [
+              "GC49d",
+              "GC50s"
+            ]
+          }
+        ],
+        [
+          "小船出海教育科技(北京)有限公司",
+          {
+            "instances": 185,
+            "vmCpu": 47296,
+            "gpuCards": 1480,
+            "families": [
+              "GC59c",
+              "GC59d"
+            ]
+          }
+        ],
+        [
+          "北京并行科技股份有限公司",
+          {
+            "instances": 973,
+            "vmCpu": 9930,
+            "gpuCards": 973,
+            "families": [
+              "GN10Xp"
+            ]
+          }
+        ],
+        [
+          "深度势能科技(深圳)有限公司",
+          {
+            "instances": 1346,
+            "vmCpu": 26552,
+            "gpuCards": 908,
+            "families": [
+              "PNV5b",
+              "GN7",
+              "GN10X",
+              "GN10Xp"
+            ]
+          }
+        ],
+        [
+          "深圳市光因科技有限公司",
+          {
+            "instances": 417,
+            "vmCpu": 8724,
+            "gpuCards": 882,
+            "families": [
+              "GN10Xp",
+              "GN10X"
+            ]
+          }
+        ]
+      ],
+      "familyStats": {
+        "PNV5b": {
+          "instances": 55008,
+          "vmCpu": 1786096,
+          "gpuCards": 0
+        },
+        "GC88": {
+          "instances": 892,
+          "vmCpu": 221056,
+          "gpuCards": 0
+        },
+        "GC59c": {
+          "instances": 195,
+          "vmCpu": 50176,
+          "gpuCards": 1548
+        },
+        "GC49d": {
+          "instances": 2534,
+          "vmCpu": 52760,
+          "gpuCards": 2638
+        },
+        "GN7vw": {
+          "instances": 3599,
+          "vmCpu": 17260,
+          "gpuCards": 0
+        },
+        "GN10Xp": {
+          "instances": 2670,
+          "vmCpu": 30970,
+          "gpuCards": 3077
+        },
+        "HCCPNV6c": {
+          "instances": 77,
+          "vmCpu": 13056,
+          "gpuCards": 616
+        },
+        "GC50s": {
+          "instances": 20,
+          "vmCpu": 12160,
+          "gpuCards": 0
+        },
+        "GN7": {
+          "instances": 1376,
+          "vmCpu": 16952,
+          "gpuCards": 1445
+        },
+        "HCCPNV4sne": {
+          "instances": 50,
+          "vmCpu": 6200,
+          "gpuCards": 0
+        },
+        "PNV6": {
+          "instances": 17,
+          "vmCpu": 3328,
+          "gpuCards": 0
+        },
+        "PNV6s": {
+          "instances": 162,
+          "vmCpu": 2592,
+          "gpuCards": 0
+        },
+        "GN10X": {
+          "instances": 982,
+          "vmCpu": 8808,
+          "gpuCards": 1090
+        },
+        "TGN10Xp": {
+          "instances": 124,
+          "vmCpu": 1250,
+          "gpuCards": 0
+        },
+        "PNV5i": {
+          "instances": 47,
+          "vmCpu": 2256,
+          "gpuCards": 0
+        },
+        "PNV5": {
+          "instances": 63,
+          "vmCpu": 1764,
+          "gpuCards": 0
+        },
+        "HCCPNV4sn": {
+          "instances": 9,
+          "vmCpu": 2088,
+          "gpuCards": 0
+        },
+        "HCCPNV6s": {
+          "instances": 9,
+          "vmCpu": 1152,
+          "gpuCards": 0
+        },
+        "GC50": {
+          "instances": 6,
+          "vmCpu": 1696,
+          "gpuCards": 0
+        },
+        "PNV4": {
+          "instances": 73,
+          "vmCpu": 2044,
+          "gpuCards": 0
+        },
+        "GC1": {
+          "instances": 63,
+          "vmCpu": 630,
+          "gpuCards": 0
+        },
+        "GN6S": {
+          "instances": 154,
+          "vmCpu": 616,
+          "gpuCards": 0
+        },
+        "GI3X": {
+          "instances": 43,
+          "vmCpu": 1492,
+          "gpuCards": 0
+        },
+        "HCCPNV5vn": {
+          "instances": 3,
+          "vmCpu": 600,
+          "gpuCards": 0
+        },
+        "HCCPK1t": {
+          "instances": 1,
+          "vmCpu": 352,
+          "gpuCards": 0
+        },
+        "HCCPNV4hn": {
+          "instances": 1,
+          "vmCpu": 232,
+          "gpuCards": 0
+        },
+        "PNV4ne": {
+          "instances": 4,
+          "vmCpu": 224,
+          "gpuCards": 0
+        },
+        "GC59d": {
+          "instances": 1,
+          "vmCpu": 192,
+          "gpuCards": 8
+        }
+      },
+      "listLength": 200
+    },
+    "1个月": {
+      "totalCount": 4079,
+      "totalInstances": 304972,
+      "totalVmCpu": 9255762,
+      "totalGpuCards": 46690,
+      "topCustomers": [
+        [
+          "深圳市酷开网络科技股份有限公司",
+          {
+            "instances": 8031,
+            "vmCpu": 64248,
+            "gpuCards": 8031,
+            "families": [
+              "GN7"
+            ]
+          }
+        ],
+        [
+          "上海阶跃纪元智能科技有限公司",
+          {
+            "instances": 5370,
+            "vmCpu": 107400,
+            "gpuCards": 5370,
+            "families": [
+              "GC49d"
+            ]
+          }
+        ],
+        [
+          "深度势能科技(深圳)有限公司",
+          {
+            "instances": 5696,
+            "vmCpu": 82076,
+            "gpuCards": 4505,
+            "families": [
+              "PNV5b",
+              "GN7",
+              "GN10X",
+              "GN10Xp"
+            ]
+          }
+        ],
+        [
+          "北京并行科技股份有限公司",
+          {
+            "instances": 3811,
+            "vmCpu": 41222,
+            "gpuCards": 3780,
+            "families": [
+              "GN10Xp",
+              "GI3X"
+            ]
+          }
+        ],
+        [
+          "广州迈远信息科技有限公司",
+          {
+            "instances": 11203,
+            "vmCpu": 398752,
+            "gpuCards": 3528,
+            "families": [
+              "PNV5b",
+              "GC49d",
+              "GC88"
+            ]
+          }
+        ]
+      ],
+      "familyStats": {
+        "PNV5b": {
+          "instances": 222000,
+          "vmCpu": 7246896,
+          "gpuCards": 0
+        },
+        "GI3X": {
+          "instances": 23385,
+          "vmCpu": 748784,
+          "gpuCards": 0
+        },
+        "GC88": {
+          "instances": 1700,
+          "vmCpu": 500672,
+          "gpuCards": 0
+        },
+        "GC49d": {
+          "instances": 9556,
+          "vmCpu": 195984,
+          "gpuCards": 9948
+        },
+        "GC59c": {
+          "instances": 189,
+          "vmCpu": 48896,
+          "gpuCards": 1512
+        },
+        "GN7vw": {
+          "instances": 13162,
+          "vmCpu": 63252,
+          "gpuCards": 0
+        },
+        "GN10Xp": {
+          "instances": 10132,
+          "vmCpu": 109490,
+          "gpuCards": 10702
+        },
+        "GN7": {
+          "instances": 15949,
+          "vmCpu": 151492,
+          "gpuCards": 16393
+        },
+        "HCCPNV6c": {
+          "instances": 248,
+          "vmCpu": 40832,
+          "gpuCards": 1984
+        },
+        "PNV5": {
+          "instances": 543,
+          "vmCpu": 15204,
+          "gpuCards": 0
+        },
+        "GN10X": {
+          "instances": 5375,
+          "vmCpu": 48404,
+          "gpuCards": 5895
+        },
+        "PNV5i": {
+          "instances": 353,
+          "vmCpu": 17664,
+          "gpuCards": 0
+        },
+        "HCCPNV4sne": {
+          "instances": 168,
+          "vmCpu": 20832,
+          "gpuCards": 0
+        },
+        "GC59d": {
+          "instances": 32,
+          "vmCpu": 6144,
+          "gpuCards": 256
+        },
+        "GC50s": {
+          "instances": 15,
+          "vmCpu": 11520,
+          "gpuCards": 0
+        },
+        "TGN10Xp": {
+          "instances": 423,
+          "vmCpu": 4280,
+          "gpuCards": 0
+        },
+        "PNV6s": {
+          "instances": 336,
+          "vmCpu": 6064,
+          "gpuCards": 0
+        },
+        "GN6S": {
+          "instances": 919,
+          "vmCpu": 3676,
+          "gpuCards": 0
+        },
+        "PNV6": {
+          "instances": 82,
+          "vmCpu": 4000,
+          "gpuCards": 0
+        },
+        "PNV4": {
+          "instances": 144,
+          "vmCpu": 4032,
+          "gpuCards": 0
+        },
+        "GC1": {
+          "instances": 165,
+          "vmCpu": 1650,
+          "gpuCards": 0
+        },
+        "HCCPNV4sn": {
+          "instances": 10,
+          "vmCpu": 2320,
+          "gpuCards": 0
+        },
+        "GC50": {
+          "instances": 2,
+          "vmCpu": 1536,
+          "gpuCards": 0
+        },
+        "HCCPNV6s": {
+          "instances": 11,
+          "vmCpu": 1408,
+          "gpuCards": 0
+        },
+        "TGC38": {
+          "instances": 73,
+          "vmCpu": 730,
+          "gpuCards": 0
+        }
+      },
+      "listLength": 200
+    },
+    "当月": {
+      "totalCount": 2350,
+      "totalInstances": 161639,
+      "totalVmCpu": 4958240,
+      "totalGpuCards": 26373,
+      "topCustomers": [
+        [
+          "深圳市酷开网络科技股份有限公司",
+          {
+            "instances": 5177,
+            "vmCpu": 41416,
+            "gpuCards": 5177,
+            "families": [
+              "GN7"
+            ]
+          }
+        ],
+        [
+          "上海阶跃纪元智能科技有限公司",
+          {
+            "instances": 3121,
+            "vmCpu": 62420,
+            "gpuCards": 3121,
+            "families": [
+              "GC49d"
+            ]
+          }
+        ],
+        [
+          "北京并行科技股份有限公司",
+          {
+            "instances": 2160,
+            "vmCpu": 22120,
+            "gpuCards": 2160,
+            "families": [
+              "GN10Xp"
+            ]
+          }
+        ],
+        [
+          "广州迈远信息科技有限公司",
+          {
+            "instances": 5741,
+            "vmCpu": 206012,
+            "gpuCards": 1923,
+            "families": [
+              "PNV5b",
+              "GC49d",
+              "GC88"
+            ]
+          }
+        ],
+        [
+          "北京阅神智能科技有限公司",
+          {
+            "instances": 1772,
+            "vmCpu": 17100,
+            "gpuCards": 1772,
+            "families": [
+              "GN10Xp",
+              "GN10X"
+            ]
+          }
+        ]
+      ],
+      "familyStats": {
+        "PNV5b": {
+          "instances": 113414,
+          "vmCpu": 3697472,
+          "gpuCards": 0
+        },
+        "GI3X": {
+          "instances": 13135,
+          "vmCpu": 420320,
+          "gpuCards": 0
+        },
+        "GC88": {
+          "instances": 1310,
+          "vmCpu": 376704,
+          "gpuCards": 0
+        },
+        "GC49d": {
+          "instances": 5445,
+          "vmCpu": 113032,
+          "gpuCards": 5690
+        },
+        "GC59c": {
+          "instances": 192,
+          "vmCpu": 49792,
+          "gpuCards": 1536
+        },
+        "GN7vw": {
+          "instances": 9641,
+          "vmCpu": 44392,
+          "gpuCards": 0
+        },
+        "GN7": {
+          "instances": 8402,
+          "vmCpu": 81268,
+          "gpuCards": 8547
+        },
+        "HCCPNV6c": {
+          "instances": 164,
+          "vmCpu": 29568,
+          "gpuCards": 1312
+        },
+        "GN10Xp": {
+          "instances": 5154,
+          "vmCpu": 56650,
+          "gpuCards": 5609
+        },
+        "HCCPNV4sne": {
+          "instances": 132,
+          "vmCpu": 16368,
+          "gpuCards": 0
+        },
+        "GN10X": {
+          "instances": 3144,
+          "vmCpu": 30140,
+          "gpuCards": 3679
+        },
+        "GC50s": {
+          "instances": 16,
+          "vmCpu": 11136,
+          "gpuCards": 0
+        },
+        "PNV5": {
+          "instances": 133,
+          "vmCpu": 3724,
+          "gpuCards": 0
+        },
+        "TGN10Xp": {
+          "instances": 290,
+          "vmCpu": 2950,
+          "gpuCards": 0
+        },
+        "PNV6s": {
+          "instances": 182,
+          "vmCpu": 2912,
+          "gpuCards": 0
+        },
+        "PNV6": {
+          "instances": 108,
+          "vmCpu": 4784,
+          "gpuCards": 0
+        },
+        "PNV5i": {
+          "instances": 104,
+          "vmCpu": 4992,
+          "gpuCards": 0
+        },
+        "PNV4": {
+          "instances": 102,
+          "vmCpu": 2856,
+          "gpuCards": 0
+        },
+        "GN6S": {
+          "instances": 445,
+          "vmCpu": 1780,
+          "gpuCards": 0
+        },
+        "HCCPNV4sn": {
+          "instances": 10,
+          "vmCpu": 2320,
+          "gpuCards": 0
+        },
+        "GC1": {
+          "instances": 100,
+          "vmCpu": 1000,
+          "gpuCards": 0
+        },
+        "GC50": {
+          "instances": 4,
+          "vmCpu": 2176,
+          "gpuCards": 0
+        },
+        "HCCPNV6s": {
+          "instances": 9,
+          "vmCpu": 1152,
+          "gpuCards": 0
+        },
+        "HCCPNV5vn": {
+          "instances": 2,
+          "vmCpu": 400,
+          "gpuCards": 0
+        },
+        "HCCPK1t": {
+          "instances": 1,
+          "vmCpu": 352,
+          "gpuCards": 0
+        }
+      },
+      "listLength": 200
+    },
+    "上月": {
+      "totalCount": 4712,
+      "totalInstances": 515073,
+      "totalVmCpu": 15641374,
+      "totalGpuCards": 45134,
+      "topCustomers": [
+        [
+          "深圳市酷开网络科技股份有限公司",
+          {
+            "instances": 6965,
+            "vmCpu": 55720,
+            "gpuCards": 6965,
+            "families": [
+              "GN7"
+            ]
+          }
+        ],
+        [
+          "深度势能科技(深圳)有限公司",
+          {
+            "instances": 7505,
+            "vmCpu": 115746,
+            "gpuCards": 5369,
+            "families": [
+              "PNV5b",
+              "GN7",
+              "GN10X",
+              "GN10Xp"
+            ]
+          }
+        ],
+        [
+          "上海阶跃纪元智能科技有限公司",
+          {
+            "instances": 4998,
+            "vmCpu": 99960,
+            "gpuCards": 4998,
+            "families": [
+              "GC49d"
+            ]
+          }
+        ],
+        [
+          "科迈数抗生物科技(北京)有限公司",
+          {
+            "instances": 3870,
+            "vmCpu": 37002,
+            "gpuCards": 3870,
+            "families": [
+              "GN10Xp",
+              "GN10X"
+            ]
+          }
+        ],
+        [
+          "北京盈量科技有限公司",
+          {
+            "instances": 3529,
+            "vmCpu": 28280,
+            "gpuCards": 3529,
+            "families": [
+              "GN7"
+            ]
+          }
+        ]
+      ],
+      "familyStats": {
+        "PNV5b": {
+          "instances": 431885,
+          "vmCpu": 13991008,
+          "gpuCards": 0
+        },
+        "GI3X": {
+          "instances": 23236,
+          "vmCpu": 744654,
+          "gpuCards": 0
+        },
+        "GC49d": {
+          "instances": 8751,
+          "vmCpu": 177208,
+          "gpuCards": 9038
+        },
+        "GC88": {
+          "instances": 1033,
+          "vmCpu": 219936,
+          "gpuCards": 0
+        },
+        "GN7vw": {
+          "instances": 11980,
+          "vmCpu": 57260,
+          "gpuCards": 0
+        },
+        "PNV5i": {
+          "instances": 944,
+          "vmCpu": 46608,
+          "gpuCards": 0
+        },
+        "GN10Xp": {
+          "instances": 10662,
+          "vmCpu": 113180,
+          "gpuCards": 10791
+        },
+        "GN7": {
+          "instances": 18581,
+          "vmCpu": 163348,
+          "gpuCards": 18919
+        },
+        "GN10X": {
+          "instances": 5080,
+          "vmCpu": 41184,
+          "gpuCards": 5122
+        },
+        "PNV5": {
+          "instances": 430,
+          "vmCpu": 13720,
+          "gpuCards": 0
+        },
+        "HCCPNV4sne": {
+          "instances": 186,
+          "vmCpu": 23064,
+          "gpuCards": 0
+        },
+        "TGN10Xp": {
+          "instances": 655,
+          "vmCpu": 6550,
+          "gpuCards": 0
+        },
+        "GC59d": {
+          "instances": 32,
+          "vmCpu": 6144,
+          "gpuCards": 256
+        },
+        "HCCPNV6c": {
+          "instances": 118,
+          "vmCpu": 16128,
+          "gpuCards": 944
+        },
+        "PNV6s": {
+          "instances": 274,
+          "vmCpu": 5712,
+          "gpuCards": 0
+        },
+        "GN6S": {
+          "instances": 807,
+          "vmCpu": 3228,
+          "gpuCards": 0
+        },
+        "GC1": {
+          "instances": 175,
+          "vmCpu": 1750,
+          "gpuCards": 0
+        },
+        "PNV6": {
+          "instances": 33,
+          "vmCpu": 3840,
+          "gpuCards": 0
+        },
+        "PNV4": {
+          "instances": 87,
+          "vmCpu": 2436,
+          "gpuCards": 0
+        },
+        "HCCPNV5v": {
+          "instances": 8,
+          "vmCpu": 1376,
+          "gpuCards": 64
+        },
+        "HCCPNV6s": {
+          "instances": 3,
+          "vmCpu": 1152,
+          "gpuCards": 0
+        },
+        "TGC38": {
+          "instances": 112,
+          "vmCpu": 1120,
+          "gpuCards": 0
+        },
+        "GC50s": {
+          "instances": 1,
+          "vmCpu": 768,
+          "gpuCards": 0
+        }
+      },
+      "listLength": 200
+    },
+    "2026-04": {
+      "totalCount": 4712,
+      "totalInstances": 515073,
+      "totalVmCpu": 15641374,
+      "totalGpuCards": 45134,
+      "topCustomers": [
+        [
+          "深圳市酷开网络科技股份有限公司",
+          {
+            "instances": 6965,
+            "vmCpu": 55720,
+            "gpuCards": 6965,
+            "families": [
+              "GN7"
+            ]
+          }
+        ],
+        [
+          "深度势能科技(深圳)有限公司",
+          {
+            "instances": 7505,
+            "vmCpu": 115746,
+            "gpuCards": 5369,
+            "families": [
+              "PNV5b",
+              "GN7",
+              "GN10X",
+              "GN10Xp"
+            ]
+          }
+        ],
+        [
+          "上海阶跃纪元智能科技有限公司",
+          {
+            "instances": 4998,
+            "vmCpu": 99960,
+            "gpuCards": 4998,
+            "families": [
+              "GC49d"
+            ]
+          }
+        ],
+        [
+          "科迈数抗生物科技(北京)有限公司",
+          {
+            "instances": 3870,
+            "vmCpu": 37002,
+            "gpuCards": 3870,
+            "families": [
+              "GN10Xp",
+              "GN10X"
+            ]
+          }
+        ],
+        [
+          "北京盈量科技有限公司",
+          {
+            "instances": 3529,
+            "vmCpu": 28280,
+            "gpuCards": 3529,
+            "families": [
+              "GN7"
+            ]
+          }
+        ]
+      ],
+      "familyStats": {
+        "PNV5b": {
+          "instances": 431885,
+          "vmCpu": 13991008,
+          "gpuCards": 0
+        },
+        "GI3X": {
+          "instances": 23236,
+          "vmCpu": 744654,
+          "gpuCards": 0
+        },
+        "GC49d": {
+          "instances": 8751,
+          "vmCpu": 177208,
+          "gpuCards": 9038
+        },
+        "GC88": {
+          "instances": 1033,
+          "vmCpu": 219936,
+          "gpuCards": 0
+        },
+        "GN7vw": {
+          "instances": 11980,
+          "vmCpu": 57260,
+          "gpuCards": 0
+        },
+        "PNV5i": {
+          "instances": 944,
+          "vmCpu": 46608,
+          "gpuCards": 0
+        },
+        "GN10Xp": {
+          "instances": 10662,
+          "vmCpu": 113180,
+          "gpuCards": 10791
+        },
+        "GN7": {
+          "instances": 18581,
+          "vmCpu": 163348,
+          "gpuCards": 18919
+        },
+        "GN10X": {
+          "instances": 5080,
+          "vmCpu": 41184,
+          "gpuCards": 5122
+        },
+        "PNV5": {
+          "instances": 430,
+          "vmCpu": 13720,
+          "gpuCards": 0
+        },
+        "HCCPNV4sne": {
+          "instances": 186,
+          "vmCpu": 23064,
+          "gpuCards": 0
+        },
+        "TGN10Xp": {
+          "instances": 655,
+          "vmCpu": 6550,
+          "gpuCards": 0
+        },
+        "GC59d": {
+          "instances": 32,
+          "vmCpu": 6144,
+          "gpuCards": 256
+        },
+        "HCCPNV6c": {
+          "instances": 118,
+          "vmCpu": 16128,
+          "gpuCards": 944
+        },
+        "PNV6s": {
+          "instances": 274,
+          "vmCpu": 5712,
+          "gpuCards": 0
+        },
+        "GN6S": {
+          "instances": 807,
+          "vmCpu": 3228,
+          "gpuCards": 0
+        },
+        "GC1": {
+          "instances": 175,
+          "vmCpu": 1750,
+          "gpuCards": 0
+        },
+        "PNV6": {
+          "instances": 33,
+          "vmCpu": 3840,
+          "gpuCards": 0
+        },
+        "PNV4": {
+          "instances": 87,
+          "vmCpu": 2436,
+          "gpuCards": 0
+        },
+        "HCCPNV5v": {
+          "instances": 8,
+          "vmCpu": 1376,
+          "gpuCards": 64
+        },
+        "HCCPNV6s": {
+          "instances": 3,
+          "vmCpu": 1152,
+          "gpuCards": 0
+        },
+        "TGC38": {
+          "instances": 112,
+          "vmCpu": 1120,
+          "gpuCards": 0
+        },
+        "GC50s": {
+          "instances": 1,
+          "vmCpu": 768,
+          "gpuCards": 0
+        }
+      },
+      "listLength": 200
+    },
+    "2026-03": {
+      "totalCount": 4643,
+      "totalInstances": 777290,
+      "totalVmCpu": 23895780,
+      "totalGpuCards": 44764,
+      "topCustomers": [
+        [
+          "美享科技(成都)有限公司",
+          {
+            "instances": 5533,
+            "vmCpu": 44264,
+            "gpuCards": 5533,
+            "families": [
+              "GN7"
+            ]
+          }
+        ],
+        [
+          "深圳市酷开网络科技股份有限公司",
+          {
+            "instances": 5448,
+            "vmCpu": 43584,
+            "gpuCards": 5448,
+            "families": [
+              "GN7"
+            ]
+          }
+        ],
+        [
+          "北京阅神智能科技有限公司",
+          {
+            "instances": 3819,
+            "vmCpu": 38190,
+            "gpuCards": 3819,
+            "families": [
+              "GN10Xp"
+            ]
+          }
+        ],
+        [
+          "上海大学",
+          {
+            "instances": 3246,
+            "vmCpu": 32490,
+            "gpuCards": 3246,
+            "families": [
+              "GN10Xp"
+            ]
+          }
+        ],
+        [
+          "上海阶跃纪元智能科技有限公司",
+          {
+            "instances": 3231,
+            "vmCpu": 64620,
+            "gpuCards": 3231,
+            "families": [
+              "GC49d"
+            ]
+          }
+        ]
+      ],
+      "familyStats": {
+        "PNV5b": {
+          "instances": 678472,
+          "vmCpu": 21951600,
+          "gpuCards": 0
+        },
+        "GI3X": {
+          "instances": 31152,
+          "vmCpu": 996864,
+          "gpuCards": 0
+        },
+        "GN7vw": {
+          "instances": 22698,
+          "vmCpu": 94764,
+          "gpuCards": 0
+        },
+        "GC88": {
+          "instances": 532,
+          "vmCpu": 172256,
+          "gpuCards": 0
+        },
+        "GC49d": {
+          "instances": 7707,
+          "vmCpu": 190756,
+          "gpuCards": 9684
+        },
+        "GN7": {
+          "instances": 15315,
+          "vmCpu": 139448,
+          "gpuCards": 15351
+        },
+        "GN10Xp": {
+          "instances": 10196,
+          "vmCpu": 112930,
+          "gpuCards": 10852
+        },
+        "PNV5i": {
+          "instances": 906,
+          "vmCpu": 43872,
+          "gpuCards": 0
+        },
+        "GN10X": {
+          "instances": 6421,
+          "vmCpu": 51424,
+          "gpuCards": 6421
+        },
+        "PNV5": {
+          "instances": 842,
+          "vmCpu": 23576,
+          "gpuCards": 0
+        },
+        "GC59d": {
+          "instances": 99,
+          "vmCpu": 19008,
+          "gpuCards": 792
+        },
+        "HCCPNV6c": {
+          "instances": 208,
+          "vmCpu": 35904,
+          "gpuCards": 1664
+        },
+        "HCCPNV4sne": {
+          "instances": 106,
+          "vmCpu": 13144,
+          "gpuCards": 0
+        },
+        "HCCPNV4sn": {
+          "instances": 28,
+          "vmCpu": 6496,
+          "gpuCards": 0
+        },
+        "TGN10Xp": {
+          "instances": 485,
+          "vmCpu": 4850,
+          "gpuCards": 0
+        },
+        "HCCPNV5vp": {
+          "instances": 27,
+          "vmCpu": 5400,
+          "gpuCards": 0
+        },
+        "GN6S": {
+          "instances": 853,
+          "vmCpu": 3412,
+          "gpuCards": 0
+        },
+        "PNV6s": {
+          "instances": 359,
+          "vmCpu": 7648,
+          "gpuCards": 0
+        },
+        "GC1": {
+          "instances": 296,
+          "vmCpu": 2960,
+          "gpuCards": 0
+        },
+        "TGC38": {
+          "instances": 200,
+          "vmCpu": 2000,
+          "gpuCards": 0
+        },
+        "PNV4": {
+          "instances": 184,
+          "vmCpu": 6496,
+          "gpuCards": 0
+        },
+        "HCCPNV5vn": {
+          "instances": 9,
+          "vmCpu": 1800,
+          "gpuCards": 0
+        },
+        "HCCPNV6s": {
+          "instances": 22,
+          "vmCpu": 3840,
+          "gpuCards": 0
+        },
+        "TGC37m": {
+          "instances": 53,
+          "vmCpu": 2332,
+          "gpuCards": 0
+        },
+        "GC49": {
+          "instances": 53,
+          "vmCpu": 1928,
+          "gpuCards": 0
+        },
+        "PNV6": {
+          "instances": 67,
+          "vmCpu": 1072,
+          "gpuCards": 0
+        }
+      },
+      "listLength": 200
+    },
+    "2026-02": {
+      "totalCount": 2829,
+      "totalInstances": 539567,
+      "totalVmCpu": 16406494,
+      "totalGpuCards": 41465,
+      "topCustomers": [
+        [
+          "深圳市酷开网络科技股份有限公司",
+          {
+            "instances": 9099,
+            "vmCpu": 72792,
+            "gpuCards": 9099,
+            "families": [
+              "GN7"
+            ]
+          }
+        ],
+        [
+          "美享科技(成都)有限公司",
+          {
+            "instances": 4741,
+            "vmCpu": 37928,
+            "gpuCards": 4741,
+            "families": [
+              "GN7"
+            ]
+          }
+        ],
+        [
+          "北京并行科技股份有限公司",
+          {
+            "instances": 3825,
+            "vmCpu": 46460,
+            "gpuCards": 3825,
+            "families": [
+              "GN10Xp"
+            ]
+          }
+        ],
+        [
+          "北京阅神智能科技有限公司",
+          {
+            "instances": 3031,
+            "vmCpu": 30310,
+            "gpuCards": 3031,
+            "families": [
+              "GN10Xp"
+            ]
+          }
+        ],
+        [
+          "北京盈量科技有限公司",
+          {
+            "instances": 2494,
+            "vmCpu": 19952,
+            "gpuCards": 2494,
+            "families": [
+              "GN7"
+            ]
+          }
+        ]
+      ],
+      "familyStats": {
+        "PNV5b": {
+          "instances": 475707,
+          "vmCpu": 15471584,
+          "gpuCards": 0
+        },
+        "GI3X": {
+          "instances": 8559,
+          "vmCpu": 274004,
+          "gpuCards": 0
+        },
+        "GN7vw": {
+          "instances": 14536,
+          "vmCpu": 59928,
+          "gpuCards": 0
+        },
+        "GC49d": {
+          "instances": 7017,
+          "vmCpu": 166380,
+          "gpuCards": 8643
+        },
+        "GN7": {
+          "instances": 18661,
+          "vmCpu": 154256,
+          "gpuCards": 18697
+        },
+        "GN10Xp": {
+          "instances": 9545,
+          "vmCpu": 106540,
+          "gpuCards": 9792
+        },
+        "HCCPNV6s": {
+          "instances": 159,
+          "vmCpu": 50048,
+          "gpuCards": 0
+        },
+        "GN10X": {
+          "instances": 2480,
+          "vmCpu": 21056,
+          "gpuCards": 2613
+        },
+        "PNV5": {
+          "instances": 490,
+          "vmCpu": 14644,
+          "gpuCards": 0
+        },
+        "GC59d": {
+          "instances": 131,
+          "vmCpu": 20784,
+          "gpuCards": 880
+        },
+        "GC88": {
+          "instances": 18,
+          "vmCpu": 11584,
+          "gpuCards": 0
+        },
+        "PNV5i": {
+          "instances": 145,
+          "vmCpu": 7296,
+          "gpuCards": 0
+        },
+        "PNV6s": {
+          "instances": 219,
+          "vmCpu": 3504,
+          "gpuCards": 0
+        },
+        "GT4": {
+          "instances": 96,
+          "vmCpu": 3360,
+          "gpuCards": 384
+        },
+        "TGN10Xp": {
+          "instances": 379,
+          "vmCpu": 3810,
+          "gpuCards": 0
+        },
+        "PNV6": {
+          "instances": 262,
+          "vmCpu": 8016,
+          "gpuCards": 0
+        },
+        "HCCPNV6c": {
+          "instances": 57,
+          "vmCpu": 9536,
+          "gpuCards": 456
+        },
+        "HCCPNV4sne": {
+          "instances": 51,
+          "vmCpu": 6324,
+          "gpuCards": 0
+        },
+        "GN6S": {
+          "instances": 552,
+          "vmCpu": 2208,
+          "gpuCards": 0
+        },
+        "PNV4": {
+          "instances": 154,
+          "vmCpu": 4872,
+          "gpuCards": 0
+        },
+        "GC1": {
+          "instances": 177,
+          "vmCpu": 1770,
+          "gpuCards": 0
+        },
+        "GC49": {
+          "instances": 32,
+          "vmCpu": 2156,
+          "gpuCards": 0
+        },
+        "TGC38": {
+          "instances": 131,
+          "vmCpu": 1370,
+          "gpuCards": 0
+        },
+        "PTX2": {
+          "instances": 6,
+          "vmCpu": 768,
+          "gpuCards": 0
+        },
+        "HCCPNV4sn": {
+          "instances": 3,
+          "vmCpu": 696,
+          "gpuCards": 0
+        }
+      },
+      "listLength": 200
+    },
+    "2026-01": {
+      "totalCount": 3762,
+      "totalInstances": 1128346,
+      "totalVmCpu": 30151838,
+      "totalGpuCards": 461029,
+      "topCustomers": [
+        [
+          "比亚迪汽车工业有限公司",
+          {
+            "instances": 397473,
+            "vmCpu": 7957718,
+            "gpuCards": 397451,
+            "families": [
+              "GC49d",
+              "GC49",
+              "PNV5b"
+            ]
+          }
+        ],
+        [
+          "一线信息技术有限公司",
+          {
+            "instances": 11794,
+            "vmCpu": 235880,
+            "gpuCards": 11794,
+            "families": [
+              "GC49d"
+            ]
+          }
+        ],
+        [
+          "美享科技(成都)有限公司",
+          {
+            "instances": 9573,
+            "vmCpu": 76584,
+            "gpuCards": 9573,
+            "families": [
+              "GN7"
+            ]
+          }
+        ],
+        [
+          "北京并行科技股份有限公司",
+          {
+            "instances": 6588,
+            "vmCpu": 80610,
+            "gpuCards": 6588,
+            "families": [
+              "GN10Xp"
+            ]
+          }
+        ],
+        [
+          "深圳市酷开网络科技股份有限公司",
+          {
+            "instances": 5312,
+            "vmCpu": 42496,
+            "gpuCards": 5312,
+            "families": [
+              "GN7"
+            ]
+          }
+        ]
+      ],
+      "familyStats": {
+        "PNV5b": {
+          "instances": 622926,
+          "vmCpu": 20221360,
+          "gpuCards": 0
+        },
+        "GC49d": {
+          "instances": 415911,
+          "vmCpu": 8344280,
+          "gpuCards": 417233
+        },
+        "GI3X": {
+          "instances": 28141,
+          "vmCpu": 900628,
+          "gpuCards": 0
+        },
+        "GN10Xp": {
+          "instances": 14245,
+          "vmCpu": 159490,
+          "gpuCards": 14482
+        },
+        "GN7": {
+          "instances": 21567,
+          "vmCpu": 187776,
+          "gpuCards": 21807
+        },
+        "GN7vw": {
+          "instances": 16358,
+          "vmCpu": 67068,
+          "gpuCards": 0
+        },
+        "HCCPNV6s": {
+          "instances": 144,
+          "vmCpu": 51648,
+          "gpuCards": 0
+        },
+        "HCCPNV4sne": {
+          "instances": 346,
+          "vmCpu": 42904,
+          "gpuCards": 0
+        },
+        "HCCPNV6c": {
+          "instances": 349,
+          "vmCpu": 60800,
+          "gpuCards": 2792
+        },
+        "GN10X": {
+          "instances": 4387,
+          "vmCpu": 35826,
+          "gpuCards": 4483
+        },
+        "GC49": {
+          "instances": 875,
+          "vmCpu": 19866,
+          "gpuCards": 0
+        },
+        "PNV5": {
+          "instances": 369,
+          "vmCpu": 10332,
+          "gpuCards": 0
+        },
+        "HCCPNV4sn": {
+          "instances": 32,
+          "vmCpu": 7424,
+          "gpuCards": 0
+        },
+        "PNV6s": {
+          "instances": 275,
+          "vmCpu": 4400,
+          "gpuCards": 0
+        },
+        "PNV6": {
+          "instances": 321,
+          "vmCpu": 6224,
+          "gpuCards": 0
+        },
+        "TGN10Xp": {
+          "instances": 345,
+          "vmCpu": 3510,
+          "gpuCards": 0
+        },
+        "TGC38": {
+          "instances": 334,
+          "vmCpu": 3410,
+          "gpuCards": 0
+        },
+        "GN6S": {
+          "instances": 842,
+          "vmCpu": 3368,
+          "gpuCards": 0
+        },
+        "GC1": {
+          "instances": 294,
+          "vmCpu": 2940,
+          "gpuCards": 0
+        },
+        "PNV5i": {
+          "instances": 133,
+          "vmCpu": 6576,
+          "gpuCards": 0
+        },
+        "HCCPNV5v": {
+          "instances": 20,
+          "vmCpu": 3440,
+          "gpuCards": 160
+        },
+        "HCCPD1t": {
+          "instances": 4,
+          "vmCpu": 1440,
+          "gpuCards": 0
+        },
+        "PNV4": {
+          "instances": 114,
+          "vmCpu": 3192,
+          "gpuCards": 0
+        },
+        "GC59d": {
+          "instances": 9,
+          "vmCpu": 1728,
+          "gpuCards": 72
+        },
+        "GC88": {
+          "instances": 2,
+          "vmCpu": 1536,
+          "gpuCards": 0
+        },
+        "PTX1": {
+          "instances": 3,
+          "vmCpu": 672,
+          "gpuCards": 0
+        }
+      },
+      "listLength": 200
+    },
+    "2025-12": {
+      "totalCount": 3938,
+      "totalInstances": 222290,
+      "totalVmCpu": 5059970,
+      "totalGpuCards": 84158,
+      "topCustomers": [
+        [
+          "一线信息技术有限公司",
+          {
+            "instances": 24255,
+            "vmCpu": 488376,
+            "gpuCards": 24246,
+            "families": [
+              "GC49d",
+              "PNV5b"
+            ]
+          }
+        ],
+        [
+          "美享科技(成都)有限公司",
+          {
+            "instances": 15745,
+            "vmCpu": 125960,
+            "gpuCards": 15745,
+            "families": [
+              "GN7"
+            ]
+          }
+        ],
+        [
+          "深圳市酷开网络科技股份有限公司",
+          {
+            "instances": 8744,
+            "vmCpu": 69952,
+            "gpuCards": 8744,
+            "families": [
+              "GN7"
+            ]
+          }
+        ],
+        [
+          "深度势能科技(深圳)有限公司",
+          {
+            "instances": 6309,
+            "vmCpu": 91694,
+            "gpuCards": 4840,
+            "families": [
+              "PNV5b",
+              "GN10Xp",
+              "GN7",
+              "GN10X"
+            ]
+          }
+        ],
+        [
+          "上海蜜度数字科技有限公司",
+          {
+            "instances": 39393,
+            "vmCpu": 1219680,
+            "gpuCards": 3421,
+            "families": [
+              "GI3X",
+              "GN7"
+            ]
+          }
+        ]
+      ],
+      "familyStats": {
+        "GI3X": {
+          "instances": 36021,
+          "vmCpu": 1153368,
+          "gpuCards": 0
+        },
+        "GC49d": {
+          "instances": 29581,
+          "vmCpu": 597964,
+          "gpuCards": 29946
+        },
+        "PNV5b": {
+          "instances": 60825,
+          "vmCpu": 2154128,
+          "gpuCards": 0
+        },
+        "PNV6s": {
+          "instances": 17980,
+          "vmCpu": 296880,
+          "gpuCards": 0
+        },
+        "GN7": {
+          "instances": 37404,
+          "vmCpu": 348552,
+          "gpuCards": 37557
+        },
+        "PNV5": {
+          "instances": 3923,
+          "vmCpu": 109900,
+          "gpuCards": 0
+        },
+        "GN7vw": {
+          "instances": 18777,
+          "vmCpu": 75732,
+          "gpuCards": 0
+        },
+        "HCCPNV6c": {
+          "instances": 438,
+          "vmCpu": 81216,
+          "gpuCards": 3504
+        },
+        "GN10Xp": {
+          "instances": 7405,
+          "vmCpu": 78360,
+          "gpuCards": 7405
+        },
+        "GC49": {
+          "instances": 1507,
+          "vmCpu": 33792,
+          "gpuCards": 0
+        },
+        "PNV5i": {
+          "instances": 237,
+          "vmCpu": 22752,
+          "gpuCards": 0
+        },
+        "GN10X": {
+          "instances": 5276,
+          "vmCpu": 42476,
+          "gpuCards": 5276
+        },
+        "PNV5me": {
+          "instances": 13,
+          "vmCpu": 4992,
+          "gpuCards": 0
+        },
+        "HCCPNV5v": {
+          "instances": 24,
+          "vmCpu": 4128,
+          "gpuCards": 192
+        },
+        "GC1": {
+          "instances": 382,
+          "vmCpu": 3820,
+          "gpuCards": 0
+        },
+        "PNV6": {
+          "instances": 458,
+          "vmCpu": 14128,
+          "gpuCards": 0
+        },
+        "HCCPNV4sn": {
+          "instances": 21,
+          "vmCpu": 4872,
+          "gpuCards": 0
+        },
+        "TGC38": {
+          "instances": 295,
+          "vmCpu": 2950,
+          "gpuCards": 0
+        },
+        "GN6S": {
+          "instances": 731,
+          "vmCpu": 2924,
+          "gpuCards": 0
+        },
+        "PNV4": {
+          "instances": 339,
+          "vmCpu": 9940,
+          "gpuCards": 0
+        },
+        "TGN10Xp": {
+          "instances": 248,
+          "vmCpu": 2700,
+          "gpuCards": 0
+        },
+        "PTX1": {
+          "instances": 14,
+          "vmCpu": 3136,
+          "gpuCards": 0
+        },
+        "GN8": {
+          "instances": 246,
+          "vmCpu": 1476,
+          "gpuCards": 246
+        },
+        "HCCPNV4sne": {
+          "instances": 38,
+          "vmCpu": 4712,
+          "gpuCards": 0
+        },
+        "GNV4": {
+          "instances": 89,
+          "vmCpu": 1068,
+          "gpuCards": 0
+        },
+        "HCCPNV5vp": {
+          "instances": 5,
+          "vmCpu": 1000,
+          "gpuCards": 0
+        },
+        "HCCPH1": {
+          "instances": 5,
+          "vmCpu": 860,
+          "gpuCards": 0
+        },
+        "HCCPNV6s": {
+          "instances": 2,
+          "vmCpu": 768,
+          "gpuCards": 0
+        },
+        "HCCPD1t": {
+          "instances": 2,
+          "vmCpu": 720,
+          "gpuCards": 0
+        },
+        "GT4": {
+          "instances": 4,
+          "vmCpu": 656,
+          "gpuCards": 32
+        }
+      },
+      "listLength": 200
+    },
+    "2025-11": {
+      "totalCount": 4279,
+      "totalInstances": 227304,
+      "totalVmCpu": 5228870,
+      "totalGpuCards": 105370,
+      "topCustomers": [
+        [
+          "上海蜜度数字科技有限公司",
+          {
+            "instances": 29505,
+            "vmCpu": 591780,
+            "gpuCards": 40889,
+            "families": [
+              "GN7",
+              "GN10Xp"
+            ]
+          }
+        ],
+        [
+          "美享科技(成都)有限公司",
+          {
+            "instances": 14699,
+            "vmCpu": 118130,
+            "gpuCards": 14699,
+            "families": [
+              "GN7",
+              "GN10Xp"
+            ]
+          }
+        ],
+        [
+          "一线信息技术有限公司",
+          {
+            "instances": 7871,
+            "vmCpu": 191636,
+            "gpuCards": 7777,
+            "families": [
+              "GC49d",
+              "PNV5b"
+            ]
+          }
+        ],
+        [
+          "深圳市酷开网络科技股份有限公司",
+          {
+            "instances": 6729,
+            "vmCpu": 53832,
+            "gpuCards": 6729,
+            "families": [
+              "GN7"
+            ]
+          }
+        ],
+        [
+          "嘉兴新生纪智能科技有限公司",
+          {
+            "instances": 4473,
+            "vmCpu": 35784,
+            "gpuCards": 4473,
+            "families": [
+              "GN7"
+            ]
+          }
+        ]
+      ],
+      "familyStats": {
+        "PNV5b": {
+          "instances": 97154,
+          "vmCpu": 3400144,
+          "gpuCards": 0
+        },
+        "GN7": {
+          "instances": 50364,
+          "vmCpu": 626008,
+          "gpuCards": 50442
+        },
+        "PNV6s": {
+          "instances": 6676,
+          "vmCpu": 106816,
+          "gpuCards": 0
+        },
+        "GN10Xp": {
+          "instances": 20853,
+          "vmCpu": 343000,
+          "gpuCards": 32428
+        },
+        "GN7vw": {
+          "instances": 24780,
+          "vmCpu": 99120,
+          "gpuCards": 0
+        },
+        "GC49d": {
+          "instances": 15788,
+          "vmCpu": 315920,
+          "gpuCards": 15788
+        },
+        "GC49": {
+          "instances": 3395,
+          "vmCpu": 75262,
+          "gpuCards": 0
+        },
+        "PNV5i": {
+          "instances": 345,
+          "vmCpu": 41760,
+          "gpuCards": 0
+        },
+        "HCCPNV6c": {
+          "instances": 424,
+          "vmCpu": 60160,
+          "gpuCards": 3392
+        },
+        "PNV5me": {
+          "instances": 75,
+          "vmCpu": 28800,
+          "gpuCards": 0
+        },
+        "HCCPNV6s": {
+          "instances": 97,
+          "vmCpu": 19200,
+          "gpuCards": 0
+        },
+        "GN10X": {
+          "instances": 2832,
+          "vmCpu": 26428,
+          "gpuCards": 3032
+        },
+        "PNV5": {
+          "instances": 473,
+          "vmCpu": 13244,
+          "gpuCards": 0
+        },
+        "PNV4": {
+          "instances": 604,
+          "vmCpu": 16912,
+          "gpuCards": 0
+        },
+        "PNV6": {
+          "instances": 623,
+          "vmCpu": 15104,
+          "gpuCards": 0
+        },
+        "GN6S": {
+          "instances": 1430,
+          "vmCpu": 5720,
+          "gpuCards": 0
+        },
+        "GC1": {
+          "instances": 425,
+          "vmCpu": 4250,
+          "gpuCards": 0
+        },
+        "TGN10Xp": {
+          "instances": 330,
+          "vmCpu": 3840,
+          "gpuCards": 0
+        },
+        "HCCPNV5v": {
+          "instances": 21,
+          "vmCpu": 3612,
+          "gpuCards": 168
+        },
+        "TGC38": {
+          "instances": 325,
+          "vmCpu": 3250,
+          "gpuCards": 0
+        },
+        "HCCPD1t": {
+          "instances": 9,
+          "vmCpu": 3240,
+          "gpuCards": 0
+        },
+        "HCCPNV4sne": {
+          "instances": 79,
+          "vmCpu": 9796,
+          "gpuCards": 0
+        },
+        "HCCPH1": {
+          "instances": 22,
+          "vmCpu": 3784,
+          "gpuCards": 0
+        },
+        "GI3X": {
+          "instances": 55,
+          "vmCpu": 1760,
+          "gpuCards": 0
+        },
+        "GT4": {
+          "instances": 60,
+          "vmCpu": 960,
+          "gpuCards": 120
+        },
+        "GNV4": {
+          "instances": 65,
+          "vmCpu": 780,
+          "gpuCards": 0
+        }
+      },
+      "listLength": 200
+    },
+    "2025-10": {
+      "totalCount": 4311,
+      "totalInstances": 260319,
+      "totalVmCpu": 7785608,
+      "totalGpuCards": 78985,
+      "topCustomers": [
+        [
+          "美享科技(成都)有限公司",
+          {
+            "instances": 13571,
+            "vmCpu": 108820,
+            "gpuCards": 13571,
+            "families": [
+              "GN7",
+              "GN10Xp"
+            ]
+          }
+        ],
+        [
+          "北京并行科技股份有限公司",
+          {
+            "instances": 6521,
+            "vmCpu": 89830,
+            "gpuCards": 9870,
+            "families": [
+              "GN10Xp",
+              "GN10X"
+            ]
+          }
+        ],
+        [
+          "深圳市酷开网络科技股份有限公司",
+          {
+            "instances": 6679,
+            "vmCpu": 53432,
+            "gpuCards": 6679,
+            "families": [
+              "GN7"
+            ]
+          }
+        ],
+        [
+          "嘉兴新生纪智能科技有限公司",
+          {
+            "instances": 5484,
+            "vmCpu": 43872,
+            "gpuCards": 5484,
+            "families": [
+              "GN7"
+            ]
+          }
+        ],
+        [
+          "江西世网行科技有限公司",
+          {
+            "instances": 3874,
+            "vmCpu": 36124,
+            "gpuCards": 3874,
+            "families": [
+              "GN10Xp",
+              "GN10X"
+            ]
+          }
+        ]
+      ],
+      "familyStats": {
+        "TGC37m": {
+          "instances": 99209,
+          "vmCpu": 4365196,
+          "gpuCards": 0
+        },
+        "PNV5b": {
+          "instances": 58362,
+          "vmCpu": 2201008,
+          "gpuCards": 0
+        },
+        "GN7": {
+          "instances": 41265,
+          "vmCpu": 397176,
+          "gpuCards": 41310
+        },
+        "GN7vw": {
+          "instances": 21771,
+          "vmCpu": 88020,
+          "gpuCards": 0
+        },
+        "GN10Xp": {
+          "instances": 9086,
+          "vmCpu": 114650,
+          "gpuCards": 12678
+        },
+        "GC49d": {
+          "instances": 12102,
+          "vmCpu": 253904,
+          "gpuCards": 12951
+        },
+        "GN10X": {
+          "instances": 8149,
+          "vmCpu": 77276,
+          "gpuCards": 8278
+        },
+        "GC49": {
+          "instances": 2600,
+          "vmCpu": 57838,
+          "gpuCards": 0
+        },
+        "PNV6s": {
+          "instances": 1396,
+          "vmCpu": 22336,
+          "gpuCards": 0
+        },
+        "HCCPNV6s": {
+          "instances": 169,
+          "vmCpu": 38272,
+          "gpuCards": 0
+        },
+        "PNV5i": {
+          "instances": 222,
+          "vmCpu": 27072,
+          "gpuCards": 0
+        },
+        "PNV5me": {
+          "instances": 47,
+          "vmCpu": 18048,
+          "gpuCards": 0
+        },
+        "HCCPNV6c": {
+          "instances": 285,
+          "vmCpu": 39680,
+          "gpuCards": 2280
+        },
+        "PNV6": {
+          "instances": 1366,
+          "vmCpu": 28000,
+          "gpuCards": 0
+        },
+        "GNV4": {
+          "instances": 774,
+          "vmCpu": 9288,
+          "gpuCards": 0
+        },
+        "GN8": {
+          "instances": 1292,
+          "vmCpu": 7752,
+          "gpuCards": 1292
+        },
+        "GI3X": {
+          "instances": 139,
+          "vmCpu": 8682,
+          "gpuCards": 0
+        },
+        "HCCPNV4sn": {
+          "instances": 19,
+          "vmCpu": 4408,
+          "gpuCards": 0
+        },
+        "HCCPNV4sne": {
+          "instances": 49,
+          "vmCpu": 6076,
+          "gpuCards": 0
+        },
+        "GN6S": {
+          "instances": 1184,
+          "vmCpu": 4736,
+          "gpuCards": 0
+        },
+        "PNV4": {
+          "instances": 214,
+          "vmCpu": 5992,
+          "gpuCards": 0
+        },
+        "TGN10Xp": {
+          "instances": 213,
+          "vmCpu": 2210,
+          "gpuCards": 0
+        },
+        "GC1": {
+          "instances": 290,
+          "vmCpu": 2900,
+          "gpuCards": 0
+        },
+        "GT4": {
+          "instances": 98,
+          "vmCpu": 1568,
+          "gpuCards": 196
+        },
+        "HCCPH1": {
+          "instances": 8,
+          "vmCpu": 1376,
+          "gpuCards": 0
+        },
+        "PTX1": {
+          "instances": 6,
+          "vmCpu": 1344,
+          "gpuCards": 0
+        },
+        "HCCPNV5vp": {
+          "instances": 4,
+          "vmCpu": 800,
+          "gpuCards": 0
+        }
+      },
+      "listLength": 200
+    },
+    "2025-09": {
+      "totalCount": 4182,
+      "totalInstances": 188082,
+      "totalVmCpu": 3784138,
+      "totalGpuCards": 118588,
+      "topCustomers": [
+        [
+          "美享科技(成都)有限公司",
+          {
+            "instances": 15181,
+            "vmCpu": 121448,
+            "gpuCards": 15181,
+            "families": [
+              "GN7"
+            ]
+          }
+        ],
+        [
+          "北京并行科技股份有限公司",
+          {
+            "instances": 7364,
+            "vmCpu": 128750,
+            "gpuCards": 14728,
+            "families": [
+              "GN10X",
+              "GN10Xp"
+            ]
+          }
+        ],
+        [
+          "成都字节星云科技有限公司",
+          {
+            "instances": 13382,
+            "vmCpu": 107056,
+            "gpuCards": 13382,
+            "families": [
+              "GN10X",
+              "GN7"
+            ]
+          }
+        ],
+        [
+          "上海蜜度数字科技有限公司",
+          {
+            "instances": 11610,
+            "vmCpu": 232200,
+            "gpuCards": 11610,
+            "families": [
+              "GN7"
+            ]
+          }
+        ],
+        [
+          "上海招鲤科技有限公司",
+          {
+            "instances": 5486,
+            "vmCpu": 111496,
+            "gpuCards": 10766,
+            "families": [
+              "GN10Xp",
+              "PNV4"
+            ]
+          }
+        ]
+      ],
+      "familyStats": {
+        "PNV5b": {
+          "instances": 54987,
+          "vmCpu": 2104768,
+          "gpuCards": 0
+        },
+        "GN7": {
+          "instances": 51678,
+          "vmCpu": 620280,
+          "gpuCards": 51678
+        },
+        "GN10Xp": {
+          "instances": 13586,
+          "vmCpu": 225220,
+          "gpuCards": 22616
+        },
+        "GN10X": {
+          "instances": 23854,
+          "vmCpu": 229310,
+          "gpuCards": 28436
+        },
+        "GN7vw": {
+          "instances": 23439,
+          "vmCpu": 93780,
+          "gpuCards": 0
+        },
+        "GC49d": {
+          "instances": 14210,
+          "vmCpu": 290096,
+          "gpuCards": 14535
+        },
+        "HCCPNV6s": {
+          "instances": 113,
+          "vmCpu": 41856,
+          "gpuCards": 0
+        },
+        "GC49": {
+          "instances": 1795,
+          "vmCpu": 40392,
+          "gpuCards": 0
+        },
+        "PNV5i": {
+          "instances": 111,
+          "vmCpu": 24480,
+          "gpuCards": 0
+        },
+        "HCCPNV4sn": {
+          "instances": 30,
+          "vmCpu": 6960,
+          "gpuCards": 0
+        },
+        "PNV6": {
+          "instances": 377,
+          "vmCpu": 26496,
+          "gpuCards": 0
+        },
+        "HCCPNV5v": {
+          "instances": 39,
+          "vmCpu": 6708,
+          "gpuCards": 312
+        },
+        "GN8": {
+          "instances": 779,
+          "vmCpu": 4674,
+          "gpuCards": 779
+        },
+        "TGN10Xp": {
+          "instances": 422,
+          "vmCpu": 4320,
+          "gpuCards": 0
+        },
+        "PTX1": {
+          "instances": 19,
+          "vmCpu": 4256,
+          "gpuCards": 0
+        },
+        "PNV4": {
+          "instances": 876,
+          "vmCpu": 25480,
+          "gpuCards": 0
+        },
+        "TGC37m": {
+          "instances": 176,
+          "vmCpu": 7744,
+          "gpuCards": 0
+        },
+        "GN6S": {
+          "instances": 789,
+          "vmCpu": 3156,
+          "gpuCards": 0
+        },
+        "PNV6s": {
+          "instances": 8,
+          "vmCpu": 3072,
+          "gpuCards": 0
+        },
+        "GNV4": {
+          "instances": 248,
+          "vmCpu": 2976,
+          "gpuCards": 0
+        },
+        "GC1": {
+          "instances": 283,
+          "vmCpu": 2830,
+          "gpuCards": 0
+        },
+        "HCCPNV6c": {
+          "instances": 29,
+          "vmCpu": 3968,
+          "gpuCards": 232
+        },
+        "GI3X": {
+          "instances": 93,
+          "vmCpu": 2976,
+          "gpuCards": 0
+        },
+        "HCCPNV4sne": {
+          "instances": 50,
+          "vmCpu": 6200,
+          "gpuCards": 0
+        },
+        "HCCPNV5vp": {
+          "instances": 6,
+          "vmCpu": 1200,
+          "gpuCards": 0
+        },
+        "TGC38": {
+          "instances": 85,
+          "vmCpu": 940,
+          "gpuCards": 0
+        }
+      },
+      "listLength": 200
+    },
+    "2025-08": {
+      "totalCount": 4448,
+      "totalInstances": 207076,
+      "totalVmCpu": 3758184,
+      "totalGpuCards": 142647,
+      "topCustomers": [
+        [
+          "深势科技(天津)有限公司",
+          {
+            "instances": 43950,
+            "vmCpu": 366612,
+            "gpuCards": 43950,
+            "families": [
+              "GN10X",
+              "GN7",
+              "GN10Xp"
+            ]
+          }
+        ],
+        [
+          "成都字节星云科技有限公司",
+          {
+            "instances": 18959,
+            "vmCpu": 151672,
+            "gpuCards": 18959,
+            "families": [
+              "GN7",
+              "GN10X"
+            ]
+          }
+        ],
+        [
+          "美享科技(成都)有限公司",
+          {
+            "instances": 17635,
+            "vmCpu": 141080,
+            "gpuCards": 17635,
+            "families": [
+              "GN7"
+            ]
+          }
+        ],
+        [
+          "上海招鲤科技有限公司",
+          {
+            "instances": 5009,
+            "vmCpu": 110396,
+            "gpuCards": 9200,
+            "families": [
+              "GN10Xp",
+              "PNV4"
+            ]
+          }
+        ],
+        [
+          "深圳市酷开网络科技股份有限公司",
+          {
+            "instances": 8209,
+            "vmCpu": 65672,
+            "gpuCards": 8209,
+            "families": [
+              "GN7"
+            ]
+          }
+        ]
+      ],
+      "familyStats": {
+        "PNV5b": {
+          "instances": 48711,
+          "vmCpu": 1885088,
+          "gpuCards": 0
+        },
+        "GN10X": {
+          "instances": 51843,
+          "vmCpu": 419204,
+          "gpuCards": 52312
+        },
+        "GN7": {
+          "instances": 55962,
+          "vmCpu": 561436,
+          "gpuCards": 56232
+        },
+        "GN10Xp": {
+          "instances": 13675,
+          "vmCpu": 191470,
+          "gpuCards": 18596
+        },
+        "HCCPNV6s": {
+          "instances": 236,
+          "vmCpu": 87040,
+          "gpuCards": 0
+        },
+        "GN7vw": {
+          "instances": 18845,
+          "vmCpu": 75464,
+          "gpuCards": 0
+        },
+        "GC49d": {
+          "instances": 10380,
+          "vmCpu": 297408,
+          "gpuCards": 14643
+        },
+        "GC49": {
+          "instances": 1607,
+          "vmCpu": 49118,
+          "gpuCards": 0
+        },
+        "TGC37m": {
+          "instances": 1082,
+          "vmCpu": 47608,
+          "gpuCards": 0
+        },
+        "PNV4": {
+          "instances": 1481,
+          "vmCpu": 50008,
+          "gpuCards": 0
+        },
+        "PNV5i": {
+          "instances": 358,
+          "vmCpu": 21888,
+          "gpuCards": 0
+        },
+        "HCCPNV6c": {
+          "instances": 73,
+          "vmCpu": 9344,
+          "gpuCards": 584
+        },
+        "PNV6": {
+          "instances": 437,
+          "vmCpu": 22560,
+          "gpuCards": 0
+        },
+        "GN6S": {
+          "instances": 1156,
+          "vmCpu": 4624,
+          "gpuCards": 0
+        },
+        "HCCPNV5v": {
+          "instances": 35,
+          "vmCpu": 6020,
+          "gpuCards": 280
+        },
+        "GNV4": {
+          "instances": 312,
+          "vmCpu": 3744,
+          "gpuCards": 0
+        },
+        "HCCPNV5vn": {
+          "instances": 18,
+          "vmCpu": 3600,
+          "gpuCards": 0
+        },
+        "TGN10Xp": {
+          "instances": 319,
+          "vmCpu": 3210,
+          "gpuCards": 0
+        },
+        "HCCPNV4sn": {
+          "instances": 15,
+          "vmCpu": 3480,
+          "gpuCards": 0
+        },
+        "PNV6s": {
+          "instances": 9,
+          "vmCpu": 2176,
+          "gpuCards": 0
+        },
+        "GC1": {
+          "instances": 361,
+          "vmCpu": 3610,
+          "gpuCards": 0
+        },
+        "GI3X": {
+          "instances": 21,
+          "vmCpu": 1890,
+          "gpuCards": 0
+        },
+        "HCCPNV5vp": {
+          "instances": 9,
+          "vmCpu": 1800,
+          "gpuCards": 0
+        },
+        "PNV5me": {
+          "instances": 4,
+          "vmCpu": 1536,
+          "gpuCards": 0
+        },
+        "HCCPNV4sne": {
+          "instances": 22,
+          "vmCpu": 2728,
+          "gpuCards": 0
+        },
+        "PTX1": {
+          "instances": 13,
+          "vmCpu": 1120,
+          "gpuCards": 0
+        },
+        "TGC38": {
+          "instances": 92,
+          "vmCpu": 1010,
+          "gpuCards": 0
+        }
+      },
+      "listLength": 200
+    },
+    "2025-07": {
+      "totalCount": 4578,
+      "totalInstances": 265593,
+      "totalVmCpu": 4717410,
+      "totalGpuCards": 177843,
+      "topCustomers": [
+        [
+          "深势科技(天津)有限公司",
+          {
+            "instances": 72845,
+            "vmCpu": 626568,
+            "gpuCards": 72845,
+            "families": [
+              "GN10X",
+              "GN10Xp",
+              "GN7"
+            ]
+          }
+        ],
+        [
+          "成都字节星云科技有限公司",
+          {
+            "instances": 23406,
+            "vmCpu": 187248,
+            "gpuCards": 23406,
+            "families": [
+              "GN7"
+            ]
+          }
+        ],
+        [
+          "上海招鲤科技有限公司",
+          {
+            "instances": 7585,
+            "vmCpu": 175252,
+            "gpuCards": 12474,
+            "families": [
+              "GN10Xp",
+              "PNV4"
+            ]
+          }
+        ],
+        [
+          "武汉市顾馨源企业管理有限公司",
+          {
+            "instances": 15120,
+            "vmCpu": 437668,
+            "gpuCards": 10289,
+            "families": [
+              "PNV5b",
+              "GC49d"
+            ]
+          }
+        ],
+        [
+          "美享科技(成都)有限公司",
+          {
+            "instances": 9454,
+            "vmCpu": 75632,
+            "gpuCards": 9454,
+            "families": [
+              "GN7"
+            ]
+          }
+        ]
+      ],
+      "familyStats": {
+        "PNV5b": {
+          "instances": 56313,
+          "vmCpu": 2272240,
+          "gpuCards": 0
+        },
+        "GN10X": {
+          "instances": 65508,
+          "vmCpu": 529010,
+          "gpuCards": 65951
+        },
+        "GN7": {
+          "instances": 59934,
+          "vmCpu": 521912,
+          "gpuCards": 59966
+        },
+        "GC49d": {
+          "instances": 17206,
+          "vmCpu": 397456,
+          "gpuCards": 19419
+        },
+        "GN10Xp": {
+          "instances": 22795,
+          "vmCpu": 308700,
+          "gpuCards": 30627
+        },
+        "HCCPNV6s": {
+          "instances": 543,
+          "vmCpu": 106496,
+          "gpuCards": 0
+        },
+        "GN7vw": {
+          "instances": 29299,
+          "vmCpu": 124096,
+          "gpuCards": 0
+        },
+        "TGC37m": {
+          "instances": 3047,
+          "vmCpu": 134068,
+          "gpuCards": 0
+        },
+        "HCCPNV4sne": {
+          "instances": 530,
+          "vmCpu": 65720,
+          "gpuCards": 0
+        },
+        "PNV4": {
+          "instances": 3667,
+          "vmCpu": 120624,
+          "gpuCards": 0
+        },
+        "GNV4": {
+          "instances": 2764,
+          "vmCpu": 33168,
+          "gpuCards": 0
+        },
+        "HCCPNV6c": {
+          "instances": 128,
+          "vmCpu": 16384,
+          "gpuCards": 1024
+        },
+        "HCCPNV5v": {
+          "instances": 107,
+          "vmCpu": 18404,
+          "gpuCards": 856
+        },
+        "PNV6": {
+          "instances": 813,
+          "vmCpu": 23824,
+          "gpuCards": 0
+        },
+        "GC1": {
+          "instances": 796,
+          "vmCpu": 7960,
+          "gpuCards": 0
+        },
+        "GN6S": {
+          "instances": 1137,
+          "vmCpu": 4548,
+          "gpuCards": 0
+        },
+        "TGN10Xp": {
+          "instances": 424,
+          "vmCpu": 4270,
+          "gpuCards": 0
+        },
+        "PNV5i": {
+          "instances": 108,
+          "vmCpu": 5184,
+          "gpuCards": 0
+        },
+        "GC49": {
+          "instances": 33,
+          "vmCpu": 3696,
+          "gpuCards": 0
+        },
+        "TGN10X": {
+          "instances": 96,
+          "vmCpu": 6912,
+          "gpuCards": 0
+        },
+        "HCCPNV4sn": {
+          "instances": 28,
+          "vmCpu": 6496,
+          "gpuCards": 0
+        },
+        "TGC38": {
+          "instances": 241,
+          "vmCpu": 2530,
+          "gpuCards": 0
+        },
+        "HCCPNV5vn": {
+          "instances": 10,
+          "vmCpu": 2000,
+          "gpuCards": 0
+        },
+        "TGN7": {
+          "instances": 66,
+          "vmCpu": 1712,
+          "gpuCards": 0
+        }
+      },
+      "listLength": 200
+    },
+    "2025-06": {
+      "totalCount": 4619,
+      "totalInstances": 218339,
+      "totalVmCpu": 3017812,
+      "totalGpuCards": 146608,
+      "topCustomers": [
+        [
+          "深势科技(天津)有限公司",
+          {
+            "instances": 67584,
+            "vmCpu": 632790,
+            "gpuCards": 67584,
+            "families": [
+              "GN10X",
+              "GN7",
+              "GN10Xp"
+            ]
+          }
+        ],
+        [
+          "成都字节星云科技有限公司",
+          {
+            "instances": 18068,
+            "vmCpu": 144544,
+            "gpuCards": 18068,
+            "families": [
+              "GN7"
+            ]
+          }
+        ],
+        [
+          "美享科技(成都)有限公司",
+          {
+            "instances": 10746,
+            "vmCpu": 85968,
+            "gpuCards": 10746,
+            "families": [
+              "GN7"
+            ]
+          }
+        ],
+        [
+          "上海招鲤科技有限公司",
+          {
+            "instances": 4491,
+            "vmCpu": 149576,
+            "gpuCards": 5362,
+            "families": [
+              "PNV4",
+              "GN10Xp"
+            ]
+          }
+        ],
+        [
+          "北京荣大科技股份有限公司",
+          {
+            "instances": 5426,
+            "vmCpu": 58704,
+            "gpuCards": 5224,
+            "families": [
+              "GN10Xp",
+              "PNV5b"
+            ]
+          }
+        ]
+      ],
+      "familyStats": {
+        "PNV5b": {
+          "instances": 19738,
+          "vmCpu": 984320,
+          "gpuCards": 0
+        },
+        "GN10X": {
+          "instances": 52618,
+          "vmCpu": 421644,
+          "gpuCards": 52723
+        },
+        "GN7": {
+          "instances": 56392,
+          "vmCpu": 538712,
+          "gpuCards": 57088
+        },
+        "GNV4": {
+          "instances": 14279,
+          "vmCpu": 171348,
+          "gpuCards": 0
+        },
+        "PNV4": {
+          "instances": 6422,
+          "vmCpu": 231896,
+          "gpuCards": 0
+        },
+        "GN7vw": {
+          "instances": 34474,
+          "vmCpu": 141024,
+          "gpuCards": 0
+        },
+        "GN10Xp": {
+          "instances": 25280,
+          "vmCpu": 290180,
+          "gpuCards": 28498
+        },
+        "GC49d": {
+          "instances": 5401,
+          "vmCpu": 138060,
+          "gpuCards": 7123
+        },
+        "HCCPNV5v": {
+          "instances": 71,
+          "vmCpu": 12212,
+          "gpuCards": 568
+        },
+        "GC1": {
+          "instances": 835,
+          "vmCpu": 8350,
+          "gpuCards": 0
+        },
+        "HCCPNV6s": {
+          "instances": 46,
+          "vmCpu": 16640,
+          "gpuCards": 0
+        },
+        "TGN10Xp": {
+          "instances": 585,
+          "vmCpu": 6210,
+          "gpuCards": 0
+        },
+        "GN6S": {
+          "instances": 1189,
+          "vmCpu": 4756,
+          "gpuCards": 0
+        },
+        "HCCPNV6c": {
+          "instances": 42,
+          "vmCpu": 5376,
+          "gpuCards": 336
+        },
+        "PNV6": {
+          "instances": 724,
+          "vmCpu": 27152,
+          "gpuCards": 0
+        },
+        "HCCPNV5vp": {
+          "instances": 18,
+          "vmCpu": 3600,
+          "gpuCards": 0
+        },
+        "PNV5me": {
+          "instances": 9,
+          "vmCpu": 3456,
+          "gpuCards": 0
+        },
+        "HCCPNV5vn": {
+          "instances": 15,
+          "vmCpu": 3000,
+          "gpuCards": 0
+        },
+        "GC49": {
+          "instances": 12,
+          "vmCpu": 2112,
+          "gpuCards": 0
+        },
+        "HCCPNV4sn": {
+          "instances": 6,
+          "vmCpu": 1392,
+          "gpuCards": 0
+        },
+        "TGC37m": {
+          "instances": 78,
+          "vmCpu": 3432,
+          "gpuCards": 0
+        },
+        "GT4": {
+          "instances": 97,
+          "vmCpu": 1948,
+          "gpuCards": 272
+        },
+        "HCCPNV4sne": {
+          "instances": 8,
+          "vmCpu": 992,
+          "gpuCards": 0
+        }
+      },
+      "listLength": 200
+    },
+    "2025-05": {
+      "totalCount": 5073,
+      "totalInstances": 256234,
+      "totalVmCpu": 3053342,
+      "totalGpuCards": 185351,
+      "topCustomers": [
+        [
+          "深势科技(天津)有限公司",
+          {
+            "instances": 51511,
+            "vmCpu": 491062,
+            "gpuCards": 51511,
+            "families": [
+              "GN10X",
+              "GN7",
+              "GN10Xp"
+            ]
+          }
+        ],
+        [
+          "北京和气聚力智能科技有限公司",
+          {
+            "instances": 42904,
+            "vmCpu": 429040,
+            "gpuCards": 42904,
+            "families": [
+              "GN10Xp"
+            ]
+          }
+        ],
+        [
+          "成都字节星云科技有限公司",
+          {
+            "instances": 19183,
+            "vmCpu": 153464,
+            "gpuCards": 19183,
+            "families": [
+              "GN7",
+              "GN10X"
+            ]
+          }
+        ],
+        [
+          "北京荣大科技股份有限公司",
+          {
+            "instances": 15663,
+            "vmCpu": 173460,
+            "gpuCards": 14898,
+            "families": [
+              "GN10Xp",
+              "PNV5b"
+            ]
+          }
+        ],
+        [
+          "美享科技(成都)有限公司",
+          {
+            "instances": 14222,
+            "vmCpu": 113776,
+            "gpuCards": 14222,
+            "families": [
+              "GN7"
+            ]
+          }
+        ]
+      ],
+      "familyStats": {
+        "GN10X": {
+          "instances": 45860,
+          "vmCpu": 369172,
+          "gpuCards": 45935
+        },
+        "PNV4": {
+          "instances": 10368,
+          "vmCpu": 376404,
+          "gpuCards": 0
+        },
+        "GN10Xp": {
+          "instances": 69161,
+          "vmCpu": 712090,
+          "gpuCards": 71197
+        },
+        "GN7": {
+          "instances": 63417,
+          "vmCpu": 589484,
+          "gpuCards": 63597
+        },
+        "PNV5b": {
+          "instances": 13108,
+          "vmCpu": 497024,
+          "gpuCards": 0
+        },
+        "GN7vw": {
+          "instances": 40111,
+          "vmCpu": 174668,
+          "gpuCards": 0
+        },
+        "GNV4": {
+          "instances": 7529,
+          "vmCpu": 90348,
+          "gpuCards": 0
+        },
+        "GC49d": {
+          "instances": 1597,
+          "vmCpu": 63560,
+          "gpuCards": 3170
+        },
+        "TGC37m": {
+          "instances": 554,
+          "vmCpu": 24376,
+          "gpuCards": 0
+        },
+        "PNV5i": {
+          "instances": 50,
+          "vmCpu": 19200,
+          "gpuCards": 0
+        },
+        "HCCPNV5v": {
+          "instances": 129,
+          "vmCpu": 22188,
+          "gpuCards": 1032
+        },
+        "HCCPNV6s": {
+          "instances": 32,
+          "vmCpu": 12288,
+          "gpuCards": 0
+        },
+        "HCCPNV4ane": {
+          "instances": 45,
+          "vmCpu": 10440,
+          "gpuCards": 0
+        },
+        "PNV6": {
+          "instances": 487,
+          "vmCpu": 34784,
+          "gpuCards": 0
+        },
+        "GN6S": {
+          "instances": 2022,
+          "vmCpu": 8088,
+          "gpuCards": 0
+        },
+        "GC1": {
+          "instances": 809,
+          "vmCpu": 8870,
+          "gpuCards": 0
+        },
+        "TGN10Xp": {
+          "instances": 638,
+          "vmCpu": 6600,
+          "gpuCards": 0
+        },
+        "GC49": {
+          "instances": 107,
+          "vmCpu": 14234,
+          "gpuCards": 0
+        },
+        "HCCPNV4sne": {
+          "instances": 40,
+          "vmCpu": 4960,
+          "gpuCards": 0
+        },
+        "HCCPNV4sn": {
+          "instances": 22,
+          "vmCpu": 5104,
+          "gpuCards": 0
+        },
+        "HCCPNV6c": {
+          "instances": 39,
+          "vmCpu": 4992,
+          "gpuCards": 312
+        },
+        "HCCPNV5vn": {
+          "instances": 12,
+          "vmCpu": 2400,
+          "gpuCards": 0
+        },
+        "GNV4v": {
+          "instances": 43,
+          "vmCpu": 1204,
+          "gpuCards": 0
+        },
+        "GT4": {
+          "instances": 54,
+          "vmCpu": 864,
+          "gpuCards": 108
+        }
+      },
+      "listLength": 200
+    }
+  }
+}

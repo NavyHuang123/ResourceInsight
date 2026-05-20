@@ -1,0 +1,296 @@
+{
+  "probeTime": "2026-05-16T22:10:46.433Z",
+  "gpuMapping": {},
+  "eduDept2Customers": [
+    {
+      "name": "小船出海教育科技(北京)有限公司",
+      "appId": "1253445850",
+      "instances": 193,
+      "vmCpu": 47808,
+      "gpuCards": 1544,
+      "families": {
+        "GC59c": {
+          "count": 184,
+          "vmCpu": 47104
+        },
+        "GC49d": {
+          "count": 8,
+          "vmCpu": 512
+        },
+        "GC59d": {
+          "count": 1,
+          "vmCpu": 192
+        }
+      }
+    },
+    {
+      "name": "深度势能科技(深圳)有限公司",
+      "appId": "1321492344",
+      "instances": 2423,
+      "vmCpu": 48502,
+      "gpuCards": 1480,
+      "families": {
+        "PNV5b": {
+          "count": 943,
+          "vmCpu": 32032
+        },
+        "GN7": {
+          "count": 558,
+          "vmCpu": 8604
+        },
+        "GN10X": {
+          "count": 677,
+          "vmCpu": 5416
+        },
+        "GN10Xp": {
+          "count": 245,
+          "vmCpu": 2450
+        }
+      }
+    },
+    {
+      "name": "北京世纪好未来教育科技有限公司",
+      "appId": "1304808899",
+      "instances": 17,
+      "vmCpu": 1400,
+      "gpuCards": 44,
+      "families": {
+        "GC59c": {
+          "count": 4,
+          "vmCpu": 1024
+        },
+        "GC50": {
+          "count": 1,
+          "vmCpu": 256
+        },
+        "GN10Xp": {
+          "count": 12,
+          "vmCpu": 120
+        }
+      }
+    },
+    {
+      "name": "新东方教育科技集团有限公司",
+      "appId": "1252350207",
+      "instances": 29,
+      "vmCpu": 496,
+      "gpuCards": 43,
+      "families": {
+        "HCCPNV6c": {
+          "count": 2,
+          "vmCpu": 256
+        },
+        "GN7": {
+          "count": 21,
+          "vmCpu": 168
+        },
+        "GC49d": {
+          "count": 2,
+          "vmCpu": 40
+        },
+        "GN10X": {
+          "count": 4,
+          "vmCpu": 32
+        }
+      }
+    },
+    {
+      "name": "北京爱是未来科技有限公司",
+      "appId": "1325501347",
+      "instances": 125,
+      "vmCpu": 3484,
+      "gpuCards": 43,
+      "families": {
+        "PNV5b": {
+          "count": 82,
+          "vmCpu": 2624
+        },
+        "GC49d": {
+          "count": 43,
+          "vmCpu": 860
+        }
+      }
+    },
+    {
+      "name": "上海本源至简科技有限公司",
+      "appId": "1312600661",
+      "instances": 2,
+      "vmCpu": 256,
+      "gpuCards": 16,
+      "families": {
+        "HCCPNV6c": {
+          "count": 2,
+          "vmCpu": 256
+        }
+      }
+    },
+    {
+      "name": "北京智源人工智能研究院",
+      "appId": "1304260884",
+      "instances": 2,
+      "vmCpu": 160,
+      "gpuCards": 8,
+      "families": {
+        "HCCPNV6c": {
+          "count": 1,
+          "vmCpu": 128
+        },
+        "PTX2": {
+          "count": 1,
+          "vmCpu": 32
+        }
+      }
+    },
+    {
+      "name": "四川启鸣达人科技有限公司",
+      "appId": "1423000782",
+      "instances": 6,
+      "vmCpu": 208,
+      "gpuCards": 8,
+      "families": {
+        "HCCPNV6c": {
+          "count": 1,
+          "vmCpu": 128
+        },
+        "PNV6": {
+          "count": 5,
+          "vmCpu": 80
+        }
+      }
+    },
+    {
+      "name": "北京慕华信息科技有限公司",
+      "appId": "1252168883",
+      "instances": 1,
+      "vmCpu": 128,
+      "gpuCards": 8,
+      "families": {
+        "HCCPNV6c": {
+          "count": 1,
+          "vmCpu": 128
+        }
+      }
+    },
+    {
+      "name": "济南欣华工艺品设计有限公司",
+      "appId": "1317823649",
+      "instances": 2,
+      "vmCpu": 28,
+      "gpuCards": 3,
+      "families": {
+        "GN10Xp": {
+          "count": 1,
+          "vmCpu": 20
+        },
+        "GN10X": {
+          "count": 1,
+          "vmCpu": 8
+        }
+      }
+    },
+    {
+      "name": "东南大学",
+      "appId": "1328492775",
+      "instances": 1,
+      "vmCpu": 10,
+      "gpuCards": 1,
+      "families": {
+        "GN10Xp": {
+          "count": 1,
+          "vmCpu": 10
+        }
+      }
+    },
+    {
+      "name": "情感机器(北京)科技有限公司",
+      "appId": "1332237456",
+      "instances": 1,
+      "vmCpu": 232,
+      "gpuCards": 0,
+      "families": {
+        "HCCPNV4sn": {
+          "count": 1,
+          "vmCpu": 232
+        }
+      }
+    },
+    {
+      "name": "北京外研在线数字科技有限公司",
+      "appId": "1313083974",
+      "instances": 4,
+      "vmCpu": 128,
+      "gpuCards": 0,
+      "families": {
+        "PNV5b": {
+          "count": 4,
+          "vmCpu": 128
+        }
+      }
+    },
+    {
+      "name": "北京猿力未来科技有限公司",
+      "appId": "1253271207",
+      "instances": 908,
+      "vmCpu": 29056,
+      "gpuCards": 0,
+      "families": {
+        "PNV5b": {
+          "count": 908,
+          "vmCpu": 29056
+        }
+      }
+    },
+    {
+      "name": "深圳小鹅网络技术有限公司",
+      "appId": "1252524126",
+      "instances": 40,
+      "vmCpu": 1280,
+      "gpuCards": 0,
+      "families": {
+        "GI3X": {
+          "count": 40,
+          "vmCpu": 1280
+        }
+      }
+    },
+    {
+      "name": "清华大学深圳国际研究生院",
+      "appId": "1253703606",
+      "instances": 2,
+      "vmCpu": 248,
+      "gpuCards": 0,
+      "families": {
+        "HCCPNV4sne": {
+          "count": 2,
+          "vmCpu": 248
+        }
+      }
+    },
+    {
+      "name": "深圳威科未来科技有限公司",
+      "appId": "1253442168",
+      "instances": 1,
+      "vmCpu": 48,
+      "gpuCards": 0,
+      "families": {
+        "PNV5b": {
+          "count": 1,
+          "vmCpu": 48
+        }
+      }
+    },
+    {
+      "name": "深圳市致远优学教育科技有限公司",
+      "appId": "1255394763",
+      "instances": 1,
+      "vmCpu": 22,
+      "gpuCards": 0,
+      "families": {
+        "GC49": {
+          "count": 1,
+          "vmCpu": 22
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,314 @@
+{
+  "_comment": "GPU 卡型 → 机型规格 → 卡数 权威映射表。来源：用户 2026-05-15 提供的最新清单（已去重 / 修正 Excel 把 1/4、1/2 误识为日期的字段）。维护要点：1) 新增机型规格优先在此处更新，server/config/yunxiao-product-mapping.json 的 instanceFamily 白名单通过 scripts/sync-gpu-instance-family.js 自动派生（待补 P1）。2) 'cardCount' 为 null 表示用户清单未提供，需求方补全后再写入。3) 'tag' 字段记录'国际站'/'vr'/'-quad'等后缀辅助信息。4) GN7vw.LARGE16 / 2XLARGE32 为 vGPU 切分实例，卡数为分数（0.25 / 0.5）。",
+  "_updatedAt": "2026-05-15",
+  "_source": "user-provided-roster-2026-05-15",
+  "cards": [
+    {
+      "cardModel": "2080Ti-11G",
+      "specs": [
+        { "instanceType": "BMG5i.24XLARGE384",  "cardCount": 8 },
+        { "instanceType": "GC1.2XLARGE40",      "cardCount": 1 },
+        { "instanceType": "GC1.5XLARGE80",      "cardCount": 2 },
+        { "instanceType": "GC1.11XLARGE160",    "cardCount": 4 },
+        { "instanceType": "GC1.22XLARGE320",    "cardCount": 8 }
+      ]
+    },
+    {
+      "cardModel": "3070-8G",
+      "specs": [
+        { "instanceType": "BMGC37.24XLARGE384", "cardCount": 8 }
+      ]
+    },
+    {
+      "cardModel": "3080-10G",
+      "specs": [
+        { "instanceType": "GC38.5XMEDIUM40",    "cardCount": 1 },
+        { "instanceType": "GC38.5XLARGE80",     "cardCount": 2 },
+        { "instanceType": "GC38.21XMEDIUM160",  "cardCount": 4 },
+        { "instanceType": "GC38.21XLARGE320",   "cardCount": 8 },
+        { "instanceType": "BMG5e.24XLARGE384",  "cardCount": 8 },
+        { "instanceType": "BMG5ec.12XLARGE768", "cardCount": 4 }
+      ]
+    },
+    {
+      "cardModel": "3090-24G",
+      "specs": [
+        { "instanceType": "BMG5n.24XLARGE384",     "cardCount": 8 },
+        { "instanceType": "BMGC39me.24XLARGE768",  "cardCount": 8 }
+      ]
+    },
+    {
+      "cardModel": "4090-24G",
+      "specs": [
+        { "instanceType": "GC49.11XMEDIUM116", "cardCount": 1 },
+        { "instanceType": "GC49.11XLARGE232",  "cardCount": 2 },
+        { "instanceType": "GC49.22XLARGE464",  "cardCount": 4 },
+        { "instanceType": "GC49.44XLARGE928",  "cardCount": 8 }
+      ]
+    },
+    {
+      "cardModel": "4090D-24G",
+      "specs": [
+        { "instanceType": "GC49d.5XLARGE92",   "cardCount": 1 },
+        { "instanceType": "GC49d.10XLARGE184", "cardCount": 2 },
+        { "instanceType": "GC49d.20XLARGE368", "cardCount": 4 },
+        { "instanceType": "GC49d.40XLARGE736", "cardCount": 8 }
+      ]
+    },
+    {
+      "cardModel": "5090D-32G",
+      "specs": [
+        { "instanceType": "GC59d.6XLARGE114",  "cardCount": 1 },
+        { "instanceType": "GC59d.12XLARGE228", "cardCount": 2 },
+        { "instanceType": "GC59d.24XLARGE456", "cardCount": 4 },
+        { "instanceType": "GC59d.48XLARGE912", "cardCount": 8 }
+      ]
+    },
+    {
+      "cardModel": "5090Dv2-24G",
+      "specs": [
+        { "instanceType": "GC59c.8XLARGE96",     "cardCount": 1 },
+        { "instanceType": "GC59c.16XLARGE192",   "cardCount": 2 },
+        { "instanceType": "GC59c.32XLARGE384",   "cardCount": 4 },
+        { "instanceType": "GC59c.64XLARGE768",   "cardCount": 8 },
+        { "instanceType": "GC59c.96XLARGE1536",  "cardCount": 8 },
+        { "instanceType": "GC59c.192XLARGE2304", "cardCount": 8 }
+      ]
+    },
+    {
+      "cardModel": "A10-24G",
+      "specs": [
+        { "instanceType": "BMGNV4.52XLARGE768",  "cardCount": 16 },
+        { "instanceType": "GNV4.3XLARGE44",      "cardCount": 1 },
+        { "instanceType": "GNV4.6XLARGE88",      "cardCount": 2 },
+        { "instanceType": "GNV4.12XLARGE176",    "cardCount": 4 },
+        { "instanceType": "GNV4.24XLARGE352",    "cardCount": 8 },
+        { "instanceType": "GNV4.48XLARGE704",    "cardCount": 16 },
+        { "instanceType": "GNV4v.7XLARGE116",    "cardCount": 1 },
+        { "instanceType": "PNV4.7XLARGE116",     "cardCount": 1 },
+        { "instanceType": "PNV4.14XLARGE232",    "cardCount": 2 },
+        { "instanceType": "PNV4.28XLARGE466",    "cardCount": 4 },
+        { "instanceType": "PNV4.56XLARGE932",    "cardCount": 8 },
+        { "instanceType": "PNV4ne.14XLARGE106",  "cardCount": 1 },
+        { "instanceType": "PNV4ne.28XLARGE212",  "cardCount": 2 },
+        { "instanceType": "PNV4ne.56XLARGE424",  "cardCount": 4 }
+      ]
+    },
+    {
+      "cardModel": "A100-40G",
+      "specs": [
+        { "instanceType": "GT4.4XLARGE96",          "cardCount": 1 },
+        { "instanceType": "GT4.8XLARGE192",         "cardCount": 2 },
+        { "instanceType": "GT4.20XLARGE474",        "cardCount": 4 },
+        { "instanceType": "GT4.41XLARGE948",        "cardCount": 8 },
+        { "instanceType": "HCCPNV4h.48XLARGE1024",  "cardCount": 8 },
+        { "instanceType": "HCCPNV4hn.58XLARGE1932", "cardCount": 8 }
+      ]
+    },
+    {
+      "cardModel": "A100-80G",
+      "specs": [
+        { "instanceType": "HCCPNV4s.64XLARGE1024", "cardCount": 8 }
+      ]
+    },
+    {
+      "cardModel": "A800-80G",
+      "specs": [
+        { "instanceType": "HCCPNV4sn.58XLARGE1929",  "cardCount": 8 },
+        { "instanceType": "HCCPNV4sne.31XLARGE1929", "cardCount": 8 },
+        { "instanceType": "HCCPNV4ane.58XLARGE1929", "cardCount": 8 }
+      ]
+    },
+    {
+      "cardModel": "L20-48G",
+      "specs": [
+        { "instanceType": "PNV5b.8XLARGE96",      "cardCount": 1 },
+        { "instanceType": "PNV5b.16XLARGE192",    "cardCount": 2 },
+        { "instanceType": "PNV5b.32XLARGE384",    "cardCount": 4 },
+        { "instanceType": "PNV5b.64XLARGE768",    "cardCount": 8 },
+        { "instanceType": "PNV5b.12XLARGE192",    "cardCount": 1 },
+        { "instanceType": "PNV5b.24XLARGE384",    "cardCount": 2 },
+        { "instanceType": "PNV5b.48XLARGE768",    "cardCount": 4 },
+        { "instanceType": "PNV5b.96XLARGE1536",   "cardCount": 8 },
+        { "instanceType": "HCCPNV5b.96XLARGE1536","cardCount": 8 }
+      ]
+    },
+    {
+      "cardModel": "5880 ada-48G",
+      "specs": [
+        { "instanceType": "GC88.8XLARGE96",         "cardCount": 1 },
+        { "instanceType": "GC88.16XLARGE192",       "cardCount": 2 },
+        { "instanceType": "GC88.32XLARGE384",       "cardCount": 4 },
+        { "instanceType": "GC88.64XLARGE768",       "cardCount": 8 },
+        { "instanceType": "GC88.96XLARGE1536",      "cardCount": 8 },
+        { "instanceType": "GC88.96XLARGE1536-vr",   "cardCount": 8, "tag": "vr" },
+        { "instanceType": "GC88.24XLARGE288",       "cardCount": 1 },
+        { "instanceType": "GC88.48XLARGE576",       "cardCount": 2 },
+        { "instanceType": "GC88.96XLARGE1152",      "cardCount": 4 },
+        { "instanceType": "GC88.192XLARGE2304",     "cardCount": 8 },
+        { "instanceType": "GC88.192XLARGE2304-vr",  "cardCount": 8, "tag": "vr" },
+        { "instanceType": "BMGC88.192XLARGE2304",   "cardCount": 8 }
+      ]
+    },
+    {
+      "cardModel": "PRO 5000-48G",
+      "specs": [
+        { "instanceType": "GC50.8XLARGE96",     "cardCount": 1 },
+        { "instanceType": "GC50.16XLARGE192",   "cardCount": 2 },
+        { "instanceType": "GC50.32XLARGE384",   "cardCount": 4 },
+        { "instanceType": "GC50.64XLARGE768",   "cardCount": 8 },
+        { "instanceType": "GC50.96XLARGE1536",  "cardCount": 8 },
+        { "instanceType": "GC50.24XLARGE288",   "cardCount": 1 },
+        { "instanceType": "GC50.48XLARGE576",   "cardCount": 2 },
+        { "instanceType": "GC50.96XLARGE1152",  "cardCount": 4 },
+        { "instanceType": "GC50.192XLARGE2304", "cardCount": 8 }
+      ]
+    },
+    {
+      "cardModel": "PRO 5000-72G",
+      "specs": [
+        { "instanceType": "GC50s.8XLARGE96",     "cardCount": 1 },
+        { "instanceType": "GC50s.16XLARGE192",   "cardCount": 2 },
+        { "instanceType": "GC50s.32XLARGE384",   "cardCount": 4 },
+        { "instanceType": "GC50s.64XLARGE768",   "cardCount": 8 },
+        { "instanceType": "GC50s.96XLARGE1536",  "cardCount": 8 },
+        { "instanceType": "GC50s.24XLARGE288",   "cardCount": 1, "alias": "GC5s.24XLARGE288" },
+        { "instanceType": "GC50s.48XLARGE576",   "cardCount": 2 },
+        { "instanceType": "GC50s.96XLARGE1152",  "cardCount": 4 },
+        { "instanceType": "GC50s.192XLARGE2304", "cardCount": 8 }
+      ]
+    },
+    {
+      "cardModel": "H20-96G",
+      "specs": [
+        { "instanceType": "PNV6.4XLARGE160",        "cardCount": 1 },
+        { "instanceType": "PNV6.8XLARGE320",        "cardCount": 2 },
+        { "instanceType": "PNV6.16XLARGE640",       "cardCount": 4 },
+        { "instanceType": "PNV6.32XLARGE1280",      "cardCount": 8 },
+        { "instanceType": "PNV6.96XLARGE2304",      "cardCount": 8 },
+        { "instanceType": "HCCPNV6.96XLARGE2304",   "cardCount": 8 },
+        { "instanceType": "HCCPNV6c.32XLARGE1536",  "cardCount": 8 },
+        { "instanceType": "HCCPNV6c.48XLARGE1920",  "cardCount": 8 },
+        { "instanceType": "HCCPNV6e.96XLARGE2304",  "cardCount": 8 }
+      ]
+    },
+    {
+      "cardModel": "H20-141G",
+      "specs": [
+        { "instanceType": "HCCPNV6s.32XLARGE1536", "cardCount": 8 },
+        { "instanceType": "HCCPNV6s.48XLARGE1920", "cardCount": 8 },
+        { "instanceType": "HCCPNV6s.96XLARGE2304", "cardCount": 8 }
+      ]
+    },
+    {
+      "cardModel": "L40-48G",
+      "specs": [
+        { "instanceType": "PNV5i.12XLARGE192",  "cardCount": 1 },
+        { "instanceType": "PNV5i.24XLARGE384",  "cardCount": 2 },
+        { "instanceType": "PNV5i.48XLARGE768",  "cardCount": 4 },
+        { "instanceType": "PNV5i.96XLARGE1536", "cardCount": 8 }
+      ]
+    },
+    {
+      "cardModel": "L40S-48G",
+      "specs": [
+        { "instanceType": "PNV5.7XLARGE116",  "cardCount": 1 },
+        { "instanceType": "PNV5.14XLARGE232", "cardCount": 2 },
+        { "instanceType": "PNV5.28XLARGE464", "cardCount": 4 }
+      ]
+    },
+    {
+      "cardModel": "H800-80G",
+      "specs": [
+        { "instanceType": "HCCPNV5.48XLARGE2048",  "cardCount": 8 },
+        { "instanceType": "HCCPNV5v.43XLARGE1939", "cardCount": 8 },
+        { "instanceType": "HCCPNV5vp.50XLARGE1939","cardCount": 8 },
+        { "instanceType": "HCCPNV5vn.50XLARGE1939","cardCount": 8 }
+      ]
+    },
+    {
+      "cardModel": "V100-32G",
+      "specs": [
+        { "instanceType": "GN10X.2XLARGE40",   "cardCount": 1 },
+        { "instanceType": "GN10X.4XLARGE80",   "cardCount": 2 },
+        { "instanceType": "GN10X.9XLARGE160",  "cardCount": 4 },
+        { "instanceType": "GN10X.18XLARGE320", "cardCount": 8 },
+        { "instanceType": "GN10Xp.2XLARGE40",  "cardCount": 1 },
+        { "instanceType": "GN10Xp.5XLARGE80",  "cardCount": 2 },
+        { "instanceType": "GN10Xp.10XLARGE160","cardCount": 4 },
+        { "instanceType": "GN10Xp.20XLARGE320","cardCount": 8 },
+        { "instanceType": "BMG5v.24XLARGE384", "cardCount": 8 },
+        { "instanceType": "HCCG5v.24XLARGE384","cardCount": 8 }
+      ]
+    },
+    {
+      "cardModel": "T4-16G",
+      "specs": [
+        { "instanceType": "GI3X.8XLARGE64",    "cardCount": 1 },
+        { "instanceType": "GI3X.22XLARGE226",  "cardCount": 2 },
+        { "instanceType": "GI3X.45XLARGE452",  "cardCount": 4 },
+        { "instanceType": "GN7.2XLARGE32",     "cardCount": 1 },
+        { "instanceType": "GN7.5XLARGE80",     "cardCount": 1 },
+        { "instanceType": "GN7.8XLARGE128",    "cardCount": 1 },
+        { "instanceType": "GN7.10XLARGE160",   "cardCount": 2 },
+        { "instanceType": "GN7.20XLARGE320",   "cardCount": 4 },
+        { "instanceType": "BMG5t.24XLARGE384", "cardCount": 4 },
+        { "instanceType": "GN7vi.5XLARGE80",   "cardCount": 1 },
+        { "instanceType": "GN7vi.10XLARGE160", "cardCount": 2 },
+        { "instanceType": "GN7vi.20XLARGE320", "cardCount": 4 },
+        { "instanceType": "GN7vw.LARGE16",     "cardCount": 0.25, "tag": "vGPU 1/4" },
+        { "instanceType": "GN7vw.2XLARGE32",   "cardCount": 0.5,  "tag": "vGPU 1/2" },
+        { "instanceType": "GN7vw.4XLARGE64",   "cardCount": 1 },
+        { "instanceType": "GN7vw.8XLARGE128",  "cardCount": 2 }
+      ]
+    },
+    {
+      "cardModel": "昇腾910B",
+      "specs": [
+        { "instanceType": "HCCPH1.43XLARGE1942", "cardCount": 16 }
+      ]
+    },
+    {
+      "cardModel": "紫霄C200",
+      "specs": [
+        { "instanceType": "PTX2.8XLARGE96",          "cardCount": 1 },
+        { "instanceType": "PTX2.16XLARGE192",        "cardCount": 2 },
+        { "instanceType": "PTX2.32XLARGE384",        "cardCount": 4 },
+        { "instanceType": "PTX2.64XLARGE768",        "cardCount": 8 },
+        { "instanceType": "PTX2.12XLARGE144",        "cardCount": 1 },
+        { "instanceType": "PTX2.24XLARGE288",        "cardCount": 2 },
+        { "instanceType": "PTX2.48XLARGE576",        "cardCount": 4 },
+        { "instanceType": "PTX2.96XLARGE1152",       "cardCount": 8 },
+        { "instanceType": "PTX2.64XLARGE768-quad",   "cardCount": 4, "tag": "quad" },
+        { "instanceType": "PTX2.128XLARGE1536",      "cardCount": 8 },
+        { "instanceType": "PTX2.40XLARGE480-dual",   "cardCount": 2, "tag": "dual" },
+        { "instanceType": "PTX2.40XLARGE480-single", "cardCount": 1, "tag": "single" }
+      ]
+    },
+    {
+      "cardModel": "紫霄C100",
+      "specs": [
+        { "instanceType": "PTX1.7XLARGE116",  "cardCount": null },
+        { "instanceType": "PTX1.14XLARGE232", "cardCount": null },
+        { "instanceType": "PTX1.28XLARGE464", "cardCount": null },
+        { "instanceType": "PTX1.56XLARGE928", "cardCount": null }
+      ]
+    },
+    {
+      "cardModel": "海光BW1000-64G",
+      "specs": [
+        { "instanceType": "HCCPD1.96XLAGE2304",     "cardCount": 8 },
+        { "instanceType": "HCCPD1.96XLAGE2304-sp",  "cardCount": 8, "tag": "sp" },
+        { "instanceType": "HCCPD1h.96XLAGE2304-sp", "cardCount": 8, "tag": "sp" }
+      ],
+      "_note": "用户原清单含'海光BW1000-64G-国际站'独立段，instanceType 与国内站完全一致；本系统按 instanceType 唯一索引，不区分国内/国际站。如需区分请改用 region 字段。"
+    },
+    {
+      "cardModel": "昆仑芯P800-96G",
+      "specs": [
+        { "instanceType": "HCCPK1.96XLARGE1536", "cardCount": 8 }
+      ],
+      "_note": "国际站 instanceType 同名，复用此卡型；区分按 region。"
+    }
+  ]
+}

@@ -1,0 +1,1213 @@
+{
+  "meta": {
+    "month": "2026-04",
+    "fetchedAt": "2026-05-20T01:40:14.296Z",
+    "count": 44,
+    "total": 15333946
+  },
+  "sample": [
+    {
+      "customer": "北京大生在线科技有限公司",
+      "value": 6913884,
+      "app_id": "1256251441",
+      "uin": "100004402255",
+      "instance_family": "SA3,SA5,SA9,SA4,SA2,MA3,S5,MA5,MA2,MA4",
+      "region": "北京七区",
+      "source": "yunxiao",
+      "relative_count": -5456,
+      "product_category": "eks",
+      "instance_count": 1728772,
+      "_raw": [
+        {
+          "vmInstanceTypeFamily": "SA3",
+          "productCategory": "eks",
+          "relativeCount": -2208,
+          "vmCpu": 3018056,
+          "count": 754514,
+          "appId": 1256251441,
+          "name": "北京大生在线科技有限公司",
+          "zoneName": "北京七区"
+        },
+        {
+          "vmCpu": 810724,
+          "count": 202681,
+          "appId": 1256251441,
+          "name": "北京大生在线科技有限公司",
+          "zoneName": "北京七区",
+          "vmInstanceTypeFamily": "SA5",
+          "productCategory": "eks",
+          "relativeCount": -644
+        },
+        {
+          "vmInstanceTypeFamily": "SA9",
+          "productCategory": "eks",
+          "relativeCount": 156,
+          "vmCpu": 27972,
+          "count": 6993,
+          "appId": 1256251441,
+          "name": "北京大生在线科技有限公司",
+          "zoneName": "北京七区"
+        },
+        {
+          "count": 5790,
+          "appId": 1256251441,
+          "name": "北京大生在线科技有限公司",
+          "zoneName": "北京七区",
+          "vmInstanceTypeFamily": "SA4",
+          "productCategory": "eks",
+          "relativeCount": -384,
+          "vmCpu": 23160
+        },
+        {
+          "relativeCount": 44,
+          "vmCpu": 11516,
+          "count": 2879,
+          "appId": 1256251441,
+          "name": "北京大生在线科技有限公司",
+          "zoneName": "北京七区",
+          "vmInstanceTypeFamily": "SA2",
+          "productCategory": "eks"
+        },
+        {
+          "zoneName": "北京七区",
+          "vmInstanceTypeFamily": "MA3",
+          "productCategory": "eks",
+          "relativeCount": -56,
+          "vmCpu": 1464,
+          "count": 366,
+          "appId": 1256251441,
+          "name": "北京大生在线科技有限公司"
+        },
+        {
+          "name": "北京大生在线科技有限公司",
+          "zoneName": "北京七区",
+          "vmInstanceTypeFamily": "S5",
+          "productCategory": "eks",
+          "relativeCount": -8,
+          "vmCpu": 1204,
+          "count": 602,
+          "appId": 1256251441
+        },
+        {
+          "productCategory": "eks",
+          "relativeCount": 0,
+          "vmCpu": 944,
+          "count": 236,
+          "appId": 1256251441,
+          "name": "北京大生在线科技有限公司",
+          "zoneName": "北京七区",
+          "vmInstanceTypeFamily": "MA5"
+        },
+        {
+          "zoneName": "北京七区",
+          "vmInstanceTypeFamily": "MA2",
+          "productCategory": "eks",
+          "relativeCount": 4,
+          "vmCpu": 260,
+          "count": 65,
+          "appId": 1256251441,
+          "name": "北京大生在线科技有限公司"
+        },
+        {
+          "appId": 1256251441,
+          "vmInstanceTypeFamily": "SA3",
+          "productCategory": "eks",
+          "relativeCount": -196,
+          "vmCpu": 196,
+          "count": 49
+        },
+        {
+          "zoneName": "北京七区",
+          "vmInstanceTypeFamily": "SA3",
+          "productCategory": "eks",
+          "relativeCount": 84,
+          "vmCpu": 116,
+          "count": 29,
+          "appId": 1256251441
+        },
+        {
+          "appId": 1256251441,
+          "vmInstanceTypeFamily": "SA5",
+          "productCategory": "eks",
+          "relativeCount": -56,
+          "vmCpu": 56,
+          "count": 14
+        },
+        {
+          "count": 12,
+          "appId": 1256251441,
+          "name": "北京大生在线科技有限公司",
+          "zoneName": "北京七区",
+          "vmInstanceTypeFamily": "MA4",
+          "productCategory": "eks",
+          "relativeCount": 0,
+          "vmCpu": 48
+        },
+        {
+          "count": 12,
+          "appId": 1256251441,
+          "name": "北京大生在线科技有限公司",
+          "zoneName": "北京七区",
+          "vmInstanceTypeFamily": "MA4",
+          "productCategory": "eks",
+          "relativeCount": 0,
+          "vmCpu": 48
+        },
+        {
+          "zoneName": "北京七区",
+          "vmInstanceTypeFamily": "SA5",
+          "productCategory": "eks",
+          "relativeCount": 16,
+          "vmCpu": 24,
+          "count": 6,
+          "appId": 1256251441
+        },
+        {
+          "vmInstanceTypeFamily": "SA5",
+          "productCategory": "eks",
+          "relativeCount": 16,
+          "vmCpu": 24,
+          "count": 6,
+          "appId": 1256251441,
+          "zoneName": "北京七区"
+        },
+        {
+          "relativeCount": -8,
+          "vmCpu": 8,
+          "count": 2,
+          "appId": 1256251441,
+          "name": "北京大生在线科技有限公司",
+          "vmInstanceTypeFamily": "SA5",
+          "productCategory": "eks"
+        },
+        {
+          "vmInstanceTypeFamily": "SA9",
+          "productCategory": "eks",
+          "relativeCount": -8,
+          "vmCpu": 8,
+          "count": 2,
+          "appId": 1256251441
+        }
+      ],
+      "_productId": "cpu",
+      "card_model": null
+    },
+    {
+      "customer": "北京外研在线数字科技有限公司",
+      "value": 4311720,
+      "app_id": "1313083974",
+      "uin": "100026678611",
+      "instance_family": "SA5,SA9,S5,S9,S8,S3,S9e",
+      "region": "北京八区",
+      "source": "yunxiao",
+      "relative_count": 64756,
+      "product_category": "eks",
+      "instance_count": 1875897,
+      "_raw": [
+        {
+          "vmInstanceTypeFamily": "SA5",
+          "productCategory": "eks",
+          "relativeCount": 17904,
+          "vmCpu": 1079428,
+          "count": 497110,
+          "appId": 1313083974,
+          "name": "北京外研在线数字科技有限公司",
+          "zoneName": "北京八区"
+        },
+        {
+          "vmInstanceTypeFamily": "SA5",
+          "productCategory": "eks",
+          "relativeCount": 17058,
+          "vmCpu": 908946,
+          "count": 440888,
+          "appId": 1313083974,
+          "name": "北京外研在线数字科技有限公司",
+          "zoneName": "北京六区"
+        },
+        {
+          "vmCpu": 701600,
+          "count": 322587,
+          "appId": 1313083974,
+          "name": "北京外研在线数字科技有限公司",
+          "zoneName": "北京七区",
+          "vmInstanceTypeFamily": "SA5",
+          "productCategory": "eks",
+          "relativeCount": 11248
+        },
+        {
+          "zoneName": "北京六区",
+          "vmInstanceTypeFamily": "SA9",
+          "productCategory": "eks",
+          "relativeCount": 700,
+          "vmCpu": 173212,
+          "count": 57748,
+          "appId": 1313083974,
+          "name": "北京外研在线数字科技有限公司"
+        },
+        {
+          "zoneName": "北京六区",
+          "vmInstanceTypeFamily": "SA9",
+          "productCategory": "cvm",
+          "relativeCount": -108,
+          "vmCpu": 137468,
+          "count": 4055,
+          "appId": 1313083974,
+          "name": "北京外研在线数字科技有限公司"
+        },
+        {
+          "zoneName": "北京八区",
+          "vmInstanceTypeFamily": "SA9",
+          "productCategory": "cvm",
+          "relativeCount": -376,
+          "vmCpu": 116840,
+          "count": 3412,
+          "appId": 1313083974,
+          "name": "北京外研在线数字科技有限公司"
+        },
+        {
+          "vmCpu": 31842,
+          "count": 15912,
+          "appId": 1313083974,
+          "name": "北京外研在线数字科技有限公司",
+          "zoneName": "北京六区",
+          "vmInstanceTypeFamily": "S5",
+          "productCategory": "eks",
+          "relativeCount": 194
+        },
+        {
+          "productCategory": "eks",
+          "relativeCount": 268,
+          "vmCpu": 25664,
+          "count": 12765,
+          "appId": 1313083974,
+          "name": "北京外研在线数字科技有限公司",
+          "zoneName": "北京七区",
+          "vmInstanceTypeFamily": "S5"
+        },
+        {
+          "vmInstanceTypeFamily": "S9",
+          "productCategory": "eks",
+          "relativeCount": 30,
+          "vmCpu": 18478,
+          "count": 9114,
+          "appId": 1313083974,
+          "name": "北京外研在线数字科技有限公司",
+          "zoneName": "北京八区"
+        },
+        {
+          "count": 7855,
+          "appId": 1313083974,
+          "name": "北京外研在线数字科技有限公司",
+          "zoneName": "北京八区",
+          "vmInstanceTypeFamily": "S8",
+          "productCategory": "eks",
+          "relativeCount": 64,
+          "vmCpu": 15744
+        },
+        {
+          "productCategory": "eks",
+          "relativeCount": -48,
+          "vmCpu": 11488,
+          "count": 5730,
+          "appId": 1313083974,
+          "name": "北京外研在线数字科技有限公司",
+          "zoneName": "北京七区",
+          "vmInstanceTypeFamily": "SA9"
+        },
+        {
+          "vmCpu": 8592,
+          "count": 269,
+          "appId": 1313083974,
+          "name": "北京外研在线数字科技有限公司",
+          "zoneName": "北京八区",
+          "vmInstanceTypeFamily": "SA5",
+          "productCategory": "cvm",
+          "relativeCount": -112
+        },
+        {
+          "vmInstanceTypeFamily": "S3",
+          "productCategory": "eks",
+          "relativeCount": 28,
+          "vmCpu": 2404,
+          "count": 1079,
+          "appId": 1313083974,
+          "name": "北京外研在线数字科技有限公司",
+          "zoneName": "北京六区"
+        },
+        {
+          "vmCpu": 154,
+          "count": 73,
+          "appId": 1313083974,
+          "vmInstanceTypeFamily": "SA5",
+          "productCategory": "eks",
+          "relativeCount": -154
+        },
+        {
+          "relativeCount": 4,
+          "vmCpu": 144,
+          "count": 72,
+          "appId": 1313083974,
+          "name": "北京外研在线数字科技有限公司",
+          "zoneName": "北京八区",
+          "vmInstanceTypeFamily": "S9e",
+          "productCategory": "eks"
+        },
+        {
+          "productCategory": "eks",
+          "relativeCount": 86,
+          "vmCpu": 90,
+          "count": 45,
+          "appId": 1313083974,
+          "zoneName": "北京六区",
+          "vmInstanceTypeFamily": "SA5"
+        },
+        {
+          "vmInstanceTypeFamily": "SA5",
+          "productCategory": "eks",
+          "relativeCount": 76,
+          "vmCpu": 80,
+          "count": 26,
+          "appId": 1313083974,
+          "zoneName": "北京八区"
+        },
+        {
+          "productCategory": "eks",
+          "relativeCount": 36,
+          "vmCpu": 36,
+          "count": 18,
+          "appId": 1313083974,
+          "zoneName": "北京七区",
+          "vmInstanceTypeFamily": "SA5"
+        },
+        {
+          "productCategory": "cvm",
+          "relativeCount": -20,
+          "vmCpu": 20,
+          "count": 5,
+          "appId": 1313083974,
+          "name": "北京外研在线数字科技有限公司",
+          "zoneName": "北京八区",
+          "vmInstanceTypeFamily": "S9"
+        },
+        {
+          "vmCpu": 20,
+          "count": 5,
+          "appId": 1313083974,
+          "name": "北京外研在线数字科技有限公司",
+          "zoneName": "北京八区",
+          "vmInstanceTypeFamily": "S9",
+          "productCategory": "cvm",
+          "relativeCount": -20
+        },
+        {
+          "zoneName": "北京六区",
+          "vmInstanceTypeFamily": "SA9",
+          "productCategory": "eks",
+          "relativeCount": 10,
+          "vmCpu": 10,
+          "count": 5,
+          "appId": 1313083974
+        },
+        {
+          "relativeCount": 0,
+          "vmCpu": 8,
+          "count": 4,
+          "appId": 1313083974,
+          "name": "北京外研在线数字科技有限公司",
+          "zoneName": "北京七区",
+          "vmInstanceTypeFamily": "S8",
+          "productCategory": "eks"
+        },
+        {
+          "relativeCount": -8,
+          "vmCpu": 8,
+          "count": 3,
+          "appId": 1313083974,
+          "vmInstanceTypeFamily": "SA9",
+          "productCategory": "eks"
+        },
+        {
+          "appId": 1313083974,
+          "name": "北京外研在线数字科技有限公司",
+          "zoneName": "北京七区",
+          "vmInstanceTypeFamily": "S8",
+          "productCategory": "eks",
+          "relativeCount": 0,
+          "vmCpu": 8,
+          "count": 4
+        },
+        {
+          "vmInstanceTypeFamily": "SA9",
+          "productCategory": "eks",
+          "relativeCount": -8,
+          "vmCpu": 8,
+          "count": 3,
+          "appId": 1313083974
+        }
+      ],
+      "_productId": "cpu",
+      "card_model": null
+    },
+    {
+      "customer": "作业帮",
+      "value": 1823638,
+      "app_id": "1253445850",
+      "uin": "100000462694",
+      "instance_family": "SA5,SA3,S6,SA2,M6,S3,MA3,ITA5,MA5,C4,C6,SA9,S5",
+      "region": "北京六区",
+      "source": "yunxiao",
+      "relative_count": 8410,
+      "product_category": "eks",
+      "instance_count": 165042,
+      "_raw": [
+        {
+          "vmCpu": 587748,
+          "count": 34807,
+          "appId": 1253445850,
+          "name": "小船出海教育科技(北京)有限公司",
+          "zoneName": "北京六区",
+          "vmInstanceTypeFamily": "SA5",
+          "productCategory": "eks",
+          "relativeCount": -436
+        },
+        {
+          "relativeCount": 2336,
+          "vmCpu": 413280,
+          "count": 70601,
+          "appId": 1253445850,
+          "name": "小船出海教育科技(北京)有限公司",
+          "zoneName": "北京六区",
+          "vmInstanceTypeFamily": "SA3",
+          "productCategory": "eks"
+        },
+        {
+          "relativeCount": 2368,
+          "vmCpu": 70576,
+          "count": 4496,
+          "appId": 1253445850,
+          "name": "小船出海教育科技(北京)有限公司",
+          "zoneName": "上海五区",
+          "vmInstanceTypeFamily": "SA5",
+          "productCategory": "eks"
+        },
+        {
+          "vmCpu": 52832,
+          "count": 12518,
+          "appId": 1253445850,
+          "name": "小船出海教育科技(北京)有限公司",
+          "zoneName": "北京六区",
+          "vmInstanceTypeFamily": "S6",
+          "productCategory": "eks",
+          "relativeCount": 180
+        },
+        {
+          "zoneName": "广州六区",
+          "vmInstanceTypeFamily": "SA5",
+          "productCategory": "eks",
+          "relativeCount": 976,
+          "vmCpu": 34592,
+          "count": 2185,
+          "appId": 1253445850,
+          "name": "小船出海教育科技(北京)有限公司"
+        },
+        {
+          "vmCpu": 34384,
+          "count": 2149,
+          "appId": 1253445850,
+          "name": "小船出海教育科技(北京)有限公司",
+          "zoneName": "成都一区",
+          "vmInstanceTypeFamily": "SA5",
+          "productCategory": "eks",
+          "relativeCount": 976
+        },
+        {
+          "count": 1117,
+          "appId": 1253445850,
+          "name": "小船出海教育科技(北京)有限公司",
+          "zoneName": "上海五区",
+          "vmInstanceTypeFamily": "SA3",
+          "productCategory": "eks",
+          "relativeCount": 200,
+          "vmCpu": 15080
+        },
+        {
+          "relativeCount": 208,
+          "vmCpu": 6592,
+          "count": 476,
+          "appId": 1253445850,
+          "name": "小船出海教育科技(北京)有限公司",
+          "zoneName": "广州六区",
+          "vmInstanceTypeFamily": "SA3",
+          "productCategory": "eks"
+        },
+        {
+          "name": "小船出海教育科技(北京)有限公司",
+          "zoneName": "成都一区",
+          "vmInstanceTypeFamily": "SA3",
+          "productCategory": "eks",
+          "relativeCount": 144,
+          "vmCpu": 5680,
+          "count": 355,
+          "appId": 1253445850
+        },
+        {
+          "count": 754,
+          "appId": 1253445850,
+          "name": "小船出海教育科技(北京)有限公司",
+          "zoneName": "北京六区",
+          "vmInstanceTypeFamily": "SA2",
+          "productCategory": "eks",
+          "relativeCount": -396,
+          "vmCpu": 4416
+        },
+        {
+          "relativeCount": -32,
+          "vmCpu": 2848,
+          "count": 178,
+          "appId": 1253445850,
+          "name": "小船出海教育科技(北京)有限公司",
+          "zoneName": "北京六区",
+          "vmInstanceTypeFamily": "M6",
+          "productCategory": "eks"
+        },
+        {
+          "appId": 1253445850,
+          "name": "小船出海教育科技(北京)有限公司",
+          "zoneName": "北京六区",
+          "vmInstanceTypeFamily": "SA3",
+          "productCategory": "cvm",
+          "relativeCount": 1334,
+          "vmCpu": 1746,
+          "count": 102
+        },
+        {
+          "vmCpu": 1416,
+          "count": 93,
+          "appId": 1253445850,
+          "name": "小船出海教育科技(北京)有限公司",
+          "zoneName": "北京六区",
+          "vmInstanceTypeFamily": "S3",
+          "productCategory": "eks",
+          "relativeCount": -116
+        },
+        {
+          "productCategory": "eks",
+          "relativeCount": -24,
+          "vmCpu": 1288,
+          "count": 161,
+          "appId": 1253445850,
+          "name": "小船出海教育科技(北京)有限公司",
+          "zoneName": "北京六区",
+          "vmInstanceTypeFamily": "MA3"
+        },
+        {
+          "productCategory": "cvm",
+          "relativeCount": 240,
+          "vmCpu": 752,
+          "count": 33,
+          "appId": 1253445850,
+          "name": "小船出海教育科技(北京)有限公司",
+          "zoneName": "北京六区",
+          "vmInstanceTypeFamily": "ITA5"
+        },
+        {
+          "vmCpu": 640,
+          "count": 80,
+          "appId": 1253445850,
+          "name": "小船出海教育科技(北京)有限公司",
+          "zoneName": "北京六区",
+          "vmInstanceTypeFamily": "MA5",
+          "productCategory": "eks",
+          "relativeCount": 0
+        },
+        {
+          "productCategory": "eks",
+          "relativeCount": 32,
+          "vmCpu": 544,
+          "count": 34,
+          "appId": 1253445850,
+          "name": "小船出海教育科技(北京)有限公司",
+          "zoneName": "北京六区",
+          "vmInstanceTypeFamily": "C4"
+        },
+        {
+          "appId": 1253445850,
+          "name": "小船出海教育科技(北京)有限公司",
+          "zoneName": "北京六区",
+          "vmInstanceTypeFamily": "S6",
+          "productCategory": "cvm",
+          "relativeCount": 480,
+          "vmCpu": 480,
+          "count": 30
+        },
+        {
+          "vmInstanceTypeFamily": "SA5",
+          "productCategory": "cvm",
+          "relativeCount": 256,
+          "vmCpu": 256,
+          "count": 2,
+          "appId": 1253445850,
+          "name": "小船出海教育科技(北京)有限公司",
+          "zoneName": "北京六区"
+        },
+        {
+          "count": 12,
+          "appId": 1253445850,
+          "name": "小船出海教育科技(北京)有限公司",
+          "zoneName": "北京六区",
+          "vmInstanceTypeFamily": "C6",
+          "productCategory": "eks",
+          "relativeCount": 0,
+          "vmCpu": 192
+        },
+        {
+          "appId": 1253445850,
+          "name": "小船出海教育科技(北京)有限公司",
+          "zoneName": "上海五区",
+          "vmInstanceTypeFamily": "SA9",
+          "productCategory": "eks",
+          "relativeCount": 0,
+          "vmCpu": 128,
+          "count": 16
+        },
+        {
+          "vmInstanceTypeFamily": "ITA5",
+          "productCategory": "eks",
+          "relativeCount": 96,
+          "vmCpu": 96,
+          "count": 3,
+          "appId": 1253445850,
+          "name": "小船出海教育科技(北京)有限公司",
+          "zoneName": "北京六区"
+        },
+        {
+          "vmInstanceTypeFamily": "SA2",
+          "productCategory": "cvm",
+          "relativeCount": 64,
+          "vmCpu": 64,
+          "count": 2,
+          "appId": 1253445850,
+          "name": "小船出海教育科技(北京)有限公司",
+          "zoneName": "北京五区"
+        },
+        {
+          "vmInstanceTypeFamily": "SA3",
+          "productCategory": "eks",
+          "relativeCount": -44,
+          "vmCpu": 44,
+          "count": 7,
+          "appId": 1253445850
+        },
+        {
+          "name": "小船出海教育科技(北京)有限公司",
+          "zoneName": "北京五区",
+          "vmInstanceTypeFamily": "S5",
+          "productCategory": "cvm",
+          "relativeCount": -40,
+          "vmCpu": 40,
+          "count": 5,
+          "appId": 1253445850
+        },
+        {
+          "vmInstanceTypeFamily": "SA5",
+          "productCategory": "eks",
+          "relativeCount": -32,
+          "vmCpu": 32,
+          "count": 4,
+          "appId": 1253445850
+        },
+        {
+          "relativeCount": 32,
+          "vmCpu": 32,
+          "count": 1,
+          "appId": 1253445850,
+          "name": "小船出海教育科技(北京)有限公司",
+          "zoneName": "北京六区",
+          "vmInstanceTypeFamily": "SA9",
+          "productCategory": "cvm"
+        },
+        {
+          "vmInstanceTypeFamily": "SA5",
+          "productCategory": "eks",
+          "relativeCount": -32,
+          "vmCpu": 32,
+          "count": 4,
+          "appId": 1253445850
+        },
+        {
+          "vmInstanceTypeFamily": "SA9",
+          "productCategory": "cvm",
+          "relativeCount": 32,
+          "vmCpu": 32,
+          "count": 1,
+          "appId": 1253445850,
+          "name": "小船出海教育科技(北京)有限公司",
+          "zoneName": "北京六区"
+        },
+        {
+          "vmInstanceTypeFamily": "SA3",
+          "productCategory": "eks",
+          "relativeCount": 16,
+          "vmCpu": 16,
+          "count": 1,
+          "appId": 1253445850,
+          "zoneName": "上海五区"
+        },
+        {
+          "zoneName": "上海五区",
+          "vmInstanceTypeFamily": "SA3",
+          "productCategory": "eks",
+          "relativeCount": 16,
+          "vmCpu": 16,
+          "count": 1,
+          "appId": 1253445850
+        },
+        {
+          "count": 4,
+          "appId": 1253445850,
+          "name": "小船出海教育科技(北京)有限公司",
+          "zoneName": "北京六区",
+          "vmInstanceTypeFamily": "S5",
+          "productCategory": "eks",
+          "relativeCount": 4,
+          "vmCpu": 8
+        },
+        {
+          "relativeCount": 8,
+          "vmCpu": 8,
+          "count": 3,
+          "appId": 1253445850,
+          "zoneName": "北京六区",
+          "vmInstanceTypeFamily": "SA3",
+          "productCategory": "eks"
+        }
+      ],
+      "_productId": "cpu",
+      "card_model": null
+    },
+    {
+      "customer": "高顿网校",
+      "value": 695054,
+      "app_id": "1256841545",
+      "uin": "100005904496",
+      "instance_family": "SN3ne,S5,S8,S6,S9,C6,C5,C3,SA3,S4,SA5,S9e,S3,M6",
+      "region": "上海五区",
+      "source": "yunxiao",
+      "relative_count": -430,
+      "product_category": "eks",
+      "instance_count": 87193,
+      "_raw": [
+        {
+          "appId": 1256841545,
+          "name": "上海高顿教育科技有限公司",
+          "zoneName": "上海五区",
+          "vmInstanceTypeFamily": "SN3ne",
+          "productCategory": "eks",
+          "relativeCount": -224,
+          "vmCpu": 237008,
+          "count": 29638
+        },
+        {
+          "productCategory": "eks",
+          "relativeCount": -138,
+          "vmCpu": 98310,
+          "count": 12459,
+          "appId": 1256841545,
+          "name": "上海高顿教育科技有限公司",
+          "zoneName": "上海五区",
+          "vmInstanceTypeFamily": "S5"
+        },
+        {
+          "vmCpu": 53492,
+          "count": 6691,
+          "appId": 1256841545,
+          "name": "上海高顿教育科技有限公司",
+          "zoneName": "上海五区",
+          "vmInstanceTypeFamily": "S8",
+          "productCategory": "eks",
+          "relativeCount": -152
+        },
+        {
+          "vmInstanceTypeFamily": "S6",
+          "productCategory": "eks",
+          "relativeCount": 144,
+          "vmCpu": 38276,
+          "count": 4885,
+          "appId": 1256841545,
+          "name": "上海高顿教育科技有限公司",
+          "zoneName": "上海五区"
+        },
+        {
+          "relativeCount": 80,
+          "vmCpu": 23280,
+          "count": 2910,
+          "appId": 1256841545,
+          "name": "上海高顿教育科技有限公司",
+          "zoneName": "上海五区",
+          "vmInstanceTypeFamily": "S9",
+          "productCategory": "eks"
+        },
+        {
+          "appId": 1256841545,
+          "name": "上海高顿教育科技有限公司",
+          "zoneName": "上海五区",
+          "vmInstanceTypeFamily": "C6",
+          "productCategory": "eks",
+          "relativeCount": -8,
+          "vmCpu": 2600,
+          "count": 325
+        },
+        {
+          "relativeCount": 32,
+          "vmCpu": 2096,
+          "count": 262,
+          "appId": 1256841545,
+          "name": "上海高顿教育科技有限公司",
+          "zoneName": "上海五区",
+          "vmInstanceTypeFamily": "C5",
+          "productCategory": "eks"
+        },
+        {
+          "count": 89,
+          "appId": 1256841545,
+          "name": "上海高顿教育科技有限公司",
+          "zoneName": "上海五区",
+          "vmInstanceTypeFamily": "C3",
+          "productCategory": "eks",
+          "relativeCount": 8,
+          "vmCpu": 712
+        },
+        {
+          "appId": 1256841545,
+          "name": "上海高顿教育科技有限公司",
+          "zoneName": "上海五区",
+          "vmInstanceTypeFamily": "SA3",
+          "productCategory": "eks",
+          "relativeCount": 8,
+          "vmCpu": 584,
+          "count": 73
+        },
+        {
+          "productCategory": "eks",
+          "relativeCount": 12,
+          "vmCpu": 524,
+          "count": 73,
+          "appId": 1256841545,
+          "name": "上海高顿教育科技有限公司",
+          "zoneName": "上海五区",
+          "vmInstanceTypeFamily": "S4"
+        },
+        {
+          "zoneName": "上海五区",
+          "vmInstanceTypeFamily": "SA5",
+          "productCategory": "eks",
+          "relativeCount": 40,
+          "vmCpu": 472,
+          "count": 59,
+          "appId": 1256841545,
+          "name": "上海高顿教育科技有限公司"
+        },
+        {
+          "count": 57,
+          "appId": 1256841545,
+          "name": "上海高顿教育科技有限公司",
+          "zoneName": "上海五区",
+          "vmInstanceTypeFamily": "S9e",
+          "productCategory": "eks",
+          "relativeCount": 8,
+          "vmCpu": 456
+        },
+        {
+          "relativeCount": 0,
+          "vmCpu": 108,
+          "count": 18,
+          "appId": 1256841545,
+          "name": "上海高顿教育科技有限公司",
+          "zoneName": "上海五区",
+          "vmInstanceTypeFamily": "S3",
+          "productCategory": "eks"
+        },
+        {
+          "vmInstanceTypeFamily": "M6",
+          "productCategory": "eks",
+          "relativeCount": 0,
+          "vmCpu": 80,
+          "count": 10,
+          "appId": 1256841545,
+          "name": "上海高顿教育科技有限公司",
+          "zoneName": "上海五区"
+        },
+        {
+          "vmInstanceTypeFamily": "S5",
+          "productCategory": "eks",
+          "relativeCount": -16,
+          "vmCpu": 16,
+          "count": 2,
+          "appId": 1256841545
+        },
+        {
+          "relativeCount": 8,
+          "vmCpu": 8,
+          "count": 1,
+          "appId": 1256841545,
+          "zoneName": "上海五区",
+          "vmInstanceTypeFamily": "SN3ne",
+          "productCategory": "eks"
+        },
+        {
+          "relativeCount": -8,
+          "vmCpu": 8,
+          "count": 1,
+          "appId": 1256841545,
+          "vmInstanceTypeFamily": "S6",
+          "productCategory": "eks"
+        },
+        {
+          "vmCpu": 8,
+          "count": 1,
+          "appId": 1256841545,
+          "zoneName": "上海五区",
+          "vmInstanceTypeFamily": "SN3ne",
+          "productCategory": "eks",
+          "relativeCount": 8
+        },
+        {
+          "relativeCount": -8,
+          "vmCpu": 8,
+          "count": 1,
+          "appId": 1256841545,
+          "vmInstanceTypeFamily": "S6",
+          "productCategory": "eks"
+        }
+      ],
+      "_productId": "cpu",
+      "card_model": null
+    },
+    {
+      "customer": "深势天津",
+      "value": 566202,
+      "app_id": "1321492344",
+      "uin": "100031711008",
+      "instance_family": "SA5,S5,S6,SA9,SN3ne,SA2",
+      "region": "北京六区",
+      "source": "yunxiao",
+      "relative_count": -3818,
+      "product_category": "eks",
+      "instance_count": 61916,
+      "_raw": [
+        {
+          "relativeCount": -1792,
+          "vmCpu": 117888,
+          "count": 1842,
+          "appId": 1321492344,
+          "name": "深度势能科技(深圳)有限公司",
+          "zoneName": "北京六区",
+          "vmInstanceTypeFamily": "SA5",
+          "productCategory": "eks"
+        },
+        {
+          "name": "深度势能科技(深圳)有限公司",
+          "zoneName": "北京七区",
+          "vmInstanceTypeFamily": "SA5",
+          "productCategory": "eks",
+          "relativeCount": -256,
+          "vmCpu": 64896,
+          "count": 1014,
+          "appId": 1321492344
+        },
+        {
+          "productCategory": "eks",
+          "relativeCount": -34,
+          "vmCpu": 45122,
+          "count": 11146,
+          "appId": 1321492344,
+          "name": "深度势能科技(深圳)有限公司",
+          "zoneName": "北京七区",
+          "vmInstanceTypeFamily": "S5"
+        },
+        {
+          "vmInstanceTypeFamily": "SA5",
+          "productCategory": "eks",
+          "relativeCount": 64,
+          "vmCpu": 38848,
+          "count": 607,
+          "appId": 1321492344,
+          "name": "深度势能科技(深圳)有限公司",
+          "zoneName": "上海五区"
+        },
+        {
+          "relativeCount": -148,
+          "vmCpu": 38684,
+          "count": 9402,
+          "appId": 1321492344,
+          "name": "深度势能科技(深圳)有限公司",
+          "zoneName": "上海四区",
+          "vmInstanceTypeFamily": "S5",
+          "productCategory": "eks"
+        },
+        {
+          "zoneName": "北京五区",
+          "vmInstanceTypeFamily": "S5",
+          "productCategory": "eks",
+          "relativeCount": 38,
+          "vmCpu": 38294,
+          "count": 10823,
+          "appId": 1321492344,
+          "name": "深度势能科技(深圳)有限公司"
+        },
+        {
+          "vmCpu": 28696,
+          "count": 8367,
+          "appId": 1321492344,
+          "name": "深度势能科技(深圳)有限公司",
+          "zoneName": "上海五区",
+          "vmInstanceTypeFamily": "S5",
+          "productCategory": "eks",
+          "relativeCount": -4
+        },
+        {
+          "name": "深度势能科技(深圳)有限公司",
+          "zoneName": "北京八区",
+          "vmInstanceTypeFamily": "SA5",
+          "productCategory": "eks",
+          "relativeCount": 64,
+          "vmCpu": 24256,
+          "count": 379,
+          "appId": 1321492344
+        },
+        {
+          "vmCpu": 18038,
+          "count": 8239,
+          "appId": 1321492344,
+          "name": "深度势能科技(深圳)有限公司",
+          "zoneName": "北京六区",
+          "vmInstanceTypeFamily": "S5",
+          "productCategory": "eks",
+          "relativeCount": -90
+        },
+        {
+          "zoneName": "上海二区",
+          "vmInstanceTypeFamily": "SA5",
+          "productCategory": "eks",
+          "relativeCount": 64,
+          "vmCpu": 16064,
+          "count": 251,
+          "appId": 1321492344,
+          "name": "深度势能科技(深圳)有限公司"
+        },
+        {
+          "appId": 1321492344,
+          "name": "深度势能科技(深圳)有限公司",
+          "zoneName": "上海二区",
+          "vmInstanceTypeFamily": "S5",
+          "productCategory": "eks",
+          "relativeCount": -28,
+          "vmCpu": 15544,
+          "count": 7056
+        },
+        {
+          "zoneName": "上海五区",
+          "vmInstanceTypeFamily": "S6",
+          "productCategory": "eks",
+          "relativeCount": 4,
+          "vmCpu": 1236,
+          "count": 618,
+          "appId": 1321492344,
+          "name": "深度势能科技(深圳)有限公司"
+        },
+        {
+          "vmCpu": 440,
+          "count": 220,
+          "appId": 1321492344,
+          "name": "深度势能科技(深圳)有限公司",
+          "zoneName": "北京六区",
+          "vmInstanceTypeFamily": "S6",
+          "productCategory": "eks",
+          "relativeCount": -4
+        },
+        {
+          "relativeCount": 0,
+          "vmCpu": 104,
+          "count": 52,
+          "appId": 1321492344,
+          "name": "深度势能科技(深圳)有限公司",
+          "zoneName": "上海四区",
+          "vmInstanceTypeFamily": "S6",
+          "productCategory": "eks"
+        },
+        {
+          "vmCpu": 64,
+          "count": 4,
+          "appId": 1318499744,
+          "name": "深度势能科技(深圳)有限公司",
+          "zoneName": "南京三区",
+          "vmInstanceTypeFamily": "SA9",
+          "productCategory": "cvm",
+          "relativeCount": 64
+        },
+        {
+          "vmInstanceTypeFamily": "SN3ne",
+          "productCategory": "eks",
+          "relativeCount": 0,
+          "vmCpu": 48,
+          "count": 24,
+          "appId": 1321492344,
+          "name": "深度势能科技(深圳)有限公司",
+          "zoneName": "上海五区"
+        },
+        {
+          "productCategory": "eks",
+          "relativeCount": 0,
+          "vmCpu": 48,
+          "count": 24,
+          "appId": 1321492344,
+          "name": "深度势能科技(深圳)有限公司",
+          "zoneName": "上海五区",
+          "vmInstanceTypeFamily": "SN3ne"
+        },
+        {
+          "productCategory": "cvm",
+          "relativeCount": 16,
+          "vmCpu": 24,
+          "count": 2,
+          "appId": 1318499744,
+          "name": "深度势能科技(深圳)有限公司",
+          "zoneName": "南京一区",
+          "vmInstanceTypeFamily": "SA9"
+        },
+        {
+          "vmInstanceTypeFamily": "SA2",
+          "productCategory": "cvm",
+          "relativeCount": 8,
+          "vmCpu": 8,
+          "count": 1,
+          "appId": 1318499744,
+          "name": "深度势能科技(深圳)有限公司",
+          "zoneName": "深圳金融三区"
+        },
+        {
+          "appId": 1318499744,
+          "name": "深度势能科技(深圳)有限公司",
+          "zoneName": "深圳金融三区",
+          "vmInstanceTypeFamily": "SA2",
+          "productCategory": "cvm",
+          "relativeCount": 8,
+          "vmCpu": 8,
+          "count": 1
+        },
+        {
+          "vmInstanceTypeFamily": "S6",
+          "productCategory": "eks",
+          "relativeCount": 0,
+          "vmCpu": 4,
+          "count": 2,
+          "appId": 1321492344,
+          "name": "深度势能科技(深圳)有限公司",
+          "zoneName": "北京七区"
+        }
+      ],
+      "_productId": "cpu",
+      "card_model": null
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "_comment": "云霄 user-activity 接口的产品维度白名单。客户范围由 edu-dept2-uin-whitelist.json (165 UIN) 唯一界定；industryDept/salesChannelDept 默认置空（用户 2026-05-15 决策），后续若需复用至其他部门可在此处或 .env 配置。",
+  "_gpuInstanceFamilySource": "派生自 server/config/gpu-instance-catalog.json，更新机型清单时优先改 catalog，再同步本字段（参考 deriveGpuInstanceFamilies 工具函数）。",
+  "_industryDeptDefault":     [],
+  "_salesChannelDeptDefault": [],
+  "gpu": {
+    "instanceCategory": "GPU",
+    "instanceFamily": [
+      "BMG5e", "BMG5ec", "BMG5i", "BMG5n", "BMG5t", "BMG5v",
+      "BMGC37", "BMGC39me", "BMGC88", "BMGNV4",
+      "GC1", "GC38", "GC49", "GC49d", "GC50", "GC50s", "GC59c", "GC59d", "GC88",
+      "GI3X", "GN10X", "GN10Xp", "GN7", "GN7vi", "GN7vw",
+      "GNV4", "GNV4v", "GT4",
+      "HCCG5v", "HCCPD1", "HCCPD1h", "HCCPH1", "HCCPK1",
+      "HCCPNV4ane", "HCCPNV4h", "HCCPNV4hn", "HCCPNV4s", "HCCPNV4sn", "HCCPNV4sne",
+      "HCCPNV5", "HCCPNV5b", "HCCPNV5v", "HCCPNV5vn", "HCCPNV5vp",
+      "HCCPNV6", "HCCPNV6c", "HCCPNV6e", "HCCPNV6s",
+      "PNV4", "PNV4ne", "PNV5", "PNV5b", "PNV5i", "PNV6",
+      "PTX1", "PTX2"
+    ],
+    "deviceClass": ["GPU"],
+    "industryDept":     [],
+    "salesChannelDept": []
+  },
+  "cpu": {
+    "instanceCategory": "CPU",
+    "instanceFamily": ["S5", "SA3", "S6", "M6", "MA3", "C6", "IT5"],
+    "deviceClass": [],
+    "industryDept":     [],
+    "salesChannelDept": []
+  }
+}

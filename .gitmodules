@@ -1,0 +1,3 @@
+[submodule "docs/dev_standards"]
+	path = docs/dev_standards
+	url = git@github.com:NavyHuang123/submodules.git

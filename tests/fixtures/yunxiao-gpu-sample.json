@@ -1,0 +1,470 @@
+{
+  "meta": {
+    "month": "2026-04",
+    "fetchedAt": "2026-05-20T01:36:40.568Z",
+    "count": 25,
+    "total": 10243
+  },
+  "sample": [
+    {
+      "customer": "深势天津",
+      "value": 9047,
+      "app_id": "1321492344",
+      "uin": "100031711008",
+      "instance_family": "PNV5b,GN7,GN10X,GN10Xp,GC88,GC1",
+      "region": "上海五区",
+      "source": "yunxiao",
+      "relative_count": -846,
+      "product_category": "eks",
+      "instance_count": 9047,
+      "_raw": [
+        {
+          "vmCpu": 48800,
+          "count": 1505,
+          "appId": 1321492344,
+          "name": "深度势能科技(深圳)有限公司",
+          "zoneName": "上海五区",
+          "vmInstanceTypeFamily": "PNV5b",
+          "productCategory": "eks",
+          "relativeCount": -96
+        },
+        {
+          "zoneName": "北京八区",
+          "vmInstanceTypeFamily": "PNV5b",
+          "productCategory": "eks",
+          "relativeCount": -32,
+          "vmCpu": 20192,
+          "count": 631,
+          "appId": 1321492344,
+          "name": "深度势能科技(深圳)有限公司"
+        },
+        {
+          "vmInstanceTypeFamily": "GN7",
+          "productCategory": "eks",
+          "relativeCount": 48,
+          "vmCpu": 17856,
+          "count": 2136,
+          "appId": 1321492344,
+          "name": "深度势能科技(深圳)有限公司",
+          "zoneName": "上海五区"
+        },
+        {
+          "productCategory": "eks",
+          "relativeCount": -116,
+          "vmCpu": 8412,
+          "count": 900,
+          "appId": 1321492344,
+          "name": "深度势能科技(深圳)有限公司",
+          "zoneName": "上海四区",
+          "vmInstanceTypeFamily": "GN7"
+        },
+        {
+          "vmCpu": 6384,
+          "count": 798,
+          "appId": 1321492344,
+          "name": "深度势能科技(深圳)有限公司",
+          "zoneName": "北京五区",
+          "vmInstanceTypeFamily": "GN10X",
+          "productCategory": "eks",
+          "relativeCount": -32
+        },
+        {
+          "name": "深度势能科技(深圳)有限公司",
+          "zoneName": "上海二区",
+          "vmInstanceTypeFamily": "GN7",
+          "productCategory": "eks",
+          "relativeCount": -12,
+          "vmCpu": 5324,
+          "count": 586,
+          "appId": 1321492344
+        },
+        {
+          "vmInstanceTypeFamily": "GN10Xp",
+          "productCategory": "eks",
+          "relativeCount": -10,
+          "vmCpu": 3510,
+          "count": 351,
+          "appId": 1321492344,
+          "name": "深度势能科技(深圳)有限公司",
+          "zoneName": "上海五区"
+        },
+        {
+          "count": 356,
+          "appId": 1321492344,
+          "name": "深度势能科技(深圳)有限公司",
+          "zoneName": "上海二区",
+          "vmInstanceTypeFamily": "GN10X",
+          "productCategory": "eks",
+          "relativeCount": -16,
+          "vmCpu": 2848
+        },
+        {
+          "appId": 1321492344,
+          "name": "深度势能科技(深圳)有限公司",
+          "zoneName": "北京五区",
+          "vmInstanceTypeFamily": "GN10Xp",
+          "productCategory": "eks",
+          "relativeCount": -120,
+          "vmCpu": 2420,
+          "count": 242
+        },
+        {
+          "zoneName": "北京八区",
+          "vmInstanceTypeFamily": "GC88",
+          "productCategory": "cvm",
+          "relativeCount": -384,
+          "vmCpu": 384,
+          "count": 1,
+          "appId": 1318499744,
+          "name": "深度势能科技(深圳)有限公司"
+        },
+        {
+          "name": "深度势能科技(深圳)有限公司",
+          "zoneName": "北京七区",
+          "vmInstanceTypeFamily": "GN10Xp",
+          "productCategory": "eks",
+          "relativeCount": 0,
+          "vmCpu": 140,
+          "count": 14,
+          "appId": 1321492344
+        },
+        {
+          "appId": 1321492344,
+          "name": "深度势能科技(深圳)有限公司",
+          "zoneName": "北京六区",
+          "vmInstanceTypeFamily": "GN10Xp",
+          "productCategory": "eks",
+          "relativeCount": 0,
+          "vmCpu": 120,
+          "count": 12
+        },
+        {
+          "relativeCount": 0,
+          "vmCpu": 48,
+          "count": 6,
+          "appId": 1321492344,
+          "name": "深度势能科技(深圳)有限公司",
+          "zoneName": "北京七区",
+          "vmInstanceTypeFamily": "GN10X",
+          "productCategory": "eks"
+        },
+        {
+          "relativeCount": 0,
+          "vmCpu": 16,
+          "count": 2,
+          "appId": 1321492344,
+          "name": "深度势能科技(深圳)有限公司",
+          "zoneName": "北京六区",
+          "vmInstanceTypeFamily": "GN10X",
+          "productCategory": "eks"
+        },
+        {
+          "productCategory": "cvm",
+          "relativeCount": 10,
+          "vmCpu": 10,
+          "count": 1,
+          "appId": 1318499744,
+          "name": "深度势能科技(深圳)有限公司",
+          "zoneName": "南京一区",
+          "vmInstanceTypeFamily": "GC1"
+        },
+        {
+          "productCategory": "cvm",
+          "relativeCount": 10,
+          "vmCpu": 10,
+          "count": 1,
+          "appId": 1318499744,
+          "name": "深度势能科技(深圳)有限公司",
+          "zoneName": "南京三区",
+          "vmInstanceTypeFamily": "GN10Xp"
+        }
+      ],
+      "_productId": "gpu",
+      "card_model": null
+    },
+    {
+      "customer": "猿辅导",
+      "value": 695,
+      "app_id": "1253271207",
+      "uin": "2776458258",
+      "instance_family": "PNV5b,GC49d,GN10Xp",
+      "region": "北京八区",
+      "source": "yunxiao",
+      "relative_count": 620,
+      "product_category": "eks",
+      "instance_count": 695,
+      "_raw": [
+        {
+          "appId": 1253271207,
+          "name": "北京猿力未来科技有限公司",
+          "zoneName": "北京八区",
+          "vmInstanceTypeFamily": "PNV5b",
+          "productCategory": "eks",
+          "relativeCount": -160,
+          "vmCpu": 7968,
+          "count": 249
+        },
+        {
+          "vmInstanceTypeFamily": "PNV5b",
+          "productCategory": "eks",
+          "relativeCount": 1120,
+          "vmCpu": 7200,
+          "count": 190,
+          "appId": 1253271207,
+          "name": "北京猿力未来科技有限公司",
+          "zoneName": "北京七区"
+        },
+        {
+          "productCategory": "cvm",
+          "relativeCount": -160,
+          "vmCpu": 160,
+          "count": 1,
+          "appId": 1253271207,
+          "name": "北京猿力未来科技有限公司",
+          "zoneName": "北京六区",
+          "vmInstanceTypeFamily": "GC49d"
+        },
+        {
+          "vmInstanceTypeFamily": "PNV5b",
+          "productCategory": "eks",
+          "relativeCount": 0,
+          "vmCpu": 64,
+          "count": 2,
+          "appId": 1253271207,
+          "name": "北京猿力未来科技有限公司",
+          "zoneName": "北京六区"
+        },
+        {
+          "relativeCount": 0,
+          "vmCpu": 64,
+          "count": 2,
+          "appId": 1253271207,
+          "name": "北京猿力未来科技有限公司",
+          "zoneName": "北京六区",
+          "vmInstanceTypeFamily": "PNV5b",
+          "productCategory": "eks"
+        },
+        {
+          "count": 2,
+          "appId": 1253271207,
+          "name": "北京猿力未来科技有限公司",
+          "zoneName": "北京五区",
+          "vmInstanceTypeFamily": "GN10Xp",
+          "productCategory": "cvm",
+          "relativeCount": -20,
+          "vmCpu": 20
+        }
+      ],
+      "_productId": "gpu",
+      "card_model": null
+    },
+    {
+      "customer": "深圳小鹅网络技术有限公司",
+      "value": 131,
+      "app_id": "1252524126",
+      "uin": "1326197862",
+      "instance_family": "GI3X",
+      "region": "上海四区",
+      "source": "yunxiao",
+      "relative_count": 32,
+      "product_category": "eks",
+      "instance_count": 131,
+      "_raw": [
+        {
+          "productCategory": "eks",
+          "relativeCount": 0,
+          "vmCpu": 1984,
+          "count": 62,
+          "appId": 1252524126,
+          "name": "深圳小鹅网络技术有限公司",
+          "zoneName": "上海四区",
+          "vmInstanceTypeFamily": "GI3X"
+        },
+        {
+          "name": "深圳小鹅网络技术有限公司",
+          "zoneName": "上海五区",
+          "vmInstanceTypeFamily": "GI3X",
+          "productCategory": "eks",
+          "relativeCount": 32,
+          "vmCpu": 224,
+          "count": 7,
+          "appId": 1252524126
+        }
+      ],
+      "_productId": "gpu",
+      "card_model": null
+    },
+    {
+      "customer": "新东方教育科技集团有限公司",
+      "value": 113,
+      "app_id": "1252350207",
+      "uin": "2834421624",
+      "instance_family": "GC49d,GN10X,GN7,GN7vw,GN10Xp",
+      "region": "北京八区",
+      "source": "yunxiao",
+      "relative_count": 558,
+      "product_category": "cvm",
+      "instance_count": 113,
+      "_raw": [
+        {
+          "vmCpu": 340,
+          "count": 17,
+          "appId": 1252350207,
+          "name": "新东方教育科技集团有限公司",
+          "zoneName": "北京八区",
+          "vmInstanceTypeFamily": "GC49d",
+          "productCategory": "cvm",
+          "relativeCount": 340
+        },
+        {
+          "productCategory": "eks",
+          "relativeCount": 40,
+          "vmCpu": 296,
+          "count": 37,
+          "appId": 1252350207,
+          "name": "新东方教育科技集团有限公司",
+          "zoneName": "北京五区",
+          "vmInstanceTypeFamily": "GN10X"
+        },
+        {
+          "relativeCount": -64,
+          "vmCpu": 160,
+          "count": 17,
+          "appId": 1252350207,
+          "name": "新东方教育科技集团有限公司",
+          "zoneName": "北京五区",
+          "vmInstanceTypeFamily": "GN7",
+          "productCategory": "eks"
+        },
+        {
+          "appId": 1252350207,
+          "name": "新东方教育科技集团有限公司",
+          "zoneName": "北京五区",
+          "vmInstanceTypeFamily": "GN7vw",
+          "productCategory": "eks",
+          "relativeCount": 24,
+          "vmCpu": 88,
+          "count": 11
+        },
+        {
+          "vmInstanceTypeFamily": "GN10Xp",
+          "productCategory": "eks",
+          "relativeCount": -80,
+          "vmCpu": 80,
+          "count": 8,
+          "appId": 1252350207,
+          "name": "新东方教育科技集团有限公司",
+          "zoneName": "北京五区"
+        },
+        {
+          "count": 3,
+          "appId": 1252350207,
+          "name": "新东方教育科技集团有限公司",
+          "zoneName": "北京七区",
+          "vmInstanceTypeFamily": "GN10X",
+          "productCategory": "eks",
+          "relativeCount": -8,
+          "vmCpu": 24
+        },
+        {
+          "relativeCount": -18,
+          "vmCpu": 18,
+          "count": 1,
+          "appId": 1252350207,
+          "name": "新东方教育科技集团有限公司",
+          "zoneName": "北京五区",
+          "vmInstanceTypeFamily": "GN10X",
+          "productCategory": "cvm"
+        },
+        {
+          "count": 1,
+          "appId": 1252350207,
+          "name": "新东方教育科技集团有限公司",
+          "zoneName": "北京七区",
+          "vmInstanceTypeFamily": "GN7",
+          "productCategory": "eks",
+          "relativeCount": -8,
+          "vmCpu": 8
+        },
+        {
+          "vmInstanceTypeFamily": "GN7",
+          "productCategory": "eks",
+          "relativeCount": -8,
+          "vmCpu": 8,
+          "count": 1,
+          "appId": 1252350207,
+          "name": "新东方教育科技集团有限公司",
+          "zoneName": "北京七区"
+        }
+      ],
+      "_productId": "gpu",
+      "card_model": null
+    },
+    {
+      "customer": "作业帮",
+      "value": 102,
+      "app_id": "1253445850",
+      "uin": "100000462694",
+      "instance_family": "GC49d,HCCPNV6c,HCCPNV5v,GC59d,GN10X",
+      "region": "北京六区",
+      "source": "yunxiao",
+      "relative_count": -1896,
+      "product_category": "cvm",
+      "instance_count": 102,
+      "_raw": [
+        {
+          "appId": 1253445850,
+          "name": "小船出海教育科技(北京)有限公司",
+          "zoneName": "北京六区",
+          "vmInstanceTypeFamily": "GC49d",
+          "productCategory": "cvm",
+          "relativeCount": -960,
+          "vmCpu": 2368,
+          "count": 37
+        },
+        {
+          "count": 17,
+          "appId": 1253445850,
+          "name": "小船出海教育科技(北京)有限公司",
+          "zoneName": "北京六区",
+          "vmInstanceTypeFamily": "HCCPNV6c",
+          "productCategory": "cvm",
+          "relativeCount": -1664,
+          "vmCpu": 2176
+        },
+        {
+          "zoneName": "北京六区",
+          "vmInstanceTypeFamily": "HCCPNV5v",
+          "productCategory": "cvm",
+          "relativeCount": 1376,
+          "vmCpu": 1376,
+          "count": 8,
+          "appId": 1253445850,
+          "name": "小船出海教育科技(北京)有限公司"
+        },
+        {
+          "vmCpu": 384,
+          "count": 2,
+          "appId": 1253445850,
+          "name": "小船出海教育科技(北京)有限公司",
+          "zoneName": "北京六区",
+          "vmInstanceTypeFamily": "GC59d",
+          "productCategory": "cvm",
+          "relativeCount": 384
+        },
+        {
+          "productCategory": "cvm",
+          "relativeCount": -72,
+          "vmCpu": 72,
+          "count": 1,
+          "appId": 1253445850,
+          "name": "小船出海教育科技(北京)有限公司",
+          "zoneName": "北京六区",
+          "vmInstanceTypeFamily": "GN10X"
+        }
+      ],
+      "_productId": "gpu",
+      "card_model": null
+    }
+  ]
+}
