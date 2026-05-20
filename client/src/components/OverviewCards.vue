@@ -2,7 +2,7 @@
   <section class="cards">
     <StatCard
       icon="Σ"
-      label="当月总消耗"
+      :label="totalLabel"
       :value="formatNumber(overview?.total)"
       :suffix="overview?.unit"
       :loading="loading"
@@ -49,16 +49,45 @@
       accent="#f59e0b"
     />
   </section>
+  <div v-if="sourceInfo" class="source-hint">
+    <span class="source-dot" :class="'src-' + sourceInfo.sourceType"></span>
+    数据来源：{{ sourceInfo.sourceLabel }}
+    <span v-if="sourceInfo.sourceNote" class="source-note">（{{ sourceInfo.sourceNote }}）</span>
+  </div>
 </template>
 
 <script setup>
-import { computed } from 'vue';
+import { computed, ref, onMounted, watch } from 'vue';
 import StatCard from './StatCard.vue';
 import { formatNumber } from '../composables/format';
 
 const props = defineProps({
   overview: { type: Object, default: null },
-  loading: { type: Boolean, default: false }
+  loading: { type: Boolean, default: false },
+  product: { type: String, default: 'gpu' }
+});
+
+const sourceInfo = ref(null);
+
+async function loadSourceInfo() {
+  try {
+    const resp = await fetch('/api/data-source-info');
+    if (!resp.ok) return;
+    const json = await resp.json();
+    if (json.ok && json.data) {
+      const adapter = (json.data.adapters || []).find((a) => a.id === props.product);
+      sourceInfo.value = adapter || null;
+    }
+  } catch { /* ignore */ }
+}
+
+onMounted(loadSourceInfo);
+watch(() => props.product, loadSourceInfo);
+
+const totalLabel = computed(() => {
+  if (sourceInfo.value?.sourceType === 'yunxiao-active') return '当月活跃使用量';
+  if (sourceInfo.value?.sourceType === 'crp') return '当月存量';
+  return '当月总消耗';
 });
 
 const momColor = computed(() => {
@@ -79,6 +108,25 @@ const yoyColor = computed(() => {
   grid-template-columns: repeat(5, 1fr);
   gap: 14px;
 }
+.source-hint {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11px;
+  color: var(--text-3);
+  margin-top: -8px;
+  padding-left: 2px;
+}
+.source-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  display: inline-block;
+}
+.src-crp { background: #10b981; }
+.src-yunxiao-active { background: #f59e0b; }
+.src-mock { background: #94a3b8; }
+.source-note { color: var(--text-3); }
 @media (max-width: 900px) {
   .cards {
     grid-template-columns: repeat(2, 1fr);

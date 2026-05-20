@@ -1044,8 +1044,78 @@ v1.4 对 v2 接口进行了完整数据分析，得出**颠覆性结论**。
 
 ### F.7 下一步行动项
 
-1. **P1**：优化 top-active 数据标注 — 前端明确显示"活跃使用量"（非存量），标注"约为存量的 25%"
-2. **P1**：接入 `buy-flow/list` 作为 RecentPurchases（资源异动）组件的真实数据源
+1. ~~**P1**：优化 top-active 数据标注 — 前端明确显示"活跃使用量"（非存量），标注"约为存量的 25%"~~ → ✅ v1.5 已完成
+2. ~~**P1**：接入 `buy-flow/list` 作为 RecentPurchases（资源异动）组件的真实数据源~~ → ✅ v1.5 已完成
 3. **P2**：接入 `operation-metrics/history` 展示运营健康指标趋势（售卖率/活跃率/SLA）
 4. **P2**：在有 IOA 环境的 Windows CVD 上部署时，自动启用 CRP 浏览器模式获取真实存量
 5. **P3**：调研是否有新的云霄接口能替代 CRP 浏览器获取客户维度存量
+
+---
+
+## 附录 G · v1.5 更新日志（2026-05-21）— 接口全面探测与产品扩展
+
+### G.1 全量接口探测结论
+
+#### top-active instanceCategory 枚举
+
+云霄 `/insight/user-activity/top-active` 的 `instanceCategory` 仅支持以下 4 种：
+
+```
+CVM       → CPU 云服务器实例（5000+ 条，分页）
+GPU       → GPU 云服务器实例（已接入）
+FPGA      → FPGA 实例（当前 0 条）
+BARE_METAL → 裸金属实例（108 条）✅ 新接入
+```
+
+**COS / CBS / TRTC / Tokens / 大数据等非计算产品无法通过 top-active 获取**，传入非枚举值报 400 BadRequest。
+
+#### buy-flow/list 实测
+
+| 维度 | 结论 |
+|------|------|
+| 数据性质 | **平台级采购流**（水位补充/客户预约），不是客户级交付单 |
+| 客户维度 | `reservedForAppId` 存储客户名/项目名（如 "沃尔玛"、"IEG蓝鲸平台"），不是真实 AppID |
+| 安全库存占比 | ~34/100 条为 "安全库存"，其余有客户/项目标识 |
+| 总量 | 5108 条（全平台所有采购流） |
+| 分页 | 支持 `pageIndex` + `pageSize` |
+| `instanceCategory` 过滤 | **不生效**（传 GPU/CVM 均返回全量 5108 条） |
+| `return/list` | ❌ 404 不存在 |
+
+#### 其他接口权限
+
+| 接口 | 状态 |
+|------|------|
+| `/tool/ticket/list` | ❌ AccessDenied，需单独申请权限 |
+| `/quota/quota-crp/monthly-suggestion/*` | ❌ AccessDenied |
+
+### G.2 本次落地的工作
+
+| 项目 | 状态 | 说明 |
+|------|:---:|------|
+| 裸金属适配器 `bare_metal.js` | ✅ | top-active BARE_METAL 类别，CPU 核数 |
+| buy-flow 服务 `buyflow.js` | ✅ | 对接 buy-flow/list，分页拉取 + 规范化 |
+| `/api/buy-flows` 路由 | ✅ | 前端可获取采购流数据 |
+| `/api/data-source-info` 路由 | ✅ | 前端查询各产品数据源状态 |
+| 前端 RecentPurchases 接入 API | ✅ | 展示真实采购流，自动 fallback mock |
+| 前端数据源标注 | ✅ | OverviewCards 显示"活跃使用量"而非"存量" |
+| yunxiao-product-mapping CPU 修正 | ✅ | instanceCategory 从 "CPU" 修正为 "CVM" |
+
+### G.3 数据源可用性矩阵（最终版）
+
+| 产品 | 云霄 top-active | CRP 浏览器 | 其他 API | 当前默认 |
+|------|:---:|:---:|:---:|------|
+| GPU | ✅ 活跃量 | ✅ 存量 | ❌ | CRP → top-active → mock |
+| CPU | ✅ 活跃量 | ✅ 存量 | ❌ | CRP → top-active → mock |
+| 裸金属 | ✅ 活跃量 | ❌ | ❌ | top-active → mock |
+| COS | ❌ | ❌ | ❌ | mock |
+| CBS | ❌ | ❌ | ❌ | mock |
+| TRTC | ❌ | ❌ | ❌ | mock |
+| Tokens | ❌ | ❌ | ❌ | mock |
+| 大数据 | ❌ | ❌ | ❌ | mock |
+
+### G.4 后续待做
+
+1. **P2**：接入 `operation-metrics/history`（运营健康指标趋势）
+2. **P2**：申请 `/tool/ticket/list` 权限 → 接入退回单据到 RecentPurchases
+3. **P3**：COS/CBS/TRTC/Tokens/大数据的真实数据源需要找到对应的云霄接口或其他平台 API
+4. **P3**：FPGA 适配器（当前 top-active 返回 0 条，可暂缓）

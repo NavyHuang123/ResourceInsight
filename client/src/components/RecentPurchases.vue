@@ -64,8 +64,9 @@
       </div>
     </div>
 
-    <!-- 表格（已删除"类型"列，因为整页都是当前产品） -->
+    <!-- 表格 -->
     <div class="tbl-wrap">
+      <div v-if="loading" class="loading-bar">加载采购流数据中…</div>
       <table class="tbl">
         <thead>
           <tr>
@@ -101,7 +102,10 @@
                 {{ r.event === 'open' ? '新开' : '退回' }}
               </span>
             </td>
-            <td class="cell-cust" :title="r.customerName">{{ r.customerName }}</td>
+            <td class="cell-cust" :title="r.customerName + (r.isCustomerOrder === false ? '（安全库存）' : '')">
+              {{ r.customerName }}
+              <span v-if="r.isCustomerOrder === false" class="cust-tag safe">库存</span>
+            </td>
             <td>{{ r.region }}</td>
             <td class="cell-spec" :title="r.hostType">
               <span class="family">{{ displayFamily(r) }}</span>
@@ -116,7 +120,13 @@
               </div>
               <div class="amt-sub">
                 <span :class="'amt-' + r.event">{{ r.event === 'open' ? '+' : '−' }}{{ r.count }}</span> 台
+                <span v-if="r.completedCount !== undefined && r.completedCount !== r.count" class="amt-progress">
+                  ({{ r.completedCount }}/{{ r.count }})
+                </span>
               </div>
+            </td>
+            <td class="col-status">
+              <span class="st-tag" :class="statusClass(r.status)">{{ statusLabel(r.status) }}</span>
             </td>
           </tr>
         </tbody>
@@ -124,17 +134,23 @@
     </div>
 
     <footer class="foot-actions">
-      <span class="muted">
-        数据为静态示例（mock），权限批复后切换为云霄
-        <code>/beacon/flow/buy-flow/list</code> + <code>/beacon/flow/return/list</code>
+      <span class="muted" v-if="dataSource === 'yunxiao'">
+        数据来源：云霄 <code>/beacon/flow/buy-flow/list</code>
+        <span v-if="apiTotalCount > 0">（共 {{ apiTotalCount.toLocaleString() }} 条采购流）</span>
       </span>
-      <button class="chip ghost" disabled>导出 CSV（待接入）</button>
+      <span class="muted" v-else>
+        数据为静态示例（mock）
+        <span v-if="apiError" class="err-hint">· API 错误: {{ apiError }}</span>
+      </span>
+      <button class="chip ghost" @click="loadBuyFlows" :disabled="loading">
+        {{ loading ? '刷新中…' : '刷新' }}
+      </button>
     </footer>
   </div>
 </template>
 
 <script setup>
-import { computed, ref } from 'vue';
+import { computed, ref, onMounted, watch } from 'vue';
 import { gpuCardModelOf } from '../composables/gpuCatalog';
 
 const props = defineProps({
@@ -142,6 +158,13 @@ const props = defineProps({
   color: { type: String, default: '#3b82f6' }
 });
 const emit = defineEmits(['select-customer']);
+
+/* ========================= 数据状态 ========================= */
+const loading = ref(false);
+const dataSource = ref('mock'); // 'mock' | 'yunxiao'
+const apiItems = ref([]);
+const apiTotalCount = ref(0);
+const apiError = ref('');
 
 /* ========================= 时间窗 ========================= */
 const bizWindows = [
@@ -164,13 +187,14 @@ const eventFilters = [
 ];
 const eventFilter = ref('all');
 
-/* ========================= 列定义 + 排序（已去除"类型"列） ========================= */
+/* ========================= 列定义 + 排序 ========================= */
 const columns = [
   { key: 'event', label: '事件', cls: 'col-event', sortable: true },
-  { key: 'customerName', label: '客户', cls: 'col-cust', sortable: true },
+  { key: 'customerName', label: '客户/项目', cls: 'col-cust', sortable: true },
   { key: 'region', label: '可用区', cls: 'col-region', sortable: true },
   { key: 'hostType', label: '机型规格', cls: 'col-spec', sortable: true },
-  { key: 'primaryQty', label: '台数 / 卡数', cls: 'col-amount', sortable: true }
+  { key: 'primaryQty', label: '核数 / 台数', cls: 'col-amount', sortable: true },
+  { key: 'status', label: '状态', cls: 'col-status', sortable: true }
 ];
 const sortKey = ref('primaryQty');
 const sortDir = ref('desc');
@@ -184,234 +208,108 @@ function toggleSort(key) {
   }
 }
 
-/* ========================= 当前产品的卡/核单位 ========================= */
+/* ========================= 当前产品的单位 ========================= */
 const isGpu = computed(() => props.product === 'gpu');
 const unitLabel = computed(() => (isGpu.value ? '卡' : '核'));
-const productKindFilter = computed(() => (isGpu.value ? 'gpu' : 'cpu'));
-
-/* ========================= Mock 数据 ========================= */
-const MOCK = {
-  today: [
-    {
-      id: 'O20260515-01',
-      event: 'open',
-      customerName: '广州智链教育科技有限公司',
-      region: '广州七区',
-      productKind: 'gpu',
-      instanceFamily: 'GN10X',
-      hostType: 'GN10X.20XLARGE320',
-      count: 6,
-      primaryQty: 48
-    },
-    {
-      id: 'O20260515-02',
-      event: 'open',
-      customerName: '深圳云脑研究院',
-      region: '上海二区',
-      productKind: 'gpu',
-      instanceFamily: 'PNV4',
-      hostType: 'PNV4.20XLARGE320',
-      count: 4,
-      primaryQty: 32
-    },
-    {
-      id: 'R20260515-01',
-      event: 'return',
-      customerName: '中山大学',
-      region: '广州七区',
-      productKind: 'gpu',
-      instanceFamily: 'GN7',
-      hostType: 'GN7.5XLARGE80',
-      count: 2,
-      primaryQty: 16
-    },
-    {
-      id: 'O20260515-03',
-      event: 'open',
-      customerName: '华南师范大学',
-      region: '广州六区',
-      productKind: 'cpu',
-      instanceFamily: 'SA5',
-      hostType: 'SA5.4XLARGE32',
-      count: 8,
-      primaryQty: 256
-    }
-  ],
-  thisWeek: [
-    {
-      id: 'O20260515-01',
-      event: 'open',
-      customerName: '广州智链教育科技有限公司',
-      region: '广州七区',
-      productKind: 'gpu',
-      instanceFamily: 'GN10X',
-      hostType: 'GN10X.20XLARGE320',
-      count: 6,
-      primaryQty: 48
-    },
-    {
-      id: 'O20260515-02',
-      event: 'open',
-      customerName: '深圳云脑研究院',
-      region: '上海二区',
-      productKind: 'gpu',
-      instanceFamily: 'PNV4',
-      hostType: 'PNV4.20XLARGE320',
-      count: 4,
-      primaryQty: 32
-    },
-    {
-      id: 'O20260515-03',
-      event: 'open',
-      customerName: '华南师范大学',
-      region: '广州六区',
-      productKind: 'cpu',
-      instanceFamily: 'SA5',
-      hostType: 'SA5.4XLARGE32',
-      count: 8,
-      primaryQty: 256
-    },
-    {
-      id: 'R20260515-01',
-      event: 'return',
-      customerName: '中山大学',
-      region: '广州七区',
-      productKind: 'gpu',
-      instanceFamily: 'GN7',
-      hostType: 'GN7.5XLARGE80',
-      count: 2,
-      primaryQty: 16
-    },
-    {
-      id: 'O20260514-01',
-      event: 'open',
-      customerName: '清华大学深圳国际研究生院',
-      region: '广州七区',
-      productKind: 'gpu',
-      instanceFamily: 'PNV4',
-      hostType: 'PNV4.20XLARGE320',
-      count: 8,
-      primaryQty: 64
-    },
-    {
-      id: 'O20260514-02',
-      event: 'open',
-      customerName: '中山大学',
-      region: '北京六区',
-      productKind: 'cpu',
-      instanceFamily: 'SA5',
-      hostType: 'SA5.8XLARGE64',
-      count: 12,
-      primaryQty: 768
-    },
-    {
-      id: 'R20260514-01',
-      event: 'return',
-      customerName: '杭州智算谷科技',
-      region: '上海四区',
-      productKind: 'gpu',
-      instanceFamily: 'GN7',
-      hostType: 'GN7.5XLARGE80',
-      count: 3,
-      primaryQty: 24
-    },
-    {
-      id: 'O20260513-01',
-      event: 'open',
-      customerName: '苏州工业园区职业技术学院',
-      region: '上海四区',
-      productKind: 'gpu',
-      instanceFamily: 'GN10X',
-      hostType: 'GN10X.10XLARGE160',
-      count: 8,
-      primaryQty: 64
-    },
-    {
-      id: 'O20260513-02',
-      event: 'open',
-      customerName: '南方科技大学',
-      region: '广州七区',
-      productKind: 'gpu',
-      instanceFamily: 'PNV4',
-      hostType: 'PNV4.20XLARGE320',
-      count: 6,
-      primaryQty: 48
-    },
-    {
-      id: 'R20260513-01',
-      event: 'return',
-      customerName: '杭州智算谷科技',
-      region: '北京七区',
-      productKind: 'cpu',
-      instanceFamily: 'S6',
-      hostType: 'S6.4XLARGE32',
-      count: 5,
-      primaryQty: 160
-    },
-    {
-      id: 'O20260512-01',
-      event: 'open',
-      customerName: '武汉星海未来教育',
-      region: '上海五区',
-      productKind: 'cpu',
-      instanceFamily: 'SA5',
-      hostType: 'SA5.4XLARGE32',
-      count: 4,
-      primaryQty: 128
-    },
-    {
-      id: 'O20260512-02',
-      event: 'open',
-      customerName: '上海交通大学',
-      region: '上海二区',
-      productKind: 'gpu',
-      instanceFamily: 'PNV4',
-      hostType: 'PNV4.20XLARGE320',
-      count: 16,
-      primaryQty: 128
-    },
-    {
-      id: 'R20260512-01',
-      event: 'return',
-      customerName: '上海交通大学',
-      region: '上海五区',
-      productKind: 'gpu',
-      instanceFamily: 'GN10X',
-      hostType: 'GN10X.10XLARGE160',
-      count: 4,
-      primaryQty: 32
-    },
-    {
-      id: 'O20260511-01',
-      event: 'open',
-      customerName: '北京师范大学',
-      region: '北京六区',
-      productKind: 'gpu',
-      instanceFamily: 'GN10X',
-      hostType: 'GN10X.20XLARGE320',
-      count: 8,
-      primaryQty: 64
-    }
-  ],
-  thisMonth: [],
-  '1d': [],
-  '7d': [],
-  '30d': []
-};
-['thisMonth', '1d', '7d', '30d'].forEach((k) => {
-  if (!MOCK[k] || MOCK[k].length === 0) {
-    MOCK[k] = k === '1d' ? MOCK.today : MOCK.thisWeek;
-  }
+const productKindFilter = computed(() => {
+  if (props.product === 'gpu') return 'gpu';
+  return 'cpu'; // cpu/bare_metal 都是 cpu 类型的 buy-flow
 });
 
-/* ========================= 当前产品过滤后的数据源 ========================= */
-const rawRows = computed(() =>
-  (MOCK[activeWindow.value] || []).filter((r) => r.productKind === productKindFilter.value)
-);
+/* ========================= API 加载 ========================= */
+async function loadBuyFlows() {
+  loading.value = true;
+  apiError.value = '';
+  try {
+    const resp = await fetch('/api/buy-flows?maxRecords=200');
+    if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
+    const json = await resp.json();
+    if (json.ok && json.data) {
+      apiItems.value = json.data.items || [];
+      apiTotalCount.value = json.data.totalCount || 0;
+      dataSource.value = json.data.source || 'yunxiao';
+    } else {
+      throw new Error(json.error || 'unknown');
+    }
+  } catch (err) {
+    console.warn('[RecentPurchases] API 加载失败，使用 mock:', err.message);
+    apiError.value = err.message;
+    dataSource.value = 'mock';
+  } finally {
+    loading.value = false;
+  }
+}
+
+onMounted(loadBuyFlows);
+
+/* ========================= Mock 数据（fallback） ========================= */
+const MOCK = {
+  today: [
+    { id: 'O20260515-01', event: 'open', customerName: '广州智链教育科技有限公司', region: '广州七区', productKind: 'gpu', instanceFamily: 'GN10X', hostType: 'GN10X.20XLARGE320', count: 6, primaryQty: 48, status: 'DONE' },
+    { id: 'O20260515-02', event: 'open', customerName: '深圳云脑研究院', region: '上海二区', productKind: 'gpu', instanceFamily: 'PNV4', hostType: 'PNV4.20XLARGE320', count: 4, primaryQty: 32, status: 'IN_PROGRESS' },
+    { id: 'R20260515-01', event: 'return', customerName: '中山大学', region: '广州七区', productKind: 'gpu', instanceFamily: 'GN7', hostType: 'GN7.5XLARGE80', count: 2, primaryQty: 16, status: 'DONE' },
+    { id: 'O20260515-03', event: 'open', customerName: '华南师范大学', region: '广州六区', productKind: 'cpu', instanceFamily: 'SA5', hostType: 'SA5.4XLARGE32', count: 8, primaryQty: 256, status: 'PENDING' }
+  ],
+  thisWeek: [
+    { id: 'O20260515-01', event: 'open', customerName: '广州智链教育科技有限公司', region: '广州七区', productKind: 'gpu', instanceFamily: 'GN10X', hostType: 'GN10X.20XLARGE320', count: 6, primaryQty: 48, status: 'DONE' },
+    { id: 'O20260515-02', event: 'open', customerName: '深圳云脑研究院', region: '上海二区', productKind: 'gpu', instanceFamily: 'PNV4', hostType: 'PNV4.20XLARGE320', count: 4, primaryQty: 32, status: 'IN_PROGRESS' },
+    { id: 'O20260515-03', event: 'open', customerName: '华南师范大学', region: '广州六区', productKind: 'cpu', instanceFamily: 'SA5', hostType: 'SA5.4XLARGE32', count: 8, primaryQty: 256, status: 'PENDING' },
+    { id: 'R20260515-01', event: 'return', customerName: '中山大学', region: '广州七区', productKind: 'gpu', instanceFamily: 'GN7', hostType: 'GN7.5XLARGE80', count: 2, primaryQty: 16, status: 'DONE' },
+    { id: 'O20260514-01', event: 'open', customerName: '清华大学深圳国际研究生院', region: '广州七区', productKind: 'gpu', instanceFamily: 'PNV4', hostType: 'PNV4.20XLARGE320', count: 8, primaryQty: 64, status: 'DONE' },
+    { id: 'O20260512-02', event: 'open', customerName: '上海交通大学', region: '上海二区', productKind: 'gpu', instanceFamily: 'PNV4', hostType: 'PNV4.20XLARGE320', count: 16, primaryQty: 128, status: 'DONE' }
+  ]
+};
+['thisMonth', '1d', '7d', '30d'].forEach((k) => { MOCK[k] = MOCK.thisWeek; });
+
+/* ========================= 数据源切换：API 优先，fallback mock ========================= */
+const rawRows = computed(() => {
+  if (dataSource.value === 'yunxiao' && apiItems.value.length > 0) {
+    // API 数据：全部是 'open'（buy-flow 只有采购单），按产品类型过滤
+    return apiItems.value.filter((r) => r.productKind === productKindFilter.value);
+  }
+  // Mock 数据
+  return (MOCK[activeWindow.value] || []).filter((r) => r.productKind === productKindFilter.value);
+});
+
+/* ========================= 按时间窗过滤（API 数据根据 createDate 过滤） ========================= */
+const timeFilteredRows = computed(() => {
+  if (dataSource.value !== 'yunxiao') return rawRows.value;
+
+  const now = new Date();
+  let cutoff;
+  switch (activeWindow.value) {
+    case 'today':
+      cutoff = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+      break;
+    case 'thisWeek': {
+      const dayOfWeek = now.getDay() || 7; // 0=Sun → 7
+      cutoff = new Date(now.getFullYear(), now.getMonth(), now.getDate() - dayOfWeek + 1);
+      break;
+    }
+    case 'thisMonth':
+      cutoff = new Date(now.getFullYear(), now.getMonth(), 1);
+      break;
+    case '1d':
+      cutoff = new Date(now.getTime() - 24 * 60 * 60 * 1000);
+      break;
+    case '7d':
+      cutoff = new Date(now.getTime() - 7 * 24 * 60 * 60 * 1000);
+      break;
+    case '30d':
+      cutoff = new Date(now.getTime() - 30 * 24 * 60 * 60 * 1000);
+      break;
+    default:
+      return rawRows.value;
+  }
+  return rawRows.value.filter((r) => {
+    if (!r.createDate) return true;
+    return new Date(r.createDate) >= cutoff;
+  });
+});
 
 /* ========================= 过滤 + 排序 ========================= */
 const filteredRows = computed(() => {
-  let list = rawRows.value;
+  let list = timeFilteredRows.value;
   if (eventFilter.value !== 'all') list = list.filter((r) => r.event === eventFilter.value);
 
   const k = sortKey.value;
@@ -428,22 +326,34 @@ const filteredRows = computed(() => {
   });
 });
 
-/* ========================= 顶部计数（基于当前产品） ========================= */
-const countOpen = computed(() => rawRows.value.filter((r) => r.event === 'open').length);
-const countReturn = computed(() => rawRows.value.filter((r) => r.event === 'return').length);
-const netDelta = computed(() => rawRows.value.reduce((s, r) => s + (r.event === 'open' ? r.count : -r.count), 0));
+/* ========================= 顶部计数 ========================= */
+const countOpen = computed(() => timeFilteredRows.value.filter((r) => r.event === 'open').length);
+const countReturn = computed(() => timeFilteredRows.value.filter((r) => r.event === 'return').length);
+const netDelta = computed(() => timeFilteredRows.value.reduce((s, r) => s + (r.event === 'open' ? r.count : -r.count), 0));
 const netClass = computed(() => (netDelta.value >= 0 ? 'pos' : 'neg'));
+
+/* ========================= 状态标签 ========================= */
+const statusLabels = {
+  PENDING: '待处理',
+  IN_PROGRESS: '进行中',
+  DONE: '已完成',
+  CANCELLED: '已取消'
+};
+function statusLabel(status) {
+  return statusLabels[status] || status || '-';
+}
+function statusClass(status) {
+  if (status === 'DONE') return 'st-done';
+  if (status === 'IN_PROGRESS') return 'st-progress';
+  if (status === 'CANCELLED') return 'st-cancel';
+  return 'st-pending';
+}
 
 function formatNum(n) {
   if (n === null || n === undefined) return '-';
   return Number(n).toLocaleString('en-US');
 }
 
-/**
- * 机型规格列首段显示策略：
- *   - GPU 行：优先用 catalog 派生的卡型（如 'T4-16G'），fallback 到原 instanceFamily；
- *   - CPU 行：直接展示 instanceFamily（如 'SA5'），catalog 中无映射。
- */
 function displayFamily(row) {
   if (row.productKind === 'gpu') {
     const cardModel = gpuCardModelOf(row.hostType || row.instanceFamily);
@@ -826,6 +736,48 @@ function displayFamily(row) {
 .muted {
   color: var(--text-3);
   font-size: 11px;
+}
+.err-hint { color: #b91c1c; }
+
+.loading-bar {
+  text-align: center;
+  padding: 10px;
+  color: var(--text-3);
+  font-size: 12px;
+  background: var(--overlay-1);
+  border-bottom: 1px solid var(--border);
+}
+
+.cust-tag {
+  display: inline-block;
+  font-size: 9px;
+  padding: 1px 5px;
+  border-radius: 3px;
+  margin-left: 4px;
+  vertical-align: middle;
+}
+.cust-tag.safe {
+  background: rgba(245, 158, 11, 0.15);
+  color: #b45309;
+}
+
+.col-status { width: 80px; }
+.st-tag {
+  display: inline-block;
+  font-size: 10px;
+  font-weight: 600;
+  padding: 2px 8px;
+  border-radius: 4px;
+}
+.st-pending { background: rgba(245, 158, 11, 0.14); color: #b45309; }
+.st-progress { background: rgba(59, 130, 246, 0.14); color: #1d4ed8; }
+.st-done { background: rgba(16, 185, 129, 0.14); color: #047857; }
+.st-cancel { background: rgba(107, 114, 128, 0.14); color: #4b5563; }
+
+.amt-progress {
+  font-size: 10px;
+  color: var(--text-3);
+  margin-left: 2px;
 }
 
 @media (max-width: 900px) {

@@ -18,7 +18,7 @@
         <MonthPicker :months="months" :value="selectedMonth" @change="onChangeMonth" />
       </section>
 
-      <OverviewCards :overview="overview" :loading="loading.overview" />
+      <OverviewCards :overview="overview" :loading="loading.overview" :product="activeProduct" />
 
       <section class="grid-2">
         <TrendChart :trend="trend" :loading="loading.trend" :color="currentColor" />

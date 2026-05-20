@@ -12,6 +12,7 @@ const aggregator = require('../services/aggregator');
 const anomalySvc = require('../services/anomaly');
 const collector = require('../services/collector');
 const cache = require('../services/cache');
+const buyflowSvc = require('../services/buyflow');
 const { isSchedulerRunning } = require('../scheduler');
 const {
   requireProduct,
@@ -448,6 +449,78 @@ router.get('/logs', (req, res, next) => {
   } catch (e) {
     return next(e);
   }
+});
+
+// -------- 资源异动（buy-flow/list） --------
+router.get('/buy-flows', async (req, res, next) => {
+  try {
+    const env = {
+      YUNXIAO_API_BASE_URL: process.env.YUNXIAO_API_BASE_URL || 'http://api.yunxiao.vstation.woa.com',
+      YUNXIAO_APPKEY: process.env.YUNXIAO_APPKEY || '',
+      YUNXIAO_TOKEN: process.env.YUNXIAO_TOKEN || ''
+    };
+    const pageSize = validateLimit(req.query.pageSize, { min: 5, max: 100, fallback: 50 });
+    const maxRecords = validateLimit(req.query.maxRecords, { min: 10, max: 500, fallback: 200 });
+    const result = await buyflowSvc.fetchBuyFlows({ env, pageSize, maxRecords });
+    res.json({ ok: true, data: result });
+  } catch (e) {
+    return next(e);
+  }
+});
+
+// -------- 数据源信息（前端展示当前数据源状态） --------
+router.get('/data-source-info', (req, res) => {
+  const mock = String(process.env.USE_MOCK || 'true').toLowerCase() === 'true';
+  let crpAvailable = false;
+  try {
+    const crpClient = require('../crp/crpClient');
+    const status = crpClient.checkBrowserAvailable();
+    crpAvailable = status.available;
+  } catch { /* CRP 模块不可用 */ }
+
+  const hasYunxiaoToken = !!(process.env.YUNXIAO_TOKEN && process.env.YUNXIAO_APPKEY);
+
+  const adapters = listAdapters().map((a) => {
+    let sourceType = 'mock';
+    let sourceLabel = '模拟数据';
+    let sourceNote = '';
+
+    if (!mock && hasYunxiaoToken && ['gpu', 'cpu', 'bare_metal'].includes(a.id)) {
+      if (crpAvailable && ['gpu', 'cpu'].includes(a.id)) {
+        sourceType = 'crp';
+        sourceLabel = 'CRP 存量';
+        sourceNote = '计费用量/实新值（最准确）';
+      } else {
+        sourceType = 'yunxiao-active';
+        sourceLabel = '活跃使用量';
+        sourceNote = '云霄 top-active（约为存量的 25%）';
+      }
+    } else if (!mock && a.id === 'gpu' && crpAvailable) {
+      sourceType = 'crp';
+      sourceLabel = 'CRP 存量';
+    }
+
+    return {
+      id: a.id,
+      name: a.name,
+      unit: a.unit,
+      category: a.category,
+      color: a.color,
+      sourceType,
+      sourceLabel,
+      sourceNote
+    };
+  });
+
+  res.json({
+    ok: true,
+    data: {
+      mock,
+      crpAvailable,
+      yunxiaoConfigured: hasYunxiaoToken,
+      adapters
+    }
+  });
 });
 
 // 暴露给测试 / index.js 复用

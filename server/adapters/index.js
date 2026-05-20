@@ -5,6 +5,7 @@
 const adapters = [
   require('./gpu'),
   require('./cpu'),
+  require('./bare_metal'),
   require('./cos'),
   require('./cbs'),
   require('./trtc'),

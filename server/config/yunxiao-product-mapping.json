@@ -23,8 +23,15 @@
     "salesChannelDept": []
   },
   "cpu": {
-    "instanceCategory": "CPU",
+    "instanceCategory": "CVM",
     "instanceFamily": ["S5", "SA3", "S6", "M6", "MA3", "C6", "IT5"],
+    "deviceClass": [],
+    "industryDept":     [],
+    "salesChannelDept": []
+  },
+  "bare_metal": {
+    "instanceCategory": "BARE_METAL",
+    "instanceFamily": [],
     "deviceClass": [],
     "industryDept":     [],
     "salesChannelDept": []
