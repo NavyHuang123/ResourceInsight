@@ -940,5 +940,112 @@ headers: { appkey: 'ak.EDU_TWO_RES_KEY', timestamp, random, signature }
 1. **Token 没有失效** —— 是鉴权方式用错了
 2. **所有文档已同步更新** —— 从 `X-AppKey + X-Token` 改为 SHA1 签名认证
 3. **代码已经是正确实现** —— `server/adapters/_common.js#yunxiaoHeaders()` 从一开始就使用了 SHA1 签名方式
-4. **P0 存量接口 Blocker 已解除** —— `/beacon/crp/product-summary-external-v2` 可用
-5. **退回公式所需数据齐全**：v2 存量 + buy-flow 新开
+4. ~~**P0 存量接口 Blocker 已解除** —— `/beacon/crp/product-summary-external-v2` 可用~~ → **v1.4 纠正：v2 不含客户维度存量，见附录 F**
+5. ~~**退回公式所需数据齐全**：v2 存量 + buy-flow 新开~~ → **v1.4 纠正：v2 无客户维度，退回公式需改用 CRP 浏览器存量数据**
+
+---
+
+## 附录 F · v1.4 更新日志（2026-05-21）— v2 存量接口实测纠正
+
+### F.1 背景
+
+v1.3 认为 `/beacon/crp/product-summary-external-v2` 是 P0 存量接口（CRP 客户维度存量数据），但该结论基于 HTTP 200 鉴权通过即判定"可用"，**未深入验证实际返回的数据内容**。
+
+v1.4 对 v2 接口进行了完整数据分析，得出**颠覆性结论**。
+
+### F.2 v2 接口实测数据分析
+
+**请求**：`POST /beacon/crp/product-summary-external-v2`，空 body `{}`
+
+**响应**：200 OK，共 170 条记录
+
+```jsonc
+// 典型记录
+{
+  "customhouseTitle": "境内",        // 境内/境外
+  "areaName": "华东地区",            // 大区
+  "regionName": "上海",              // 地域
+  "zoneName": "上海五区",            // 可用区
+  "instanceFamily": "SA5",           // 机型族（全部是 CPU 机型！）
+  "instanceModel": "",               // 机型（空）
+  "safetyInv": 21240.8,              // 安全库存
+  "actualInv": 0,                    // 实际库存
+  "redundantInvRatio": 0,            // 冗余比
+  "targetRedundantInvRatio": 1.5,    // 目标冗余比
+  "redundantInv": -31861.21,         // 冗余库存（负=缺口）
+  "monthlySafetyInv": 0,             // 月度安全库存
+  "bufferSafetyInv": 21240.8,        // 缓冲安全库存
+  "safeInvManualConfig": 0           // 人工配置安全库存
+}
+```
+
+**关键发现**：
+
+| 验证项 | 结果 | 说明 |
+|--------|------|------|
+| 客户维度字段 | ❌ **无** | 无 appId / uin / customerName / name 等任何客户标识 |
+| GPU 机型族 | ❌ **无** | 全部 170 条的 instanceFamily 仅含 DA4m, ITA5, S8, SA4, SA5（纯 CPU 机型） |
+| 请求参数过滤 | ❌ **不支持** | 传 `instanceCategory:"GPU"` / `productType:"GPU"` / `["GPU"]` 等均无效，始终返回相同 170 条 |
+| 数据语义 | 平台级安全库存概要 | 类似"CRP 运管产品概要"的库存安全水位看板数据，非客户存量 |
+
+### F.3 v1 接口实测
+
+`/beacon/crp/product-summary-external`（v1）接受 `ArrayList<String>` 参数格式（如 `["GPU"]`），但内部调用 `/cloud-demand-app/operation-view` 返回 **404 Not Found**：
+
+```json
+{
+  "code": "InternalError",
+  "errorDetail": "404 : \"{\"status\":404,\"error\":\"Not Found\",\"path\":\"/cloud-demand-app/operation-view\"}\""
+}
+```
+
+**结论**：v1 后端的底层微服务 `cloud-demand-app` 已下线或迁移，**v1 接口不可用**。
+
+### F.4 其他接口补充探测
+
+| 接口 | 实测结果 | 客户维度 | GPU | 结论 |
+|------|---------|:---:|:---:|------|
+| `/beacon/inventory` | 超时 / 需 region+regionAlias | ❌ | ? | 大库存查询，无客户维度 |
+| `/compass/operation-metrics/history` | ✅ 19 条运营指标 | ❌ | ❌ | 全局运营健康分/售卖率/活跃率 |
+| `/rubik/order/crp/query` | ✅ 20 条订单 | ✅ | ✅ | CRP 预约单（非存量，是"下单中"订单） |
+| `/quota/quota-crp/query-crp-integration` | ✅ 配额数据 | ✅ | ❌ | CRP 配额联动（SA5 等 CPU 机型） |
+| `/quota/quota-crp/monthly-suggestion/*` | ❌ AccessDenied | - | - | 需申请权限 |
+
+### F.5 决策纠正
+
+| ID | 决策 | v1.3 立场 | v1.4 纠正 | 依据 |
+|---|---|---|---|---|
+| D-19 | CRP 存量接口 | v2 已可用，不再是 Blocker | ⚠️ **v2 仅返回平台级 CPU 安全库存概要（170 条），无客户维度、无 GPU。客户维度 GPU 存量仍需通过 CRP 浏览器模式获取** | 完整数据分析 |
+| D-20 | 退回数据 | v2 存量 + buy-flow 新开 | ⚠️ **v2 无客户维度，退回公式的"存量"部分需改用 CRP 浏览器数据** | v2 无客户字段 |
+| D-21 | 数据源优先级 | v2 REST 优先 → CRP 浏览器兜底 → top-active | **CRP 浏览器（存量，最准确）→ top-active（活跃量，~25%存量）→ mock** | v2 不含所需数据 |
+
+### F.6 修正后的数据源全景
+
+```
+获取客户维度存量数据的可用方案：
+
+✅ CRP 浏览器模式（Puppeteer + SmartGate/IOA mTLS）
+   → 客户维度 GPU/CPU 存量（"计费用量/实新值"）
+   → 唯一的存量数据源
+   → 限制：需要 IOA 环境（本地 Mac 无法使用）
+
+⚠️ 云霄 top-active（SHA1 签名 REST API）
+   → 客户维度活跃量（仅为存量的 ~25%）
+   → 任何环境可用
+
+❌ 云霄 v2 存量 API（/beacon/crp/product-summary-external-v2）
+   → 仅平台级 CPU 安全库存概要
+   → 无客户维度、无 GPU
+   → 不适用于本项目需求
+
+❌ 云霄 v1 存量 API（/beacon/crp/product-summary-external）
+   → 后端微服务 404，不可用
+```
+
+### F.7 下一步行动项
+
+1. **P1**：优化 top-active 数据标注 — 前端明确显示"活跃使用量"（非存量），标注"约为存量的 25%"
+2. **P1**：接入 `buy-flow/list` 作为 RecentPurchases（资源异动）组件的真实数据源
+3. **P2**：接入 `operation-metrics/history` 展示运营健康指标趋势（售卖率/活跃率/SLA）
+4. **P2**：在有 IOA 环境的 Windows CVD 上部署时，自动启用 CRP 浏览器模式获取真实存量
+5. **P3**：调研是否有新的云霄接口能替代 CRP 浏览器获取客户维度存量

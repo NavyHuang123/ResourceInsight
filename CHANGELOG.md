@@ -4,7 +4,8 @@
 
 ## [Unreleased]
 
-_（暂无）_
+### Changed
+- 调研文档 v1.4：纠正 `/beacon/crp/product-summary-external-v2` 的数据结论 — 实测仅返回平台级 CPU 安全库存概要（170 条），无客户维度、无 GPU 数据，不适用于本项目。客户维度 GPU 存量仍需通过 CRP 浏览器模式获取。
 
 ## [0.2.0] - 2026-05-20 · 云霄数据源集成 + CRP 优先架构
 
