@@ -35,5 +35,21 @@
     "deviceClass": [],
     "industryDept":     [],
     "salesChannelDept": []
+  },
+  "cos": {
+    "_comment": "COS 在云霄 top-active 无独立类别，复用 CVM 客户维度活跃数据",
+    "instanceCategory": "CVM",
+    "instanceFamily": [],
+    "deviceClass": [],
+    "industryDept":     [],
+    "salesChannelDept": []
+  },
+  "cbs": {
+    "_comment": "CBS 在云霄 top-active 无独立类别，复用 CVM 客户维度活跃数据",
+    "instanceCategory": "CVM",
+    "instanceFamily": [],
+    "deviceClass": [],
+    "industryDept":     [],
+    "salesChannelDept": []
   }
 }

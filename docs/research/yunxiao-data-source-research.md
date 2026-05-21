@@ -1107,8 +1107,8 @@ BARE_METAL → 裸金属实例（108 条）✅ 新接入
 | GPU | ✅ 活跃量 | ✅ 存量 | ❌ | CRP → top-active → mock |
 | CPU | ✅ 活跃量 | ✅ 存量 | ❌ | CRP → top-active → mock |
 | 裸金属 | ✅ 活跃量 | ❌ | ❌ | top-active → mock |
-| COS | ❌ | ❌ | ❌ | mock |
-| CBS | ❌ | ❌ | ❌ | mock |
+| COS | ✅ CVM关联 | ❌ | ❌ | top-active(CVM) → mock |
+| CBS | ✅ CVM关联 | ❌ | ❌ | top-active(CVM) → mock |
 | TRTC | ❌ | ❌ | ❌ | mock |
 | Tokens | ❌ | ❌ | ❌ | mock |
 | 大数据 | ❌ | ❌ | ❌ | mock |
@@ -1117,5 +1117,6 @@ BARE_METAL → 裸金属实例（108 条）✅ 新接入
 
 1. **P2**：接入 `operation-metrics/history`（运营健康指标趋势）
 2. **P2**：申请 `/tool/ticket/list` 权限 → 接入退回单据到 RecentPurchases
-3. **P3**：COS/CBS/TRTC/Tokens/大数据的真实数据源需要找到对应的云霄接口或其他平台 API
-4. **P3**：FPGA 适配器（当前 top-active 返回 0 条，可暂缓）
+3. ~~**P3**：COS/CBS/TRTC/Tokens/大数据的真实数据源需要找到对应的云霄接口或其他平台 API~~ → ✅ COS/CBS 已改为 CVM 关联模式（v1.5.1）
+4. **P3**：TRTC/Tokens/大数据的真实数据源仍需寻找对应 API（top-active 不支持这些类别）
+5. **P3**：FPGA 适配器（当前 top-active 返回 0 条，可暂缓）

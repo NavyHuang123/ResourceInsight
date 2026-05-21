@@ -485,11 +485,15 @@ router.get('/data-source-info', (req, res) => {
     let sourceLabel = '模拟数据';
     let sourceNote = '';
 
-    if (!mock && hasYunxiaoToken && ['gpu', 'cpu', 'bare_metal'].includes(a.id)) {
+    if (!mock && hasYunxiaoToken && ['gpu', 'cpu', 'bare_metal', 'cos', 'cbs'].includes(a.id)) {
       if (crpAvailable && ['gpu', 'cpu'].includes(a.id)) {
         sourceType = 'crp';
         sourceLabel = 'CRP 存量';
         sourceNote = '计费用量/实新值（最准确）';
+      } else if (['cos', 'cbs'].includes(a.id)) {
+        sourceType = 'yunxiao-active';
+        sourceLabel = 'CVM 关联活跃量';
+        sourceNote = '云霄 top-active CVM（间接关联）';
       } else {
         sourceType = 'yunxiao-active';
         sourceLabel = '活跃使用量';

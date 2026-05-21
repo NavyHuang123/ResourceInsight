@@ -14,9 +14,13 @@
 - 前端 OverviewCards 根据数据源动态显示标签（活跃使用量/存量/模拟数据）及数据源标注
 
 ### Changed
-- 调研文档 v1.4：纠正 `/beacon/crp/product-summary-external-v2` 的数据结论 — 实测仅返回平台级 CPU 安全库存概要（170 条），无客户维度、无 GPU 数据，不适用于本项目。客户维度 GPU 存量仍需通过 CRP 浏览器模式获取。
-- 适配器注册中心新增裸金属适配器，产品映射配置新增 BARE_METAL 配置
+- **COS 适配器改造**：从假 API（COS_API_URL）改为云霄 top-active CVM 模式，复用 CVM 客户维度活跃数据
+- **CBS 适配器改造**：从假 API（CBS_API_URL）改为云霄 top-active CVM 模式，复用 CVM 客户维度活跃数据
+- COS/CBS 单位从 PB 改为「核」（CVM 关联活跃量），数据源标注为"CVM 关联活跃量"
+- 调研文档 v1.4：纠正 `/beacon/crp/product-summary-external-v2` 的数据结论
+- 适配器注册中心新增裸金属适配器，产品映射配置新增 BARE_METAL/COS/CBS 配置
 - yunxiao-product-mapping.json CPU 的 instanceCategory 从 "CPU" 修正为 "CVM"（与云霄 API 枚举一致）
+- `/api/data-source-info` 路由新增 COS/CBS 的数据源标注支持
 
 ### Fixed
 - 前端 RecentPurchases 数据源标注从"权限批复后切换"更新为实际连接状态
