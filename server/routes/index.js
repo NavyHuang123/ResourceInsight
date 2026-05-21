@@ -13,6 +13,7 @@ const anomalySvc = require('../services/anomaly');
 const collector = require('../services/collector');
 const cache = require('../services/cache');
 const buyflowSvc = require('../services/buyflow');
+const opMetricsSvc = require('../services/operationMetrics');
 const { isSchedulerRunning } = require('../scheduler');
 const {
   requireProduct,
@@ -462,6 +463,22 @@ router.get('/buy-flows', async (req, res, next) => {
     const pageSize = validateLimit(req.query.pageSize, { min: 5, max: 100, fallback: 50 });
     const maxRecords = validateLimit(req.query.maxRecords, { min: 10, max: 500, fallback: 200 });
     const result = await buyflowSvc.fetchBuyFlows({ env, pageSize, maxRecords });
+    res.json({ ok: true, data: result });
+  } catch (e) {
+    return next(e);
+  }
+});
+
+// -------- 运营健康指标（operation-metrics/history） --------
+router.get('/operation-metrics', async (req, res, next) => {
+  try {
+    const env = {
+      YUNXIAO_API_BASE_URL: process.env.YUNXIAO_API_BASE_URL || 'http://api.yunxiao.vstation.woa.com',
+      YUNXIAO_APPKEY: process.env.YUNXIAO_APPKEY || '',
+      YUNXIAO_TOKEN: process.env.YUNXIAO_TOKEN || ''
+    };
+    const days = validateLimit(req.query.days, { min: 7, max: 365, fallback: 90 });
+    const result = await opMetricsSvc.fetchOperationMetrics({ env, days });
     res.json({ ok: true, data: result });
   } catch (e) {
     return next(e);

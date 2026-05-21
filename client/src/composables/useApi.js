@@ -53,5 +53,8 @@ export const api = {
   // CRP 浏览器状态
   crpStatus: () => request('/crp/status'),
   crpCheck: () => request('/crp/check'),
-  crpInit: () => request('/crp/init', { method: 'POST' })
+  crpInit: () => request('/crp/init', { method: 'POST' }),
+
+  // 运营健康指标
+  operationMetrics: (days = 90) => request(`/operation-metrics?days=${days}`)
 };

@@ -9,6 +9,15 @@
 - 新增 `/api/buy-flows` 路由，对接云霄 buy-flow/list API 获取平台级采购流数据
 - 新增 `/api/data-source-info` 路由，前端可查询当前各产品的数据源状态
 - 新增 `server/services/buyflow.js` 服务，处理采购流数据获取和规范化
+- **新增运营健康指标功能**（P2 优先级）：
+  - `server/services/operationMetrics.js` — 对接云霄 `/compass/operation-metrics/history` API，获取平台级日维度运营指标
+  - `GET /api/operation-metrics?days=N` — 运营指标 API 端点，支持 7~365 天时间窗
+  - `OperationMetrics.vue` — 前端运营指标面板组件，包含：
+    - 4 个 KPI 卡片（健康分 / 售卖率 / SLA / 采购交付天数），含日环比趋势
+    - 6 维指标趋势折线图（健康分 / 售卖率 / 活跃率 / SLA / 采购交付 / 迁移交付），Tab 切换
+    - 资源库存概览（CPU 总量/库存/空闲/在线可用/预留空闲/库存池水位）
+  - `useApi.js` 新增 `operationMetrics(days)` 方法
+  - 指标覆盖：healthScore、sellRate、activity、sla、sellThroughRate、buyDeliveryDays、moveDeliveryDays、cpuTotal/Stock/Empty 等 20+ 字段
 - 前端 RecentPurchases 组件接入真实 API 数据（buy-flow/list），自动 fallback 到 mock
 - 前端 RecentPurchases 新增状态列（待处理/进行中/已完成/已取消）
 - 前端 OverviewCards 根据数据源动态显示标签（活跃使用量/存量/模拟数据）及数据源标注

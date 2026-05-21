@@ -41,6 +41,13 @@
 
       <RecentPurchases :product="activeProduct" :color="currentColor" @select-customer="selectedCustomer = $event" />
 
+      <OperationMetrics
+        :data="opMetrics"
+        :loading="loading.opMetrics"
+        @refresh="loadOpMetrics"
+        @update:days="opMetricsDays = $event; loadOpMetrics()"
+      />
+
       <AiInsight :product="activeProduct" :color="currentColor" @select-customer="selectedCustomer = $event" />
 
       <CustomerDrawer
@@ -75,6 +82,7 @@ import MonthlyChange from './components/MonthlyChange.vue';
 import CompareTable from './components/CompareTable.vue';
 import RecentPurchases from './components/RecentPurchases.vue';
 import AiInsight from './components/AiInsight.vue';
+import OperationMetrics from './components/OperationMetrics.vue';
 import CustomerDrawer from './components/CustomerDrawer.vue';
 
 const products = ref([]);
@@ -90,7 +98,11 @@ const compare = ref(null);
 
 const selectedCustomer = ref(null);
 const refreshing = ref(false);
-const loading = ref({ overview: false, top: false, trend: false, monthlyChange: false, compare: false });
+const loading = ref({ overview: false, top: false, trend: false, monthlyChange: false, compare: false, opMetrics: false });
+
+// 运营指标
+const opMetrics = ref(null);
+const opMetricsDays = ref(90);
 
 const currentProduct = computed(
   () => products.value.find((p) => p.id === activeProduct.value) || { name: '', unit: '', color: '#3b82f6' }
@@ -179,9 +191,20 @@ async function loadCompare() {
   }
 }
 
+async function loadOpMetrics() {
+  loading.value.opMetrics = true;
+  try {
+    opMetrics.value = await api.operationMetrics(opMetricsDays.value);
+  } catch (e) {
+    console.error('opMetrics load failed', e);
+  } finally {
+    loading.value.opMetrics = false;
+  }
+}
+
 async function loadAll() {
   await loadMonths();
-  await Promise.all([loadOverview(), loadTop(), loadTrend(), loadMonthlyChange(), loadCompare()]);
+  await Promise.all([loadOverview(), loadTop(), loadTrend(), loadMonthlyChange(), loadCompare(), loadOpMetrics()]);
 }
 
 function onSelectProduct(id) {

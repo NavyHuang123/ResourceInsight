@@ -1046,7 +1046,7 @@ v1.4 对 v2 接口进行了完整数据分析，得出**颠覆性结论**。
 
 1. ~~**P1**：优化 top-active 数据标注 — 前端明确显示"活跃使用量"（非存量），标注"约为存量的 25%"~~ → ✅ v1.5 已完成
 2. ~~**P1**：接入 `buy-flow/list` 作为 RecentPurchases（资源异动）组件的真实数据源~~ → ✅ v1.5 已完成
-3. **P2**：接入 `operation-metrics/history` 展示运营健康指标趋势（售卖率/活跃率/SLA）
+3. ~~**P2**：接入 `operation-metrics/history` 展示运营健康指标趋势（售卖率/活跃率/SLA）~~ → ✅ v1.5.2 已完成
 4. **P2**：在有 IOA 环境的 Windows CVD 上部署时，自动启用 CRP 浏览器模式获取真实存量
 5. **P3**：调研是否有新的云霄接口能替代 CRP 浏览器获取客户维度存量
 
@@ -1115,7 +1115,7 @@ BARE_METAL → 裸金属实例（108 条）✅ 新接入
 
 ### G.4 后续待做
 
-1. **P2**：接入 `operation-metrics/history`（运营健康指标趋势）
+1. ~~**P2**：接入 `operation-metrics/history`（运营健康指标趋势）~~ → ✅ 已完成（v1.5.2）
 2. **P2**：申请 `/tool/ticket/list` 权限 → 接入退回单据到 RecentPurchases
 3. ~~**P3**：COS/CBS/TRTC/Tokens/大数据的真实数据源需要找到对应的云霄接口或其他平台 API~~ → ✅ COS/CBS 已改为 CVM 关联模式（v1.5.1）
 4. **P3**：TRTC/Tokens/大数据的真实数据源仍需寻找对应 API（top-active 不支持这些类别）
