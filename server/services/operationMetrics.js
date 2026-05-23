@@ -49,13 +49,10 @@ async function fetchOperationMetrics({ env, startTime, endTime, days = 90 } = {}
       { headers: yunxiaoHeaders(env), timeout: 30000 }
     );
   } catch (err) {
-    const detail = err.response?.data
-      ? JSON.stringify(err.response.data).slice(0, 500)
-      : err.message;
-    throw new Error(
-      `operation-metrics/history failed (HTTP): ${err.response?.status || 'NETWORK'} ${detail}`,
-      { cause: err }
-    );
+    const detail = err.response?.data ? JSON.stringify(err.response.data).slice(0, 500) : err.message;
+    throw new Error(`operation-metrics/history failed (HTTP): ${err.response?.status || 'NETWORK'} ${detail}`, {
+      cause: err
+    });
   }
 
   const data = resp.data;

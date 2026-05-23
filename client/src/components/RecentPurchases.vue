@@ -59,7 +59,7 @@
           <span class="dot dot-ret"></span>退回 <strong>{{ countReturn }}</strong>
         </span>
         <span class="stat-net">
-          净增 <strong :class="netClass">{{ netDelta >= 0 ? '+' : '' }}{{ netDelta }}</strong> 台
+          净增 <strong :class="netClass">{{ netDelta >= 0 ? '+' : '' }}{{ netDelta }}</strong> {{ isGpu ? '卡' : '台' }}
         </span>
       </div>
     </div>
@@ -119,7 +119,8 @@
                 <span class="amt-unit">{{ unitLabel }}</span>
               </div>
               <div class="amt-sub">
-                <span :class="'amt-' + r.event">{{ r.event === 'open' ? '+' : '−' }}{{ r.count }}</span> 台
+                <span :class="'amt-' + r.event">{{ r.event === 'open' ? '+' : '−' }}{{ r.count }}</span>
+                {{ isGpu ? '卡' : '台' }}
                 <span v-if="r.completedCount !== undefined && r.completedCount !== r.count" class="amt-progress">
                   ({{ r.completedCount }}/{{ r.count }})
                 </span>
@@ -193,7 +194,7 @@ const columns = [
   { key: 'customerName', label: '客户/项目', cls: 'col-cust', sortable: true },
   { key: 'region', label: '可用区', cls: 'col-region', sortable: true },
   { key: 'hostType', label: '机型规格', cls: 'col-spec', sortable: true },
-  { key: 'primaryQty', label: '核数 / 台数', cls: 'col-amount', sortable: true },
+  { key: 'primaryQty', label: '数量', cls: 'col-amount', sortable: true },
   { key: 'status', label: '状态', cls: 'col-status', sortable: true }
 ];
 const sortKey = ref('primaryQty');
@@ -245,21 +246,133 @@ onMounted(loadBuyFlows);
 /* ========================= Mock 数据（fallback） ========================= */
 const MOCK = {
   today: [
-    { id: 'O20260515-01', event: 'open', customerName: '广州智链教育科技有限公司', region: '广州七区', productKind: 'gpu', instanceFamily: 'GN10X', hostType: 'GN10X.20XLARGE320', count: 6, primaryQty: 48, status: 'DONE' },
-    { id: 'O20260515-02', event: 'open', customerName: '深圳云脑研究院', region: '上海二区', productKind: 'gpu', instanceFamily: 'PNV4', hostType: 'PNV4.20XLARGE320', count: 4, primaryQty: 32, status: 'IN_PROGRESS' },
-    { id: 'R20260515-01', event: 'return', customerName: '中山大学', region: '广州七区', productKind: 'gpu', instanceFamily: 'GN7', hostType: 'GN7.5XLARGE80', count: 2, primaryQty: 16, status: 'DONE' },
-    { id: 'O20260515-03', event: 'open', customerName: '华南师范大学', region: '广州六区', productKind: 'cpu', instanceFamily: 'SA5', hostType: 'SA5.4XLARGE32', count: 8, primaryQty: 256, status: 'PENDING' }
+    {
+      id: 'O20260515-01',
+      event: 'open',
+      customerName: '广州智链教育科技有限公司',
+      region: '广州七区',
+      productKind: 'gpu',
+      instanceFamily: 'GN10X',
+      hostType: 'GN10X.20XLARGE320',
+      count: 6,
+      primaryQty: 48,
+      status: 'DONE'
+    },
+    {
+      id: 'O20260515-02',
+      event: 'open',
+      customerName: '深圳云脑研究院',
+      region: '上海二区',
+      productKind: 'gpu',
+      instanceFamily: 'PNV4',
+      hostType: 'PNV4.20XLARGE320',
+      count: 4,
+      primaryQty: 32,
+      status: 'IN_PROGRESS'
+    },
+    {
+      id: 'R20260515-01',
+      event: 'return',
+      customerName: '中山大学',
+      region: '广州七区',
+      productKind: 'gpu',
+      instanceFamily: 'GN7',
+      hostType: 'GN7.5XLARGE80',
+      count: 2,
+      primaryQty: 16,
+      status: 'DONE'
+    },
+    {
+      id: 'O20260515-03',
+      event: 'open',
+      customerName: '华南师范大学',
+      region: '广州六区',
+      productKind: 'cpu',
+      instanceFamily: 'SA5',
+      hostType: 'SA5.4XLARGE32',
+      count: 8,
+      primaryQty: 256,
+      status: 'PENDING'
+    }
   ],
   thisWeek: [
-    { id: 'O20260515-01', event: 'open', customerName: '广州智链教育科技有限公司', region: '广州七区', productKind: 'gpu', instanceFamily: 'GN10X', hostType: 'GN10X.20XLARGE320', count: 6, primaryQty: 48, status: 'DONE' },
-    { id: 'O20260515-02', event: 'open', customerName: '深圳云脑研究院', region: '上海二区', productKind: 'gpu', instanceFamily: 'PNV4', hostType: 'PNV4.20XLARGE320', count: 4, primaryQty: 32, status: 'IN_PROGRESS' },
-    { id: 'O20260515-03', event: 'open', customerName: '华南师范大学', region: '广州六区', productKind: 'cpu', instanceFamily: 'SA5', hostType: 'SA5.4XLARGE32', count: 8, primaryQty: 256, status: 'PENDING' },
-    { id: 'R20260515-01', event: 'return', customerName: '中山大学', region: '广州七区', productKind: 'gpu', instanceFamily: 'GN7', hostType: 'GN7.5XLARGE80', count: 2, primaryQty: 16, status: 'DONE' },
-    { id: 'O20260514-01', event: 'open', customerName: '清华大学深圳国际研究生院', region: '广州七区', productKind: 'gpu', instanceFamily: 'PNV4', hostType: 'PNV4.20XLARGE320', count: 8, primaryQty: 64, status: 'DONE' },
-    { id: 'O20260512-02', event: 'open', customerName: '上海交通大学', region: '上海二区', productKind: 'gpu', instanceFamily: 'PNV4', hostType: 'PNV4.20XLARGE320', count: 16, primaryQty: 128, status: 'DONE' }
+    {
+      id: 'O20260515-01',
+      event: 'open',
+      customerName: '广州智链教育科技有限公司',
+      region: '广州七区',
+      productKind: 'gpu',
+      instanceFamily: 'GN10X',
+      hostType: 'GN10X.20XLARGE320',
+      count: 6,
+      primaryQty: 48,
+      status: 'DONE'
+    },
+    {
+      id: 'O20260515-02',
+      event: 'open',
+      customerName: '深圳云脑研究院',
+      region: '上海二区',
+      productKind: 'gpu',
+      instanceFamily: 'PNV4',
+      hostType: 'PNV4.20XLARGE320',
+      count: 4,
+      primaryQty: 32,
+      status: 'IN_PROGRESS'
+    },
+    {
+      id: 'O20260515-03',
+      event: 'open',
+      customerName: '华南师范大学',
+      region: '广州六区',
+      productKind: 'cpu',
+      instanceFamily: 'SA5',
+      hostType: 'SA5.4XLARGE32',
+      count: 8,
+      primaryQty: 256,
+      status: 'PENDING'
+    },
+    {
+      id: 'R20260515-01',
+      event: 'return',
+      customerName: '中山大学',
+      region: '广州七区',
+      productKind: 'gpu',
+      instanceFamily: 'GN7',
+      hostType: 'GN7.5XLARGE80',
+      count: 2,
+      primaryQty: 16,
+      status: 'DONE'
+    },
+    {
+      id: 'O20260514-01',
+      event: 'open',
+      customerName: '清华大学深圳国际研究生院',
+      region: '广州七区',
+      productKind: 'gpu',
+      instanceFamily: 'PNV4',
+      hostType: 'PNV4.20XLARGE320',
+      count: 8,
+      primaryQty: 64,
+      status: 'DONE'
+    },
+    {
+      id: 'O20260512-02',
+      event: 'open',
+      customerName: '上海交通大学',
+      region: '上海二区',
+      productKind: 'gpu',
+      instanceFamily: 'PNV4',
+      hostType: 'PNV4.20XLARGE320',
+      count: 16,
+      primaryQty: 128,
+      status: 'DONE'
+    }
   ]
 };
-['thisMonth', '1d', '7d', '30d'].forEach((k) => { MOCK[k] = MOCK.thisWeek; });
+['thisMonth', '1d', '7d', '30d'].forEach((k) => {
+  MOCK[k] = MOCK.thisWeek;
+});
 
 /* ========================= 数据源切换：API 优先，fallback mock ========================= */
 const rawRows = computed(() => {
@@ -329,7 +442,9 @@ const filteredRows = computed(() => {
 /* ========================= 顶部计数 ========================= */
 const countOpen = computed(() => timeFilteredRows.value.filter((r) => r.event === 'open').length);
 const countReturn = computed(() => timeFilteredRows.value.filter((r) => r.event === 'return').length);
-const netDelta = computed(() => timeFilteredRows.value.reduce((s, r) => s + (r.event === 'open' ? r.count : -r.count), 0));
+const netDelta = computed(() =>
+  timeFilteredRows.value.reduce((s, r) => s + (r.event === 'open' ? r.count : -r.count), 0)
+);
 const netClass = computed(() => (netDelta.value >= 0 ? 'pos' : 'neg'));
 
 /* ========================= 状态标签 ========================= */
@@ -737,7 +852,9 @@ function displayFamily(row) {
   color: var(--text-3);
   font-size: 11px;
 }
-.err-hint { color: #b91c1c; }
+.err-hint {
+  color: #b91c1c;
+}
 
 .loading-bar {
   text-align: center;
@@ -761,7 +878,9 @@ function displayFamily(row) {
   color: #b45309;
 }
 
-.col-status { width: 80px; }
+.col-status {
+  width: 80px;
+}
 .st-tag {
   display: inline-block;
   font-size: 10px;
@@ -769,10 +888,22 @@ function displayFamily(row) {
   padding: 2px 8px;
   border-radius: 4px;
 }
-.st-pending { background: rgba(245, 158, 11, 0.14); color: #b45309; }
-.st-progress { background: rgba(59, 130, 246, 0.14); color: #1d4ed8; }
-.st-done { background: rgba(16, 185, 129, 0.14); color: #047857; }
-.st-cancel { background: rgba(107, 114, 128, 0.14); color: #4b5563; }
+.st-pending {
+  background: rgba(245, 158, 11, 0.14);
+  color: #b45309;
+}
+.st-progress {
+  background: rgba(59, 130, 246, 0.14);
+  color: #1d4ed8;
+}
+.st-done {
+  background: rgba(16, 185, 129, 0.14);
+  color: #047857;
+}
+.st-cancel {
+  background: rgba(107, 114, 128, 0.14);
+  color: #4b5563;
+}
 
 .amt-progress {
   font-size: 10px;

@@ -203,7 +203,23 @@ async function fetchFromYunxiao(month, env) {
   } while (nextToken && pageCount < MAX_PAGES);
 
   // 字段映射 + GPU 卡数换算 + 白名单 + 黑名单过滤 + 客户聚合
-  const mapped = all
+  // ⚠️ 过滤掉 EKS 容器实例：EKS 的 count 是 Pod 数量（可达数万），
+  //    不是物理 GPU 实例数，直接用来推算卡数会导致数值虚高数百倍。
+  //    只保留 CVM 类型的物理 GPU 实例用于卡数推算。
+  const cvm_only = all.filter((it) => {
+    const cat = (it.productCategory || '').toLowerCase();
+    if (cat === 'eks') {
+      const name = it.name || it.appName || '?';
+      console.log(
+        `[GPU-Yunxiao] 跳过 EKS 记录: ${name}, count=${it.count}, vmCpu=${it.vmCpu}, family=${it.vmInstanceTypeFamily}`
+      );
+      return false;
+    }
+    return true;
+  });
+  console.log(`[GPU-Yunxiao] 过滤 EKS: ${all.length} 条 → ${cvm_only.length} 条 CVM`);
+
+  const mapped = cvm_only
     .map((it) => {
       const count = Number(it.count) || 0;
       const vmCpu = Number(it.vmCpu) || 0;

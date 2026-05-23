@@ -23,10 +23,10 @@
     </nav>
 
     <div class="actions">
-      <div class="data-source-badge" :class="dataSourceClass" :title="dataSourceTip" @click="checkCrp">
-        <span class="ds-dot"></span>
-        <span class="ds-label">{{ dataSourceLabel }}</span>
-      </div>
+      <a class="btn-crp" href="https://crp.woa.com" target="_blank" :title="dataSourceTip" @click.prevent="checkCrp">
+        <span class="crp-dot" :class="dataSourceClass"></span>
+        <span>CRP 跳转</span>
+      </a>
       <button class="btn-refresh" :disabled="loading" @click="$emit('refresh')">
         <span class="refresh-icon" :class="{ spinning: loading }">↻</span>
         <span>{{ loading ? '采集中...' : '数据采集' }}</span>
@@ -51,41 +51,56 @@ const crpAvailable = ref(false);
 const crpChecking = ref(false);
 
 const dataSourceClass = ref('ds-offline');
-const dataSourceLabel = ref('数据源');
 const dataSourceTip = ref('正在检测数据源…');
 
 async function checkCrp() {
   if (crpChecking.value) return;
   crpChecking.value = true;
-  dataSourceLabel.value = '检测中…';
   try {
     const status = await api.crpStatus();
     crpAvailable.value = !!status?.available;
     crpConnected.value = !!status?.connected;
     if (crpConnected.value) {
       dataSourceClass.value = 'ds-crp';
-      dataSourceLabel.value = 'CRP';
-      dataSourceTip.value = 'CRP 数据源已连接（计费用量/实新值，最准确）';
+      dataSourceTip.value = 'CRP 数据源已连接';
+      window.open('https://crp.woa.com', '_blank');
     } else if (crpAvailable.value) {
       dataSourceClass.value = 'ds-available';
-      dataSourceLabel.value = 'CRP 就绪';
-      dataSourceTip.value = 'CRP 浏览器可用，点击采集时将自动连接';
+      dataSourceTip.value = 'CRP 可用，点击跳转';
+      window.open('https://crp.woa.com', '_blank');
     } else {
       dataSourceClass.value = 'ds-yunxiao';
-      dataSourceLabel.value = '云霄';
-      dataSourceTip.value = `降级到云霄 OpenAPI（活跃量数据）。${status?.reason || ''}`;
+      dataSourceTip.value = `降级到云霄 OpenAPI。${status?.reason || ''}`;
+      window.open('https://crp.woa.com', '_blank');
     }
   } catch (_e) {
     dataSourceClass.value = 'ds-offline';
-    dataSourceLabel.value = 'Mock';
-    dataSourceTip.value = '无法连接后端，使用 Mock 数据';
+    dataSourceTip.value = '无法连接后端';
+    window.open('https://crp.woa.com', '_blank');
   } finally {
     crpChecking.value = false;
   }
 }
 
-onMounted(() => {
-  checkCrp();
+onMounted(async () => {
+  try {
+    const status = await api.crpStatus();
+    crpAvailable.value = !!status?.available;
+    crpConnected.value = !!status?.connected;
+    if (crpConnected.value) {
+      dataSourceClass.value = 'ds-crp';
+      dataSourceTip.value = 'CRP 数据源已连接';
+    } else if (crpAvailable.value) {
+      dataSourceClass.value = 'ds-available';
+      dataSourceTip.value = 'CRP 可用';
+    } else {
+      dataSourceClass.value = 'ds-yunxiao';
+      dataSourceTip.value = '降级到云霄';
+    }
+  } catch {
+    dataSourceClass.value = 'ds-offline';
+    dataSourceTip.value = '无法连接';
+  }
 });
 </script>
 
@@ -97,16 +112,16 @@ onMounted(() => {
   display: flex;
   align-items: center;
   gap: 20px;
-  padding: 12px 20px;
+  padding: 12px 24px;
   backdrop-filter: blur(14px);
-  background: rgba(255, 255, 255, 0.85);
+  background: rgba(255, 255, 255, 0.92);
   border-bottom: 1px solid var(--border);
 }
 .brand {
   display: flex;
   align-items: center;
   gap: 10px;
-  min-width: 220px;
+  min-width: 200px;
 }
 .logo-dot {
   width: 34px;
@@ -154,6 +169,7 @@ onMounted(() => {
 }
 .tab.active {
   color: var(--text-0);
+  font-weight: 600;
   background: color-mix(in srgb, var(--tab-color, var(--primary)) 18%, transparent);
   border-color: color-mix(in srgb, var(--tab-color, var(--primary)) 45%, transparent);
   box-shadow: 0 0 0 1px color-mix(in srgb, var(--tab-color, var(--primary)) 30%, transparent) inset;
@@ -170,70 +186,46 @@ onMounted(() => {
   gap: 10px;
 }
 
-/* 数据源状态徽章 */
-.data-source-badge {
+.btn-crp {
   display: inline-flex;
   align-items: center;
-  gap: 5px;
-  padding: 5px 10px;
+  gap: 6px;
+  padding: 8px 14px;
+  font-size: 13px;
   border-radius: 999px;
-  font-size: 11px;
+  background: #fff;
+  border: 1px solid var(--border);
+  color: var(--text-1);
   font-weight: 500;
   cursor: pointer;
-  transition: all 0.2s;
-  border: 1px solid var(--border);
-  user-select: none;
+  transition: all 0.15s;
+  text-decoration: none;
 }
-.data-source-badge:hover {
+.btn-crp:hover {
   transform: translateY(-1px);
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+  border-color: var(--primary);
+  color: var(--primary);
 }
-.ds-dot {
+.crp-dot {
   width: 7px;
   height: 7px;
   border-radius: 50%;
   flex-shrink: 0;
 }
-.ds-label {
-  white-space: nowrap;
-}
-/* CRP 已连接：绿色 */
-.ds-crp {
-  background: rgba(16, 185, 129, 0.1);
-  border-color: rgba(16, 185, 129, 0.35);
-  color: #059669;
-}
-.ds-crp .ds-dot {
+.crp-dot.ds-crp {
   background: #10b981;
   box-shadow: 0 0 6px rgba(16, 185, 129, 0.6);
 }
-/* CRP 可用但未连接：蓝色 */
-.ds-available {
-  background: rgba(59, 130, 246, 0.1);
-  border-color: rgba(59, 130, 246, 0.35);
-  color: #2563eb;
-}
-.ds-available .ds-dot {
+.crp-dot.ds-available {
   background: #3b82f6;
   box-shadow: 0 0 6px rgba(59, 130, 246, 0.5);
 }
-/* 降级到云霄：橙色 */
-.ds-yunxiao {
-  background: rgba(245, 158, 11, 0.1);
-  border-color: rgba(245, 158, 11, 0.35);
-  color: #d97706;
-}
-.ds-yunxiao .ds-dot {
+.crp-dot.ds-yunxiao {
   background: #f59e0b;
   box-shadow: 0 0 6px rgba(245, 158, 11, 0.5);
 }
-/* 离线/Mock：灰色 */
-.ds-offline {
-  background: rgba(148, 163, 184, 0.1);
-  border-color: rgba(148, 163, 184, 0.35);
-  color: #64748b;
-}
-.ds-offline .ds-dot {
+.crp-dot.ds-offline {
   background: #94a3b8;
 }
 
@@ -244,13 +236,15 @@ onMounted(() => {
   padding: 8px 14px;
   font-size: 13px;
   border-radius: 999px;
-  background: linear-gradient(135deg, #3b82f6, #8b5cf6);
+  background: linear-gradient(135deg, #f97316, #ef4444);
   color: #fff;
   font-weight: 500;
   transition: transform 0.15s;
+  border: none;
 }
 .btn-refresh:hover:not(:disabled) {
   transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(249, 115, 22, 0.4);
 }
 .refresh-icon {
   display: inline-block;
@@ -278,12 +272,10 @@ onMounted(() => {
   .brand-title {
     font-size: 14px;
   }
-  .btn-refresh {
+  .btn-refresh,
+  .btn-crp {
     padding: 7px 10px;
     font-size: 12px;
-  }
-  .btn-refresh span:last-child {
-    display: none;
   }
 }
 </style>

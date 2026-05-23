@@ -28,7 +28,9 @@
       <div class="kpi-row">
         <div v-for="kpi in kpiCards" :key="kpi.key" class="kpi-card" :class="kpi.colorClass">
           <div class="kpi-label">{{ kpi.label }}</div>
-          <div class="kpi-value">{{ kpi.value }}<span class="kpi-unit">{{ kpi.unit }}</span></div>
+          <div class="kpi-value">
+            {{ kpi.value }}<span class="kpi-unit">{{ kpi.unit }}</span>
+          </div>
           <div class="kpi-trend" :class="kpi.trendClass">{{ kpi.trend }}</div>
         </div>
       </div>
@@ -148,8 +150,12 @@ const hoverIdx = ref(-1);
 watch(selectedDays, (v) => emit('update:days', v));
 
 // 图表尺寸常量
-const W = 720, H = 260;
-const padL = 46, padR = 16, padT = 14, padB = 28;
+const W = 720,
+  H = 260;
+const padL = 46,
+  padR = 16,
+  padT = 14,
+  padB = 28;
 
 const source = computed(() => props.data?.source || '');
 const hasData = computed(() => props.data?.items?.length > 0);
@@ -169,7 +175,7 @@ const chartTabs = [
 ];
 
 const activeColor = computed(() => {
-  const tab = chartTabs.find(t => t.key === activeTab.value);
+  const tab = chartTabs.find((t) => t.key === activeTab.value);
   return tab?.color || '#6366f1';
 });
 
@@ -189,30 +195,42 @@ const kpiCards = computed(() => {
     if (prevVal == null || cur == null) return '';
     const diff = cur - prevVal;
     if (diff === 0) return '';
-    return (diff > 0) === higherIsBetter ? 'trend-up' : 'trend-down';
+    return diff > 0 === higherIsBetter ? 'trend-up' : 'trend-down';
   }
 
   return [
     {
-      key: 'healthScore', label: '健康分', value: latest.healthScore ?? '-', unit: '分',
+      key: 'healthScore',
+      label: '健康分',
+      value: latest.healthScore ?? '-',
+      unit: '分',
       colorClass: 'kpi-purple',
       trend: trendText(latest.healthScore, prev?.healthScore, '分'),
       trendClass: trendClass(latest.healthScore, prev?.healthScore)
     },
     {
-      key: 'sellRate', label: '售卖率', value: latest.sellRate ?? '-', unit: '%',
+      key: 'sellRate',
+      label: '售卖率',
+      value: latest.sellRate ?? '-',
+      unit: '%',
       colorClass: 'kpi-blue',
       trend: trendText(latest.sellRate, prev?.sellRate, '%'),
       trendClass: trendClass(latest.sellRate, prev?.sellRate)
     },
     {
-      key: 'sla', label: 'SLA', value: latest.sla ?? '-', unit: '%',
+      key: 'sla',
+      label: 'SLA',
+      value: latest.sla ?? '-',
+      unit: '%',
       colorClass: 'kpi-amber',
       trend: trendText(latest.sla, prev?.sla, '%'),
       trendClass: trendClass(latest.sla, prev?.sla)
     },
     {
-      key: 'buyDeliveryDays', label: '采购交付', value: latest.buyDeliveryDays ?? '-', unit: '天',
+      key: 'buyDeliveryDays',
+      label: '采购交付',
+      value: latest.buyDeliveryDays ?? '-',
+      unit: '天',
       colorClass: 'kpi-red',
       trend: trendText(latest.buyDeliveryDays, prev?.buyDeliveryDays, '天'),
       trendClass: trendClass(latest.buyDeliveryDays, prev?.buyDeliveryDays, false) // 越少越好
@@ -221,7 +239,7 @@ const kpiCards = computed(() => {
 });
 
 // 图表数据
-const chartValues = computed(() => filteredItems.value.map(it => Number(it[activeTab.value]) || 0));
+const chartValues = computed(() => filteredItems.value.map((it) => Number(it[activeTab.value]) || 0));
 const maxVal = computed(() => Math.max(1, ...chartValues.value) * 1.1);
 const minVal = computed(() => {
   const m = Math.min(...chartValues.value);
@@ -242,13 +260,13 @@ const bandW = computed(() => {
   return n > 1 ? (W - padL - padR) / (n - 1) : W - padL - padR;
 });
 
-const linePath = computed(() => chartPoints.value.map(p => `${p.x},${p.y}`).join(' '));
+const linePath = computed(() => chartPoints.value.map((p) => `${p.x},${p.y}`).join(' '));
 
 const areaPath = computed(() => {
   const pts = chartPoints.value;
   if (!pts.length) return '';
   const bottom = H - padB;
-  const lineStr = pts.map(p => `L${p.x},${p.y}`).join(' ');
+  const lineStr = pts.map((p) => `L${p.x},${p.y}`).join(' ');
   return `M${pts[0].x},${bottom} ${lineStr} L${pts[pts.length - 1].x},${bottom} Z`;
 });
 
@@ -266,7 +284,7 @@ const xTicks = computed(() => {
 
 const yTicks = computed(() => {
   const range = maxVal.value - minVal.value || 1;
-  return [0, 0.25, 0.5, 0.75, 1].map(p => {
+  return [0, 0.25, 0.5, 0.75, 1].map((p) => {
     const v = minVal.value + range * (1 - p);
     const y = padT + p * (H - padT - padB);
     return { v, y, label: v >= 1000 ? (v / 1000).toFixed(1) + 'K' : v.toFixed(1) };
@@ -301,7 +319,9 @@ function formatCpu(v) {
 </script>
 
 <style scoped>
-.op-metrics { padding: 16px; }
+.op-metrics {
+  padding: 16px;
+}
 
 .op-hd {
   display: flex;
@@ -311,10 +331,24 @@ function formatCpu(v) {
   flex-wrap: wrap;
   gap: 8px;
 }
-.dot { width: 8px; height: 8px; border-radius: 50%; box-shadow: 0 0 10px currentColor; }
-.op-sub { color: var(--text-3); font-size: 12px; font-weight: 400; margin-left: 6px; }
+.dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  box-shadow: 0 0 10px currentColor;
+}
+.op-sub {
+  color: var(--text-3);
+  font-size: 12px;
+  font-weight: 400;
+  margin-left: 6px;
+}
 
-.op-actions { display: flex; gap: 8px; align-items: center; }
+.op-actions {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
 .op-select {
   padding: 4px 8px;
   border: 1px solid var(--border);
@@ -332,10 +366,16 @@ function formatCpu(v) {
   background: var(--card-bg);
   color: var(--text-1);
   cursor: pointer;
-  transition: all .15s;
+  transition: all 0.15s;
 }
-.op-refresh:hover:not(:disabled) { border-color: var(--primary); color: var(--primary); }
-.op-refresh:disabled { opacity: .5; cursor: not-allowed; }
+.op-refresh:hover:not(:disabled) {
+  border-color: var(--primary);
+  color: var(--primary);
+}
+.op-refresh:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
 
 /* KPI 卡片 */
 .kpi-row {
@@ -350,17 +390,45 @@ function formatCpu(v) {
   background: var(--bg-1);
   border: 1px solid var(--border);
 }
-.kpi-label { font-size: 12px; color: var(--text-2); margin-bottom: 4px; }
-.kpi-value { font-size: 22px; font-weight: 700; letter-spacing: -0.5px; }
-.kpi-unit { font-size: 12px; color: var(--text-2); font-weight: 400; margin-left: 2px; }
-.kpi-trend { font-size: 11px; margin-top: 2px; }
-.trend-up { color: #059669; }
-.trend-down { color: #dc2626; }
+.kpi-label {
+  font-size: 12px;
+  color: var(--text-2);
+  margin-bottom: 4px;
+}
+.kpi-value {
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: -0.5px;
+}
+.kpi-unit {
+  font-size: 12px;
+  color: var(--text-2);
+  font-weight: 400;
+  margin-left: 2px;
+}
+.kpi-trend {
+  font-size: 11px;
+  margin-top: 2px;
+}
+.trend-up {
+  color: #059669;
+}
+.trend-down {
+  color: #dc2626;
+}
 
-.kpi-purple .kpi-value { color: #6366f1; }
-.kpi-blue .kpi-value { color: #3b82f6; }
-.kpi-amber .kpi-value { color: #f59e0b; }
-.kpi-red .kpi-value { color: #ef4444; }
+.kpi-purple .kpi-value {
+  color: #6366f1;
+}
+.kpi-blue .kpi-value {
+  color: #3b82f6;
+}
+.kpi-amber .kpi-value {
+  color: #f59e0b;
+}
+.kpi-red .kpi-value {
+  color: #ef4444;
+}
 
 /* Tab 切换 */
 .chart-tabs {
@@ -377,14 +445,27 @@ function formatCpu(v) {
   background: transparent;
   color: var(--text-2);
   cursor: pointer;
-  transition: all .15s;
+  transition: all 0.15s;
 }
-.tab-btn:hover { border-color: var(--primary); color: var(--primary); }
-.tab-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+.tab-btn:hover {
+  border-color: var(--primary);
+  color: var(--primary);
+}
+.tab-btn.active {
+  background: var(--primary);
+  color: #fff;
+  border-color: var(--primary);
+}
 
 /* 图表 */
-.chart-body { position: relative; }
-.svg { width: 100%; height: 260px; display: block; }
+.chart-body {
+  position: relative;
+}
+.svg {
+  width: 100%;
+  height: 260px;
+  display: block;
+}
 
 .empty {
   height: 200px;
@@ -406,12 +487,28 @@ function formatCpu(v) {
   z-index: 4;
   box-shadow: 0 8px 24px rgba(15, 23, 42, 0.15);
 }
-.tip-hd { font-weight: 600; margin-bottom: 6px; color: var(--text-0); }
-.tip-row { display: flex; align-items: center; gap: 4px; margin: 2px 0; }
-.tip-dot { width: 6px; height: 6px; border-radius: 50%; flex-shrink: 0; }
+.tip-hd {
+  font-weight: 600;
+  margin-bottom: 6px;
+  color: var(--text-0);
+}
+.tip-row {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin: 2px 0;
+}
+.tip-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
 
 /* 资源库存 */
-.stock-section { margin-top: 16px; }
+.stock-section {
+  margin-top: 16px;
+}
 .stock-title {
   font-size: 13px;
   font-weight: 600;
@@ -431,15 +528,31 @@ function formatCpu(v) {
   border-radius: 8px;
   background: var(--bg-1);
 }
-.stock-label { font-size: 11px; color: var(--text-2); margin-bottom: 4px; }
-.stock-val { font-size: 14px; font-weight: 600; color: var(--text-0); }
+.stock-label {
+  font-size: 11px;
+  color: var(--text-2);
+  margin-bottom: 4px;
+}
+.stock-val {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text-0);
+}
 
 @media (max-width: 900px) {
-  .kpi-row { grid-template-columns: repeat(2, 1fr); }
-  .stock-row { grid-template-columns: repeat(3, 1fr); }
+  .kpi-row {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .stock-row {
+    grid-template-columns: repeat(3, 1fr);
+  }
 }
 @media (max-width: 600px) {
-  .kpi-row { grid-template-columns: 1fr; }
-  .stock-row { grid-template-columns: repeat(2, 1fr); }
+  .kpi-row {
+    grid-template-columns: 1fr;
+  }
+  .stock-row {
+    grid-template-columns: repeat(2, 1fr);
+  }
 }
 </style>

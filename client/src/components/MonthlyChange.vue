@@ -6,17 +6,28 @@
         月度总量变化（环比 / 同比）
       </div>
       <div class="legend">
-        <span><span class="sq bar"></span>总量</span>
-        <span><span class="sq line mom"></span>环比%</span>
-        <span><span class="sq line yoy"></span>同比%</span>
+        <span class="legend-item"><span class="sq bar"></span>总量</span>
+        <span class="legend-item"><span class="sq line mom"></span>环比%</span>
+        <span class="legend-item"><span class="sq line yoy"></span>同比%</span>
       </div>
     </header>
 
-    <div v-if="loading" class="skeleton" style="width: 100%; height: 220px"></div>
+    <div v-if="loading" class="skeleton" style="width: 100%; height: 240px"></div>
     <div v-else-if="!data?.length" class="empty">暂无数据</div>
     <div v-else class="body">
-      <svg :viewBox="`0 0 ${W} ${H}`" class="svg" preserveAspectRatio="none">
-        <!-- 柱 -->
+      <svg :viewBox="`0 0 ${W} ${H}`" class="svg" preserveAspectRatio="xMidYMid meet">
+        <!-- Y 网格线 -->
+        <g stroke="var(--grid-line)" stroke-width="0.5">
+          <line
+            v-for="i in 3"
+            :key="i"
+            :x1="padL"
+            :x2="W - padR"
+            :y1="padT + ((H - padT - padB) * i) / 4"
+            :y2="padT + ((H - padT - padB) * i) / 4"
+          />
+        </g>
+        <!-- 柱状图 -->
         <g>
           <rect
             v-for="(d, i) in data"
@@ -24,69 +35,116 @@
             :x="xOf(i) - bw / 2"
             :y="yTotal(d.total)"
             :width="bw"
-            :height="H - padB - yTotal(d.total)"
-            :fill="color"
-            :opacity="hoverIdx === i ? 1 : 0.6"
-            rx="2"
+            :height="Math.max(0, H - padB - yTotal(d.total))"
+            :fill="`url(#barGrad-${i})`"
+            :opacity="hoverIdx === i ? 1 : 0.75"
+            rx="3"
             style="transition: opacity 0.15s"
           />
+          <!-- 柱顶数值标签 -->
+          <text
+            v-if="hoverIdx === i"
+            :x="xOf(i)"
+            :y="yTotal(d.total) - 6"
+            text-anchor="middle"
+            fill="var(--text-1)"
+            font-size="10"
+            font-weight="600"
+            class="num"
+          >
+            {{ formatNumber(d.total) }}
+          </text>
         </g>
-        <!-- 零轴 -->
-        <line
-          :x1="padL"
-          :x2="W - padR"
-          :y1="yPct(0)"
-          :y2="yPct(0)"
-          stroke="var(--grid-line-strong)"
-          stroke-dasharray="2 2"
+        <!-- 渐变定义 -->
+        <defs>
+          <linearGradient v-for="(d, i) in data" :key="'grad' + i" :id="`barGrad-${i}`" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" :stop-color="color" stop-opacity="0.9" />
+            <stop offset="100%" :stop-color="color" stop-opacity="0.4" />
+          </linearGradient>
+        </defs>
+        <!-- MoM 折线 -->
+        <polyline
+          v-if="momLine"
+          :points="momLine"
+          fill="none"
+          stroke="#10b981"
+          stroke-width="2"
+          stroke-linejoin="round"
+          stroke-linecap="round"
         />
-        <!-- MoM 线 -->
-        <polyline v-if="momLine" :points="momLine" fill="none" stroke="#34d399" stroke-width="1.8" />
-        <!-- YoY 线 -->
+        <!-- YoY 折线 -->
         <polyline
           v-if="yoyLine"
           :points="yoyLine"
           fill="none"
-          stroke="#fbbf24"
-          stroke-width="1.8"
+          stroke="#f59e0b"
+          stroke-width="2"
           stroke-dasharray="5 3"
+          stroke-linejoin="round"
+          stroke-linecap="round"
         />
-        <!-- 数据点 -->
+        <!-- 数据点 MoM -->
         <g>
           <circle
             v-for="(d, i) in data"
-            v-show="d.mom !== null"
+            v-show="d.mom !== null && d.mom !== undefined"
             :key="'p-mom' + i"
             :cx="xOf(i)"
             :cy="yPct(d.mom)"
-            r="2.5"
-            fill="#34d399"
+            r="3"
+            fill="#10b981"
+            stroke="#fff"
+            stroke-width="1.5"
           />
+        </g>
+        <!-- 数据点 YoY -->
+        <g>
           <circle
             v-for="(d, i) in data"
-            v-show="d.yoy !== null"
+            v-show="d.yoy !== null && d.yoy !== undefined"
             :key="'p-yoy' + i"
             :cx="xOf(i)"
             :cy="yPct(d.yoy)"
-            r="2.5"
-            fill="#fbbf24"
+            r="3"
+            fill="#f59e0b"
+            stroke="#fff"
+            stroke-width="1.5"
           />
         </g>
-        <!-- X 月份 -->
+        <!-- 百分比标注（在hover点旁） -->
+        <g v-if="hoverIdx >= 0">
+          <text
+            v-if="data[hoverIdx].mom !== null"
+            :x="xOf(hoverIdx) + 8"
+            :y="yPct(data[hoverIdx].mom) - 4"
+            font-size="10"
+            fill="#10b981"
+            font-weight="600"
+            class="num"
+          >
+            {{ fmtPct(data[hoverIdx].mom) }}
+          </text>
+          <text
+            v-if="data[hoverIdx].yoy !== null"
+            :x="xOf(hoverIdx) + 8"
+            :y="yPct(data[hoverIdx].yoy) + 12"
+            font-size="10"
+            fill="#f59e0b"
+            font-weight="600"
+            class="num"
+          >
+            {{ fmtPct(data[hoverIdx].yoy) }}
+          </text>
+        </g>
+        <!-- X 月份标签 -->
         <g fill="var(--text-2)" font-size="10">
           <text v-for="t in xTicks" :key="t.x" :x="t.x" :y="H - 6" text-anchor="middle">{{ t.label }}</text>
         </g>
-        <!-- Y1：左（总量） -->
+        <!-- Y1：左侧（总量） -->
         <g fill="var(--text-3)" font-size="10">
           <text v-for="t in y1Ticks" :key="'y1' + t.v" :x="padL - 6" :y="t.y + 3" text-anchor="end">{{ t.label }}</text>
         </g>
-        <!-- Y2：右（百分比） -->
-        <g fill="var(--text-3)" font-size="10">
-          <text v-for="t in y2Ticks" :key="'y2' + t.v" :x="W - padR + 6" :y="t.y + 3" text-anchor="start">
-            {{ t.label }}
-          </text>
-        </g>
-        <!-- hit area -->
+        <!-- hit areas -->
         <rect
           v-for="(_, i) in data"
           :key="'hit' + i"
@@ -99,18 +157,6 @@
           @mouseleave="hoverIdx = -1"
         />
       </svg>
-      <div v-if="hoverIdx >= 0" class="tip" :style="tipStyle">
-        <div class="tip-hd">{{ data[hoverIdx].month }}</div>
-        <div>
-          总量：<b class="num">{{ formatNumber(data[hoverIdx].total) }}</b>
-        </div>
-        <div>
-          环比：<b class="num" :class="momClass">{{ fmtPct(data[hoverIdx].mom) }}</b>
-        </div>
-        <div>
-          同比：<b class="num" :class="yoyClass">{{ fmtPct(data[hoverIdx].yoy) }}</b>
-        </div>
-      </div>
     </div>
   </div>
 </template>
@@ -125,17 +171,17 @@ const props = defineProps({
   color: { type: String, default: '#3b82f6' }
 });
 
-const W = 640,
-  H = 260;
-const padL = 46,
-  padR = 46,
-  padT = 14,
-  padB = 28;
+const W = 700,
+  H = 280;
+const padL = 50,
+  padR = 20,
+  padT = 20,
+  padB = 32;
 const hoverIdx = ref(-1);
 
 const maxTotal = computed(() => {
   const arr = props.data.map((d) => d.total || 0);
-  return Math.max(1, ...arr);
+  return Math.max(1, ...arr) * 1.1;
 });
 
 const pctMax = computed(() => {
@@ -144,32 +190,37 @@ const pctMax = computed(() => {
     if (d.mom !== null && d.mom !== undefined) arr.push(Math.abs(d.mom));
     if (d.yoy !== null && d.yoy !== undefined) arr.push(Math.abs(d.yoy));
   }
-  return Math.max(20, ...arr, 10);
+  return Math.max(20, ...arr, 10) * 1.1;
 });
 
 function xOf(i) {
   const n = props.data.length;
   if (n === 1) return (W - padL - padR) / 2 + padL;
-  return padL + (i * (W - padL - padR)) / (n - 1);
+  return padL + (i + 0.5) * ((W - padL - padR) / n);
 }
 function yTotal(v) {
   return H - padB - (v / maxTotal.value) * (H - padT - padB);
 }
 function yPct(v) {
+  if (v === null || v === undefined) return H - padB;
   const mid = (H - padT - padB) / 2 + padT;
   const half = (H - padT - padB) / 2;
   return mid - (v / pctMax.value) * half;
 }
-const bandW = computed(() => (W - padL - padR) / Math.max(1, props.data.length - 1 || 1));
-const bw = computed(() => Math.min(24, bandW.value * 0.55));
+const bandW = computed(() => (W - padL - padR) / Math.max(1, props.data.length));
+const bw = computed(() => Math.min(32, bandW.value * 0.55));
 
 const momLine = computed(() => {
-  const pts = props.data.map((d, i) => (d.mom !== null ? `${xOf(i)},${yPct(d.mom)}` : null)).filter(Boolean);
-  return pts.length ? pts.join(' ') : null;
+  const pts = props.data
+    .map((d, i) => (d.mom !== null && d.mom !== undefined ? `${xOf(i)},${yPct(d.mom)}` : null))
+    .filter(Boolean);
+  return pts.length >= 2 ? pts.join(' ') : null;
 });
 const yoyLine = computed(() => {
-  const pts = props.data.map((d, i) => (d.yoy !== null ? `${xOf(i)},${yPct(d.yoy)}` : null)).filter(Boolean);
-  return pts.length ? pts.join(' ') : null;
+  const pts = props.data
+    .map((d, i) => (d.yoy !== null && d.yoy !== undefined ? `${xOf(i)},${yPct(d.yoy)}` : null))
+    .filter(Boolean);
+  return pts.length >= 2 ? pts.join(' ') : null;
 });
 
 const xTicks = computed(() => {
@@ -179,54 +230,35 @@ const xTicks = computed(() => {
   for (let i = 0; i < props.data.length; i += step) {
     arr.push({ label: props.data[i].month.slice(2), x: xOf(i) });
   }
+  if (props.data.length > 1 && arr[arr.length - 1]?.label !== props.data[props.data.length - 1].month.slice(2)) {
+    arr.push({ label: props.data[props.data.length - 1].month.slice(2), x: xOf(props.data.length - 1) });
+  }
   return arr;
 });
 const y1Ticks = computed(() => {
   const m = maxTotal.value;
-  return [0, 0.5, 1].map((p) => ({ v: m * p, y: H - padB - (H - padT - padB) * p, label: formatNumber(m * p, 1) }));
-});
-const y2Ticks = computed(() => {
-  const m = pctMax.value;
-  return [-1, 0, 1].map((p) => ({ v: m * p, y: yPct(m * p), label: `${p > 0 ? '+' : ''}${(m * p).toFixed(0)}%` }));
-});
-
-const tipStyle = computed(() => {
-  if (hoverIdx.value < 0) return { display: 'none' };
-  const xPercent = (xOf(hoverIdx.value) / W) * 100;
-  const onLeft = xPercent > 60;
-  return {
-    left: onLeft ? 'auto' : `${xPercent + 1}%`,
-    right: onLeft ? `${100 - xPercent + 1}%` : 'auto',
-    top: '8px'
-  };
+  return [0, 0.5, 1].map((p) => ({
+    v: m * p,
+    y: H - padB - (H - padT - padB) * p,
+    label: formatNumber(m * p, 1)
+  }));
 });
 
 function fmtPct(v) {
   if (v === null || v === undefined) return '-';
-  return (v > 0 ? '+' : '') + v.toFixed(2) + '%';
+  return (v > 0 ? '+' : '') + v.toFixed(0) + '%';
 }
-
-const momClass = computed(() => {
-  if (hoverIdx.value < 0) return '';
-  const v = props.data[hoverIdx.value]?.mom;
-  return v > 0 ? 'up' : v < 0 ? 'down' : '';
-});
-const yoyClass = computed(() => {
-  if (hoverIdx.value < 0) return '';
-  const v = props.data[hoverIdx.value]?.yoy;
-  return v > 0 ? 'up' : v < 0 ? 'down' : '';
-});
 </script>
 
 <style scoped>
 .mchange {
-  padding: 16px;
+  padding: 18px;
 }
 .chart-hd {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  margin-bottom: 10px;
+  margin-bottom: 12px;
   flex-wrap: wrap;
   gap: 8px;
 }
@@ -238,69 +270,46 @@ const yoyClass = computed(() => {
 }
 .legend {
   display: flex;
-  gap: 12px;
+  gap: 16px;
   color: var(--text-2);
-  font-size: 11px;
+  font-size: 12px;
 }
-.legend span {
+.legend-item {
   display: inline-flex;
   align-items: center;
-  gap: 4px;
+  gap: 5px;
 }
 .sq.bar {
-  width: 10px;
-  height: 10px;
+  width: 12px;
+  height: 12px;
   background: var(--primary);
-  opacity: 0.6;
-  border-radius: 1px;
+  opacity: 0.7;
+  border-radius: 2px;
 }
 .sq.line {
-  width: 16px;
+  width: 18px;
   height: 2px;
-  background: currentColor;
   display: inline-block;
+  border-radius: 1px;
 }
 .sq.line.mom {
-  background: #34d399;
+  background: #10b981;
 }
 .sq.line.yoy {
-  background: #fbbf24;
+  background: #f59e0b;
 }
 .body {
   position: relative;
 }
 .svg {
   width: 100%;
-  height: 260px;
+  height: 280px;
   display: block;
 }
 .empty {
-  height: 220px;
+  height: 240px;
   display: grid;
   place-items: center;
   color: var(--text-3);
-}
-.tip {
-  position: absolute;
-  background: rgba(255, 255, 255, 0.98);
-  border: 1px solid var(--border-strong);
-  border-radius: 8px;
-  padding: 8px 10px;
-  font-size: 12px;
-  min-width: 140px;
-  pointer-events: none;
-  z-index: 4;
-  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.15);
-}
-.tip-hd {
-  font-weight: 600;
-  margin-bottom: 4px;
-  color: var(--text-0);
-}
-.tip .up {
-  color: #059669;
-}
-.tip .down {
-  color: #dc2626;
 }
 </style>

@@ -82,7 +82,7 @@ describe('OverviewCards', () => {
     });
   });
 
-  it('环比/同比颜色：正数绿、负数红、null 灰', () => {
+  it('环比/同比主题色：正数 green/teal、负数 orange', () => {
     const wrapper = mount(OverviewCards, {
       props: {
         overview: { total: 1, mom: 5, yoy: -3, customers: 1, topShare: 50 },
@@ -90,13 +90,13 @@ describe('OverviewCards', () => {
       }
     });
     const cards = wrapper.findAllComponents(StatCard);
-    // 环比 mom=5 → 绿色 #10b981
-    expect(cards[1].props('accent')).toBe('#10b981');
-    // 同比 yoy=-3 → 红色 #ef4444
-    expect(cards[2].props('accent')).toBe('#ef4444');
+    // 环比 mom=5 → green 主题
+    expect(cards[1].props('theme')).toBe('green');
+    // 同比 yoy=-3 → orange 主题
+    expect(cards[2].props('theme')).toBe('orange');
   });
 
-  it('mom/yoy 为 0 时显示灰色', () => {
+  it('mom/yoy 为 0 时显示 green/teal 主题', () => {
     const wrapper = mount(OverviewCards, {
       props: {
         overview: { total: 1, mom: 0, yoy: 0, customers: 1, topShare: 50 },
@@ -104,7 +104,7 @@ describe('OverviewCards', () => {
       }
     });
     const cards = wrapper.findAllComponents(StatCard);
-    expect(cards[1].props('accent')).toBe('#64748b');
-    expect(cards[2].props('accent')).toBe('#64748b');
+    expect(cards[1].props('theme')).toBe('green');
+    expect(cards[2].props('theme')).toBe('teal');
   });
 });

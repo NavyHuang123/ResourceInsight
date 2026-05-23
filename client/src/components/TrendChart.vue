@@ -10,104 +10,97 @@
       </div>
     </header>
     <div class="chart-body" ref="bodyRef">
-      <div v-if="loading" class="skeleton" style="width: 100%; height: 260px"></div>
+      <div v-if="loading" class="skeleton" style="width: 100%; height: 280px"></div>
       <div v-else-if="!trend || !trend.months?.length" class="empty">暂无数据</div>
-      <svg v-else :viewBox="`0 0 ${W} ${H}`" class="svg" preserveAspectRatio="none">
-        <!-- Y 网格 -->
-        <g stroke="var(--grid-line)" stroke-width="1">
+      <template v-else>
+        <svg :viewBox="`0 0 ${W} ${H}`" class="svg" preserveAspectRatio="xMidYMid meet">
+          <!-- Y 网格线 -->
+          <g stroke="var(--grid-line)" stroke-width="0.5">
+            <line
+              v-for="i in 4"
+              :key="i"
+              :x1="padL"
+              :x2="W - padR"
+              :y1="padT + ((H - padT - padB) * i) / 4"
+              :y2="padT + ((H - padT - padB) * i) / 4"
+            />
+          </g>
+          <!-- 堆叠柱状图 -->
+          <g v-for="(month, mi) in trend.months" :key="'col-' + mi">
+            <rect
+              v-for="(seg, si) in stackedBars[mi]"
+              :key="si"
+              :x="xOf(mi) - barWidth / 2"
+              :y="seg.y"
+              :width="barWidth"
+              :height="seg.h"
+              :fill="seg.color"
+              :opacity="hoverIdx === -1 || hoverIdx === mi ? 0.85 : 0.45"
+              rx="2"
+              style="transition: opacity 0.15s"
+            />
+          </g>
+          <!-- Y 轴刻度 -->
+          <g fill="var(--text-3)" font-size="10">
+            <text v-for="t in yTicks" :key="t.v" :x="padL - 6" :y="t.y + 3" text-anchor="end">{{ t.label }}</text>
+          </g>
+          <!-- X 月份标签 -->
+          <g fill="var(--text-2)" font-size="10">
+            <text v-for="(m, i) in xTicks" :key="m.x" :x="m.x" :y="H - 6" text-anchor="middle">{{ m.label }}</text>
+          </g>
+          <!-- Hover 指示线 -->
           <line
-            v-for="i in 4"
-            :key="i"
-            :x1="padL"
-            :x2="W - padR"
-            :y1="padT + ((H - padT - padB) * i) / 4"
-            :y2="padT + ((H - padT - padB) * i) / 4"
+            v-if="hoverIdx >= 0"
+            :x1="xOf(hoverIdx)"
+            :x2="xOf(hoverIdx)"
+            :y1="padT"
+            :y2="H - padB"
+            stroke="var(--grid-cursor)"
+            stroke-dasharray="3 3"
+            stroke-width="0.8"
           />
-        </g>
-        <!-- 总量柱（虚线） -->
-        <g v-if="trend.totals">
-          <line
-            v-for="(t, i) in trend.totals"
-            :key="i"
-            :x1="xOf(i)"
-            :x2="xOf(i)"
-            :y1="H - padB"
-            :y2="yOf(t)"
-            stroke="var(--grid-line-strong)"
-            stroke-dasharray="2 3"
+          <!-- hit areas -->
+          <rect
+            v-for="(_, i) in trend.months"
+            :key="'h' + i"
+            :x="xOf(i) - bandW / 2"
+            :y="padT"
+            :width="bandW"
+            :height="H - padT - padB"
+            fill="transparent"
+            @mouseenter="hoverIdx = i"
+            @mouseleave="hoverIdx = -1"
+            @click="emit('select-month', trend.months[i])"
           />
-        </g>
-        <!-- 堆叠面积：TOP 客户 -->
-        <g>
-          <path
-            v-for="(layer, idx) in stackedPaths"
-            :key="idx"
-            :d="layer.path"
-            :fill="layer.color"
-            :opacity="layer.isOther ? 0.35 : 0.65"
-            :stroke="layer.color"
-            stroke-width="1"
-          />
-        </g>
-        <!-- 月份 X 轴 -->
-        <g fill="var(--text-2)" font-size="10">
-          <text v-for="(m, i) in xTicks" :key="m.x" :x="m.x" :y="H - 6" text-anchor="middle">{{ m.label }}</text>
-        </g>
-        <!-- Y 轴刻度 -->
-        <g fill="var(--text-3)" font-size="10">
-          <text v-for="t in yTicks" :key="t.v" :x="padL - 6" :y="t.y + 3" text-anchor="end">{{ t.label }}</text>
-        </g>
-        <!-- Hover 线 -->
-        <line
-          v-if="hoverIdx >= 0"
-          :x1="xOf(hoverIdx)"
-          :x2="xOf(hoverIdx)"
-          :y1="padT"
-          :y2="H - padB"
-          stroke="var(--grid-cursor)"
-          stroke-dasharray="3 3"
-        />
-        <!-- hit-areas -->
-        <rect
-          v-for="(_, i) in trend.months"
-          :key="'h' + i"
-          :x="xOf(i) - bandW / 2"
-          :y="padT"
-          :width="bandW"
-          :height="H - padT - padB"
-          fill="transparent"
-          @mouseenter="hoverIdx = i"
-          @mouseleave="hoverIdx = -1"
-          @click="emit('select-month', trend.months[i])"
-        />
-      </svg>
+        </svg>
 
-      <!-- Legend -->
-      <div v-if="trend && trend.series" class="legend">
-        <span
-          v-for="(s, i) in trend.series"
-          :key="s.customer"
-          class="legend-item"
-          :style="{ color: colorOf(i, s.customer === '其他') }"
-          @click="emit('select-customer', s.customer)"
-        >
-          <span class="legend-dot" :style="{ background: colorOf(i, s.customer === '其他') }"></span>
-          <span class="legend-name">{{ s.customer }}</span>
-        </span>
-      </div>
+        <!-- Legend -->
+        <div class="legend">
+          <span
+            v-for="(s, i) in trend.series"
+            :key="s.customer"
+            class="legend-item"
+            :style="{ color: colorOf(i, s.customer === '其他') }"
+            @click="emit('select-customer', s.customer)"
+          >
+            <span class="legend-dot" :style="{ background: colorOf(i, s.customer === '其他') }"></span>
+            <span class="legend-name">{{ s.customer }}</span>
+          </span>
+        </div>
 
-      <!-- Tooltip -->
-      <div v-if="hoverIdx >= 0 && trend" class="tooltip" :style="tipStyle">
-        <div class="tip-hd">{{ trend.months[hoverIdx] }}</div>
-        <div class="tip-total">
-          总量：<b class="num">{{ formatNumber(trend.totals[hoverIdx]) }}</b> {{ trend.unit }}
+        <!-- Tooltip -->
+        <div v-if="hoverIdx >= 0 && trend" class="tooltip" :style="tipStyle">
+          <div class="tip-hd">{{ trend.months[hoverIdx] }}</div>
+          <div class="tip-total">
+            总量：<b class="num">{{ formatNumber(trend.totals[hoverIdx]) }}</b> {{ trend.unit }}
+          </div>
+          <div v-for="(s, i) in trend.series.slice(0, 6)" :key="s.customer" class="tip-row">
+            <span class="tip-dot" :style="{ background: colorOf(i, s.customer === '其他') }"></span>
+            <span class="tip-name">{{ s.customer }}</span>
+            <span class="num tip-val">{{ formatNumber(s.values[hoverIdx]) }}</span>
+          </div>
         </div>
-        <div v-for="(s, i) in trend.series.slice(0, 6)" :key="s.customer" class="tip-row">
-          <span class="tip-dot" :style="{ background: colorOf(i, s.customer === '其他') }"></span>
-          <span class="tip-name">{{ s.customer }}</span>
-          <span class="num tip-val">{{ formatNumber(s.values[hoverIdx]) }}</span>
-        </div>
-      </div>
+      </template>
     </div>
   </div>
 </template>
@@ -124,11 +117,11 @@ const props = defineProps({
 const emit = defineEmits(['select-month', 'select-customer']);
 
 const W = 640,
-  H = 300;
+  H = 320;
 const padL = 48,
   padR = 18,
-  padT = 16,
-  padB = 28;
+  padT = 20,
+  padB = 30;
 
 const bodyRef = ref(null);
 const hoverIdx = ref(-1);
@@ -146,50 +139,62 @@ const palette = [
   '#a855f7'
 ];
 function colorOf(i, isOther) {
-  if (isOther) return 'rgba(148,163,184,0.6)';
+  if (isOther) return 'rgba(148,163,184,0.5)';
   return palette[i % palette.length];
 }
 
 const maxY = computed(() => {
   if (!props.trend?.totals?.length) return 1;
-  return Math.max(1, ...props.trend.totals);
+  return Math.max(1, ...props.trend.totals) * 1.05;
 });
 
 function xOf(i) {
   const count = props.trend?.months?.length || 1;
   if (count === 1) return (W - padL - padR) / 2 + padL;
-  return padL + (i * (W - padL - padR)) / (count - 1);
+  return padL + (i + 0.5) * ((W - padL - padR) / count);
 }
+
 function yOf(v) {
   return H - padB - (v / maxY.value) * (H - padT - padB);
 }
 
 const bandW = computed(() => {
   const count = props.trend?.months?.length || 1;
-  return (W - padL - padR) / Math.max(1, count - 1 || 1);
+  return (W - padL - padR) / count;
 });
 
-const stackedPaths = computed(() => {
+const barWidth = computed(() => {
+  return Math.min(28, bandW.value * 0.6);
+});
+
+// 构建堆叠柱状图数据
+const stackedBars = computed(() => {
   if (!props.trend?.series?.length) return [];
   const n = props.trend.months.length;
   const series = props.trend.series;
-  // 倒序堆叠：其他在下层 -> 保持视觉
-  const ordered = [...series].reverse();
-  const baseline = new Array(n).fill(0);
-  const layers = [];
-  for (let li = 0; li < ordered.length; li++) {
-    const s = ordered[li];
-    const isOther = s.customer === '其他';
-    const originalIdx = series.indexOf(s);
-    const top = s.values.map((v, i) => baseline[i] + (Number(v) || 0));
-    const pts = [];
-    for (let i = 0; i < n; i++) pts.push([xOf(i), yOf(top[i])]);
-    for (let i = n - 1; i >= 0; i--) pts.push([xOf(i), yOf(baseline[i])]);
-    const d = 'M' + pts.map(([x, y]) => `${x.toFixed(1)},${y.toFixed(1)}`).join(' L ') + ' Z';
-    layers.push({ path: d, color: colorOf(originalIdx, isOther), isOther });
-    for (let i = 0; i < n; i++) baseline[i] = top[i];
+  const result = [];
+
+  for (let mi = 0; mi < n; mi++) {
+    let cumulative = 0;
+    const segments = [];
+    // 从底部向上堆叠（倒序排列使大客户在上面）
+    for (let si = series.length - 1; si >= 0; si--) {
+      const s = series[si];
+      const val = Number(s.values[mi]) || 0;
+      if (val <= 0) continue;
+      const bottom = cumulative;
+      cumulative += val;
+      const yBottom = yOf(bottom);
+      const yTop = yOf(cumulative);
+      segments.push({
+        color: colorOf(si, s.customer === '其他'),
+        y: yTop,
+        h: Math.max(0, yBottom - yTop)
+      });
+    }
+    result.push(segments);
   }
-  return layers;
+  return result;
 });
 
 const yTicks = computed(() => {
@@ -204,7 +209,6 @@ const yTicks = computed(() => {
 const xTicks = computed(() => {
   if (!props.trend?.months?.length) return [];
   const months = props.trend.months;
-  // 最多显示 8 个刻度
   const step = Math.max(1, Math.ceil(months.length / 8));
   const arr = [];
   for (let i = 0; i < months.length; i += step) {
@@ -230,7 +234,7 @@ const tipStyle = computed(() => {
 
 <style scoped>
 .chart {
-  padding: 16px 16px 14px;
+  padding: 18px 18px 14px;
   display: flex;
   flex-direction: column;
 }
@@ -238,7 +242,7 @@ const tipStyle = computed(() => {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  margin-bottom: 10px;
+  margin-bottom: 12px;
 }
 .dot {
   width: 8px;
@@ -259,7 +263,7 @@ const tipStyle = computed(() => {
   display: block;
 }
 .empty {
-  height: 260px;
+  height: 280px;
   display: grid;
   place-items: center;
   color: var(--text-3);
@@ -269,7 +273,7 @@ const tipStyle = computed(() => {
   display: flex;
   flex-wrap: wrap;
   gap: 6px 10px;
-  margin-top: 10px;
+  margin-top: 12px;
   max-height: 60px;
   overflow-y: auto;
 }
@@ -290,6 +294,7 @@ const tipStyle = computed(() => {
   width: 8px;
   height: 8px;
   border-radius: 2px;
+  flex-shrink: 0;
 }
 .legend-name {
   color: var(--text-1);

@@ -493,7 +493,9 @@ router.get('/data-source-info', (req, res) => {
     const crpClient = require('../crp/crpClient');
     const status = crpClient.checkBrowserAvailable();
     crpAvailable = status.available;
-  } catch { /* CRP 模块不可用 */ }
+  } catch {
+    /* CRP 模块不可用 */
+  }
 
   const hasYunxiaoToken = !!(process.env.YUNXIAO_TOKEN && process.env.YUNXIAO_APPKEY);
 

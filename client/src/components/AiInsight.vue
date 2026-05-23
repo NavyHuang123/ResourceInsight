@@ -238,10 +238,10 @@ function regenerate() {
 
 <style scoped>
 .panel {
-  padding: 16px;
+  padding: 20px;
   display: flex;
   flex-direction: column;
-  gap: 14px;
+  gap: 16px;
 }
 
 .hd {

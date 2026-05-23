@@ -6,10 +6,10 @@
       :value="formatNumber(overview?.total)"
       :suffix="overview?.unit"
       :loading="loading"
-      accent="#3b82f6"
+      theme="blue"
     />
     <StatCard
-      icon="⇅"
+      icon="↑↑"
       label="环比"
       :value="
         overview?.mom === null || overview?.mom === undefined
@@ -18,7 +18,7 @@
       "
       suffix="%"
       :loading="loading"
-      :accent="momColor"
+      :theme="overview?.mom > 0 ? 'green' : overview?.mom < 0 ? 'orange' : 'green'"
     />
     <StatCard
       icon="↺"
@@ -30,7 +30,7 @@
       "
       suffix="%"
       :loading="loading"
-      :accent="yoyColor"
+      :theme="overview?.yoy > 0 ? 'teal' : overview?.yoy < 0 ? 'orange' : 'teal'"
     />
     <StatCard
       icon="#"
@@ -38,7 +38,7 @@
       :value="overview?.customers ?? '-'"
       suffix="家"
       :loading="loading"
-      accent="#10b981"
+      theme="purple"
     />
     <StatCard
       icon="★"
@@ -46,7 +46,7 @@
       :value="overview?.topShare?.toFixed(1) ?? '-'"
       suffix="%"
       :loading="loading"
-      accent="#f59e0b"
+      theme="orange"
     />
   </section>
   <div v-if="sourceInfo" class="source-hint">
@@ -78,7 +78,9 @@ async function loadSourceInfo() {
       const adapter = (json.data.adapters || []).find((a) => a.id === props.product);
       sourceInfo.value = adapter || null;
     }
-  } catch { /* ignore */ }
+  } catch {
+    /* ignore */
+  }
 }
 
 onMounted(loadSourceInfo);
@@ -88,17 +90,6 @@ const totalLabel = computed(() => {
   if (sourceInfo.value?.sourceType === 'yunxiao-active') return '当月活跃使用量';
   if (sourceInfo.value?.sourceType === 'crp') return '当月存量';
   return '当月总消耗';
-});
-
-const momColor = computed(() => {
-  const v = props.overview?.mom;
-  if (v === null || v === undefined) return '#64748b';
-  return v > 0 ? '#10b981' : v < 0 ? '#ef4444' : '#64748b';
-});
-const yoyColor = computed(() => {
-  const v = props.overview?.yoy;
-  if (v === null || v === undefined) return '#64748b';
-  return v > 0 ? '#10b981' : v < 0 ? '#ef4444' : '#64748b';
 });
 </script>
 
@@ -123,18 +114,31 @@ const yoyColor = computed(() => {
   border-radius: 50%;
   display: inline-block;
 }
-.src-crp { background: #10b981; }
-.src-yunxiao-active { background: #f59e0b; }
-.src-mock { background: #94a3b8; }
-.source-note { color: var(--text-3); }
-@media (max-width: 900px) {
+.src-crp {
+  background: #10b981;
+}
+.src-yunxiao-active {
+  background: #f59e0b;
+}
+.src-mock {
+  background: #94a3b8;
+}
+.source-note {
+  color: var(--text-3);
+}
+@media (max-width: 1100px) {
+  .cards {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+@media (max-width: 700px) {
   .cards {
     grid-template-columns: repeat(2, 1fr);
   }
 }
 @media (max-width: 480px) {
   .cards {
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: 1fr;
   }
 }
 </style>

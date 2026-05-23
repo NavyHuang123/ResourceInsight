@@ -45,7 +45,10 @@
         :data="opMetrics"
         :loading="loading.opMetrics"
         @refresh="loadOpMetrics"
-        @update:days="opMetricsDays = $event; loadOpMetrics()"
+        @update:days="
+          opMetricsDays = $event;
+          loadOpMetrics();
+        "
       />
 
       <AiInsight :product="activeProduct" :color="currentColor" @select-customer="selectedCustomer = $event" />
@@ -98,7 +101,14 @@ const compare = ref(null);
 
 const selectedCustomer = ref(null);
 const refreshing = ref(false);
-const loading = ref({ overview: false, top: false, trend: false, monthlyChange: false, compare: false, opMetrics: false });
+const loading = ref({
+  overview: false,
+  top: false,
+  trend: false,
+  monthlyChange: false,
+  compare: false,
+  opMetrics: false
+});
 
 // 运营指标
 const opMetrics = ref(null);
@@ -246,13 +256,13 @@ onMounted(async () => {
 }
 .main {
   flex: 1;
-  max-width: 1400px;
+  max-width: 1200px;
   margin: 0 auto;
-  padding: 20px 20px 28px;
+  padding: 22px 24px 32px;
   width: 100%;
   display: flex;
   flex-direction: column;
-  gap: 18px;
+  gap: 20px;
 }
 .top-bar {
   display: flex;
@@ -276,6 +286,7 @@ onMounted(async () => {
 }
 .crumb-name {
   font-size: 18px;
+  font-weight: 700;
   letter-spacing: 0.5px;
 }
 .crumb-unit {
@@ -287,11 +298,11 @@ onMounted(async () => {
 .grid-2 {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 18px;
+  gap: 20px;
 }
 
 .foot {
-  padding: 14px 20px 28px;
+  padding: 16px 20px 32px;
   text-align: center;
   color: var(--text-3);
   font-size: 12px;

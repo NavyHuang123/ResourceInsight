@@ -81,7 +81,10 @@ function normalizeBuyFlow(raw) {
   const reason = raw.reason || '';
 
   // 从 instanceFamily（逗号分隔）中取首项作为主机型族
-  const families = (raw.instanceFamily || '').split(',').map((s) => s.trim()).filter(Boolean);
+  const families = (raw.instanceFamily || '')
+    .split(',')
+    .map((s) => s.trim())
+    .filter(Boolean);
   const primaryFamily = families[0] || '';
 
   // 判断是 GPU 还是 CPU 类型

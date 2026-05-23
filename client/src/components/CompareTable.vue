@@ -41,7 +41,7 @@
             <th class="col-name">客户</th>
             <th v-for="m in data.months" :key="m" class="col-m">{{ m }}</th>
             <th class="col-mom">环比</th>
-            <th class="col-yoy">波动</th>
+            <th class="col-vol">波动</th>
             <th class="col-rank">{{ rankLabel }}</th>
           </tr>
         </thead>
@@ -53,14 +53,14 @@
             </td>
             <td v-for="(v, i) in r.values" :key="i" class="col-m num">
               <div class="cell">
-                <span>{{ formatNumber(v) }}</span>
-                <span class="bar" :style="barStyle(v, maxInRow(r.values))"></span>
+                <span class="cell-val">{{ formatNumber(v) }}</span>
+                <span class="bar" :style="barStyle(v)"></span>
               </div>
             </td>
             <td class="col-mom num" :class="changeClass(r.values)">
               {{ lastChange(r.values) }}
             </td>
-            <td class="col-yoy num" :class="volClass(r.values)">
+            <td class="col-vol num" :class="volClass(r.values)">
               {{ volatility(r.values) }}
             </td>
             <td class="col-rank num" :class="rankColorClass(r)">
@@ -68,7 +68,7 @@
             </td>
           </tr>
           <tr v-if="!displayRows.length">
-            <td :colspan="3 + (data.months?.length || 0) + 2" class="empty-row">没有匹配 “{{ keyword }}” 的客户</td>
+            <td :colspan="3 + (data.months?.length || 0) + 2" class="empty-row">没有匹配 "{{ keyword }}" 的客户</td>
           </tr>
         </tbody>
       </table>
@@ -96,15 +96,23 @@ const TABS = [
 const viewMode = ref('volume');
 const keyword = ref('');
 
-/* ---------- 计算指标 ---------- */
-function maxInRow(arr) {
-  return Math.max(1, ...arr);
-}
-function barStyle(v, max) {
-  const pct = Math.max(0, Math.min(100, (v / max) * 100));
+/* 全局最大值（用于进度条） */
+const globalMax = computed(() => {
+  if (!props.data?.matrix?.length) return 1;
+  let max = 0;
+  for (const r of props.data.matrix) {
+    for (const v of r.values) {
+      if (v > max) max = v;
+    }
+  }
+  return Math.max(1, max);
+});
+
+function barStyle(v) {
+  const pct = Math.max(0, Math.min(100, (v / globalMax.value) * 100));
   return {
     width: pct + '%',
-    background: 'linear-gradient(90deg, rgba(59,130,246,0.5), rgba(139,92,246,0.5))'
+    background: 'linear-gradient(90deg, rgba(59,130,246,0.45), rgba(139,92,246,0.45))'
   };
 }
 function lastChangeRatio(values) {
@@ -144,7 +152,7 @@ function volClass(values) {
   return '';
 }
 
-/* ---------- 视角排序 ---------- */
+/* 排序 */
 const enrichedRows = computed(() => {
   const rows = props.data?.matrix || [];
   return rows.map((r) => {
@@ -162,7 +170,6 @@ const sortedRows = computed(() => {
   const rows = [...enrichedRows.value];
   switch (viewMode.value) {
     case 'growth':
-      // 没有上月数据的排到最后
       return rows.sort((a, b) => (b._growth ?? -Infinity) - (a._growth ?? -Infinity));
     case 'volatility':
       return rows.sort((a, b) => (b._cv ?? -Infinity) - (a._cv ?? -Infinity));
@@ -178,7 +185,7 @@ const displayRows = computed(() => {
   return sortedRows.value.filter((r) => r.customer.toLowerCase().includes(kw));
 });
 
-/* ---------- 视角列（最右侧） ---------- */
+/* 视角列 */
 const rankLabel = computed(() => {
   if (viewMode.value === 'growth') return '涨幅';
   if (viewMode.value === 'volatility') return 'CV';
@@ -212,7 +219,7 @@ function rankColorClass(r) {
   return 'rank-hi';
 }
 
-/* ---------- 关键词高亮 ---------- */
+/* 关键词高亮 */
 function escapeHtml(s) {
   return String(s).replace(
     /[&<>"']/g,
@@ -237,13 +244,13 @@ function highlight(name) {
 
 <style scoped>
 .cmp {
-  padding: 16px;
+  padding: 18px;
 }
 .chart-hd {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  margin-bottom: 10px;
+  margin-bottom: 12px;
 }
 .icon {
   color: var(--primary);
@@ -272,7 +279,7 @@ function highlight(name) {
   align-items: center;
   justify-content: space-between;
   gap: 12px;
-  margin-bottom: 10px;
+  margin-bottom: 12px;
   flex-wrap: wrap;
 }
 .tabs {
@@ -298,6 +305,7 @@ function highlight(name) {
 .tab.on {
   background: var(--primary);
   color: #fff;
+  font-weight: 600;
   box-shadow: 0 1px 4px rgba(59, 130, 246, 0.35);
 }
 
@@ -309,7 +317,7 @@ function highlight(name) {
   border: 1px solid var(--border);
   border-radius: 999px;
   padding: 4px 12px;
-  min-width: 220px;
+  min-width: 200px;
 }
 .search:focus-within {
   border-color: rgba(59, 130, 246, 0.6);
@@ -354,16 +362,17 @@ function highlight(name) {
 }
 thead th {
   text-align: left;
-  padding: 8px 10px;
+  padding: 10px 12px;
   font-weight: 500;
   color: var(--text-2);
-  border-bottom: 1px solid var(--border);
+  border-bottom: 1.5px solid var(--border);
   background: var(--overlay-1);
   position: sticky;
   top: 0;
+  font-size: 12px;
 }
 tbody td {
-  padding: 6px 10px;
+  padding: 8px 12px;
   border-bottom: 1px solid var(--border);
   color: var(--text-1);
 }
@@ -386,6 +395,7 @@ tbody tr:hover td {
   color: var(--primary);
   cursor: pointer;
   position: relative;
+  font-weight: 500;
 }
 .col-name.link:hover {
   color: #1d4ed8;
@@ -400,10 +410,10 @@ tbody tr:hover td {
   border-radius: 2px;
 }
 .col-m {
-  min-width: 80px;
+  min-width: 90px;
 }
 .col-mom,
-.col-yoy,
+.col-vol,
 .col-rank {
   min-width: 70px;
   text-align: right;
@@ -413,10 +423,14 @@ tbody tr:hover td {
   flex-direction: column;
   gap: 3px;
 }
+.cell-val {
+  font-size: 12px;
+}
 .cell .bar {
   height: 3px;
   border-radius: 2px;
   display: block;
+  transition: width 0.3s ease;
 }
 
 .up {
